@@ -58,7 +58,7 @@ const BRUME = { flag: 'brume_vue' };
 // les sorties : fermées pendant l'attente ; ouvertes quand la brume monte, ou pour qui n'a jamais fui le Refuge
 const SORTIE = {
   si: { ou: [{ flag: 'brume_vue' }, { pasFlag: 'refuge_fui' }] },
-  message: 'Inès refuse de partir : Hélène a dit d’attendre deux jours à la Poudrerie, et les autres viendront peut-être.',
+  message: 'Inès refuse de partir. Hélène a dit d’attendre deux jours à la Poudrerie, et les autres viendront peut-être.',
 };
 const S = {
   karine: { manteau: '#6a4a3a', pantalon: '#2a2a30', cheveux: '#3a2414', coiffure: 'long' },
@@ -100,7 +100,7 @@ export default plan({
   e.objet('banc', 30, 35, { w: 2, h: 1, nom: 'le banc face à l’étang' });
   e.objet('banc', 47, 35, { w: 2, h: 1, nom: 'le banc face à l’étang' });
   e.objet('caisson', 18, 1, { nom: 'le vieux panneau du parc', conteneur: false,
-    message: 'Un panneau délavé du Département : « Parc de la Poudrerie. Ne pas cueillir. Ne pas faire de feu. » Le plan du parc a été arraché.' });
+    message: 'Sur un panneau délavé du Département, tu lis : « Parc de la Poudrerie. Ne pas cueillir. Ne pas faire de feu. » Le plan du parc a été arraché.' });
 
   // ======================= La maison du gardien (rez-de-chaussée) =======================
   // extérieur x 4..16, y 3..12 ; dedans x 5..15, y 4..11 : l'entrée et l'escalier (x 5..8, y 4..7), le cellier
@@ -127,7 +127,7 @@ export default plan({
   e.pnj('pou_josette', 10, 10, { nom: 'Josette Mendès', style: S.josette, dir: 0, si: FAMILLES,
     repliques: ['Assieds-toi un peu. Tu ne tiens plus debout.', 'Paul ronfle. Au moins, on sait qu’il est vivant.'] });
   e.pnj('pou_celine', 14, 5, { nom: 'Céline', style: S.celine, dir: 0, si: FAMILLES,
-    repliques: ['J’ai trouvé des boîtes dans le cellier du gardien. On tiendra deux jours, pas plus.', 'Théo ne me lâche plus d’une semelle. Je ne m’en plains pas.'] });
+    repliques: ['J’ai trouvé des boîtes dans le cellier du gardien. On tiendra deux jours, pas plus.', 'Théo ne me lâche plus d’une semelle. Je vais pas m’en plaindre.'] });
   // le cellier : les réserves du gardien
   e.nommer(6, 10, 'La maison du gardien — le cellier', { sol: 'beton', sombre: 2, sansMorts: true });
   e.objet('etagere', 5, 9, { w: 1, h: 2, rot: 1, nom: 'l’étagère du cellier' });
@@ -238,7 +238,7 @@ export default plan({
   e1.pnj('pou_noa_aube', 12, 6, { nom: 'Noa', style: S.noa, dir: Math.PI / 2, si: FAMILLES,
     repliques: ['On a marché dans le noir. Théo m’a portée sur son dos.', 'Tu crois qu’Hélène va venir ? Elle a dit qu’elle viendrait.'] });
   e1.pnj('pou_theo', 15, 4, { nom: 'Théo', style: S.theo, dir: 0, si: FAMILLES,
-    repliques: ['D’ici, on voit l’étang. Il n’y a pas un bateau.', 'Maman dit qu’on repartira quand les autres seront là.'] });
+    repliques: ['D’ici, on voit l’étang. Y a pas un bateau.', 'Maman dit qu’on repartira quand les autres seront là.'] });
   // la salle d'eau
   e1.nommer(6, 10, 'La maison du gardien — la salle d’eau', { sol: 'carrelage', sombre: 1, sansMorts: true });
   e1.objet('baignoire', 5, 9, { nom: 'la baignoire' });

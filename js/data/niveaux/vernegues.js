@@ -119,7 +119,7 @@ export default {
     'Y': { prop: 'gravats', nom: 'un bloc tombé de la voûte' },
     'P': { prop: 'gravats', nom: 'les pierres éboulées' },
     'G': { porte: true, verrou: { forcer: 'pied_de_biche' }, nom: 'la grille de la cave',
-      message: 'Une grille cadenassée, et derrière elle des morts qui cognent. Quelqu’un les a enfermés là. Un pied-de-biche ferait sauter le cadenas.' },
+      message: 'La grille est cadenassée, et des morts cognent derrière. Quelqu’un les a enfermés là. Un pied-de-biche ferait sauter le cadenas.' },
     'K': { zombie: 'enrage', etat: 'cogne' },
   },
   declencheurs: [

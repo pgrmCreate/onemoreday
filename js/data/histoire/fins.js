@@ -6,7 +6,7 @@ export const FINS = {
   // (docs/HISTOIRE_DEBUT_V3.md §5) ; quand le Refuge sera prêt, cette fin disparaîtra et l'histoire continuera
   debut: {
     flag: 'fin_debut', titre: 'À suivre', sousTitre: 'La porte du Vieux-Vernègues', continuer: false, decor: 'nuit_campagne',
-    resume: 'Le début de l’histoire s’arrête ici pour l’instant. Le Refuge du Vieux-Vernègues, ceux qui y vivent et ce qui t’y attend sont en train d’être construits.',
+    resume: 'Le début de l’histoire s’arrête ici pour l’instant. Le Refuge du Vieux-Vernègues, ceux qui y vivent et ce qui t’y attend ne sont pas encore prêts.',
   },
   pont: {
     flag: 'fin_pont', titre: 'De l’autre côté', sousTitre: 'Le pont de Mallemort',

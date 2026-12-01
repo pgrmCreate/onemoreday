@@ -44,7 +44,7 @@ export function basculerRecherche(on) {
   if (!V) return false;
   V.recherche = on == null ? !V.recherche : !!on;
   V.tRecherche = RECHERCHE.PERIODE_MS * 0.6;
-  message(V.recherche ? 'Tu cherches par terre : avance doucement, regarde où tu poses les pieds.' : 'Tu relèves la tête.', 1800);
+  message(V.recherche ? 'Tu cherches par terre. Avance doucement et regarde où tu poses les pieds.' : 'Tu relèves la tête.', 1800);
   if (V.entrees.setBouton) V.entrees.setBouton('recherche', { actif: V.recherche });
   return V.recherche;
 }
@@ -131,7 +131,7 @@ function cueillettePossible(m) {
 // Le geste de coupe possible avec ce qu'on a en main (null : rien en main qui convienne). principal : abattre à la hache.
 function gesteNature(m) {
   const R = RECOLTES[m.type]; if (!R) return null;
-  const nom = m.nom || 'l\'arbre';
+  const nom = m.nom || 'l’arbre';
   if (enMain(R.outil) || (R.outil === 'elaguer' && enMain('couper'))) return { libelle: `${R.geste} ${nom}`, f: () => recolter(m, 1), principal: R.outil === 'abattre' };
   if (R.mainsNues && mainsVides()) return { libelle: `${R.geste} ${nom} à la main (lent)`, f: () => recolter(m, R.mainsNues), principal: false };
   return null;
@@ -165,7 +165,7 @@ function cueillir(m) {
     const n = c.qty + (Math.random() < 0.3 * (1 + 0.2 * niv('chasse')) ? 1 : 0);
     mod.inv.addItem(c.id, n);
     sfx('loot');
-    message(`Cueilli : ${nomMin(c.id)} ×${n}.`, 1800);
+    message(`Tu cueilles : ${nomMin(c.id)} ×${n}.`, 1800);
     try { mod.player && mod.player.gagnerXp && mod.player.gagnerXp('chasse', 2); } catch (e) {}
   });
 }
@@ -177,7 +177,7 @@ function recolter(m, lenteur) {
     if (!r || !r.ok) { message('Impossible.'); return; }
     for (const x of r.rendu || []) if (x.qty > 0) mod.inv.addItem(x.id, x.qty);
     sfx(R.souche ? 'porte_coup' : 'loot');
-    message(`${R.souche ? 'L\'arbre tombe' : 'Coupé'}. Récupéré : ${(r.rendu || []).map(x => `${nomMin(x.id)} ×${x.qty}`).join(', ')}.`, 2600);
+    message(`${R.souche ? 'L’arbre tombe' : 'C’est coupé'}. Tu récupères : ${(r.rendu || []).map(x => `${nomMin(x.id)} ×${x.qty}`).join(', ')}.`, 2600);
     try { mod.player && mod.player.gagnerXp && (mod.player.gagnerXp('force', R.souche ? 6 : 2), mod.player.gagnerXp('construction', 1)); } catch (e) {}
     // la hache s'use sur le bois
     try { if (R.souche && mod.inv.userArme && G.player.equip.arme && mod.inv.def(G.player.equip.arme).usage?.includes('abattre')) mod.inv.userArme(4); } catch (e) {}

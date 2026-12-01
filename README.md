@@ -1,7 +1,8 @@
 # One More Day — v4
 
 Survival-horror **adulte** (violent, gore) en français, dans le **vrai Salon-de-Provence** et le pays salonais.
-Jouable sur **PC** et **Android** (PWA, hors-ligne), **seul ou à deux**. Web pur (HTML/CSS/JS, sans build).
+**Un jeu pour téléphone, d'abord** : pensé pour Android, tenu en paysage et joué au doigt (PWA, hors-ligne) ; il se joue
+aussi sur PC, au clavier et à la souris. **Seul ou à deux**. Web pur (HTML/CSS/JS, sans build).
 
 > Salon, trois semaines après « le Mercredi », le jour de marché où la ville s'est mise à mordre.
 > Tu te réveilles dans une housse mortuaire, au cimetière Saint-Roch. Ton étiquette dit : « décès constaté le 6 septembre ».
@@ -13,14 +14,15 @@ Jouable sur **PC** et **Android** (PWA, hors-ligne), **seul ou à deux**. Web pu
 | **1. Exploration — et combat** | Dans un lieu (cimetière, Tour de l'Horloge, Empéri, hôpital…) : déplacement libre vue de dessus, lampe torche, obscurité réelle, morts qui voient et entendent, fouille des meubles en temps réel, documents, personnages. **On se bat sur place, en temps réel** : **frapper** (tape = coup rapide, 3 tapes en rythme = enchaînement, maintenir = coup chargé), **pousser**, **achever** un mort à terre. Aucun raté au hasard : si le coup atteint le mort, il porte. Les morts arment leur coup (bras levés, arc rouge = coup, ambre = empoignade) puis se jettent sur toi : il n'y a pas d'esquive, on recule, on pousse, on les interrompt. À deux : côte à côte, on se relève l'un l'autre. |
 | **2. La carte** | Carte illustrée « plan abîmé » de Salon et du pays salonais, **positions et distances réelles** (OpenStreetMap). On choisit une destination (distance, durée, risque, allure) ; l'écran de voyage affiche **« il te reste 640 m »** et les **rencontres** surgissent en chemin. Une rencontre qui tourne mal = une **embuscade jouable** sur un bout de route. |
 
-**Contrôles** — PC : ZQSD, le personnage regarde la souris ; Maj = courir, C = s'accroupir ; clic gauche = frapper
+**Contrôles** — Téléphone (la référence) : joystick n'importe où ; à droite, gros bouton **Frapper** et **Pousser** (visée
+assistée), **Interagir** avec son petit rond « autres actions » ; petites icônes pour courir, s'accroupir, chercher par terre
+et voir les objets au sol. Arme à feu en main : le gros bouton tire (maintenir = viser), un bouton à part frappe à la crosse,
+**Recharger** apparaît.
+PC : ZQSD, le personnage regarde la souris ; Maj = courir, C = s'accroupir ; clic gauche = frapper
 (maintenir = coup chargé), clic droit ou Espace = repousser ; arme à feu en main : clic droit maintenu = viser, clic gauche =
 tirer (sans viser : coup de crosse), R = recharger. E = interagir / fouiller, O = chercher par terre, P = objets au sol autour,
 G = autres actions ici, F = lampe, I = sac, Tab ou M = plan du lieu, X = échanger les mains, B = dos ↔ main,
 1-4 = ceinture (réappuyer : ranger), H = aide des commandes.
-Mobile : joystick n'importe où ; à droite, gros bouton **Frapper** et **Pousser** (visée assistée), **Interagir** avec son petit
-rond « autres actions » ; petites icônes pour courir, s'accroupir, chercher par terre et voir les objets au sol.
-Arme à feu en main : le gros bouton tire (maintenir = viser), un bouton à part frappe à la crosse, **Recharger** apparaît.
 **Pas de fil d'Ariane** : un nouvel objectif est annoncé une fois, puis il reste dans le **Journal** (onglet Objectifs) et,
 quand ton personnage connaît le lieu, il est marqué sur la carte de Salon ; une mission en cours sur place dit en mots où tu en es.
 
@@ -38,9 +40,10 @@ fatigue, blessures localisées, « le mal »), 3 difficultés (Récit, Survie, C
 
 ## Lancer
 
+- **Téléphone Android** (la plateforme de référence) : ouvrir l'adresse en ligne dans Chrome → « Ajouter à l'écran
+  d'accueil ». Se joue en paysage. Depuis le PC, `Jouer sur Android.bat` l'installe par câble USB ou par le Wi-Fi.
 - **PC** : double-clic sur `Lancer le jeu.bat` (Node.js), puis http://localhost:8420.
 - **En ligne** : https://pgrmcreate.github.io/onemoreday/ (redéployé à chaque push sur `master`).
-- **Android** : ouvrir l'adresse dans Chrome → « Ajouter à l'écran d'accueil ». Se joue en paysage.
 - **Publier** : double-clic sur `Publier la mise a jour.bat` (fait un `git push origin master`).
 
 ## Jouer à deux

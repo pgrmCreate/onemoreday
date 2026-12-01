@@ -57,11 +57,11 @@ function abandonnerCommun() {
 async function situation() {
   const vue = await import('../explore/vue.js');
   const V = vue.etatDebug();
-  if (!V || V.arene) return { ok: false, raison: flow.tempsCourant() === 'exploration' ? 'Pas ici.' : 'Il faut être à l’abri, dans un lieu, pour dormir.' };
+  if (!V || V.arene) return { ok: false, raison: flow.tempsCourant() === 'exploration' ? 'Tu ne peux pas dormir ici.' : 'Il faut être à l’abri, dans un lieu, pour dormir.' };
   const j = V.j, E = V.E;
-  if (alarmeProche(V)) return { ok: false, raison: 'Impossible de dormir avec cette alarme qui hurle tout près.', V };
+  if (alarmeProche(V)) return { ok: false, raison: 'Tu ne peux pas dormir avec cette alarme qui hurle tout près.', V };
   const chasse = V.zListe.some(z => z.etage === j.etage && (z.etat === 'chasse' || (z.etat === 'alerte' && z.alerte > 0.4)));
-  if (chasse) return { ok: false, raison: 'Impossible : des morts te cherchent.' };
+  if (chasse) return { ok: false, raison: 'Des morts te cherchent. Tu ne peux pas dormir maintenant.' };
   const ij = icase(E, j.x, j.y), pid = ij >= 0 ? E.piece[ij] : -1;
   const P = pid >= 0 ? V.niveau.pieces[pid] : null;
   // un refuge habité (js/explore/refuge.js) protège ses pièces sansMorts — pas la montée dehors ; au siège, il ne protège plus
@@ -94,8 +94,8 @@ async function situation() {
     const mortsIci = V.zListe.some(z => { if (z.etage !== j.etage) return false; const i = icase(E, z.x, z.y); return i >= 0 && abri.has(E.piece[i]); });
 
     sur = ouvertes === 0 && !mortsIci;
-    raisonRisque = mortsIci ? 'un mort est dans la pièce' : ouvertes ? `${ouvertes} porte${ouvertes > 1 ? 's' : ''} ouverte${ouvertes > 1 ? 's' : ''}` : '';
-  } else if (!sur) raisonRisque = 'dehors, à découvert';
+    raisonRisque = mortsIci ? 'un mort est dans la pièce' : ouvertes ? `il reste ${ouvertes} porte${ouvertes > 1 ? 's' : ''} ouverte${ouvertes > 1 ? 's' : ''}` : '';
+  } else if (!sur) raisonRisque = 'tu es dehors, à découvert';
   const mortsPresents = V.zListe.length > 0;
   return { ok: true, sur, raisonRisque, mortsPresents, danger: (V.L && V.L.danger) || 0.3, V };
 }
@@ -103,10 +103,10 @@ async function situation() {
 // ---------- Le couchage ----------
 const maj1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function texteCouchage(C, avecSac) {
-  if (C.categorie === 'sol') return 'Par terre. Tu dormiras mal : tu ne seras pas vraiment {reposé|reposée}, et tu te réveilleras {courbaturé|courbaturée}.';
+  if (C.categorie === 'sol') return 'Par terre, tu dormiras mal : tu ne seras pas vraiment {reposé|reposée}, et tu te réveilleras {courbaturé|courbaturée}.';
   if (C.categorie === 'mauvais') return `${C.nom ? maj1(C.nom) : 'Ce couchage'} : on y dort mal. Tu ne récupéreras pas complètement.`;
   if (C.categorie === 'moyen') return avecSac ? `${C.nom ? maj1(C.nom) + ', dans ton sac de couchage' : 'Par terre, dans ton sac de couchage'} : ça ira pour une nuit.` : `${C.nom ? maj1(C.nom) : 'Ce couchage'} : ça ira pour une nuit.`;
-  return 'Un vrai lit : tu récupéreras bien.';
+  return 'C’est un vrai lit. Tu récupéreras bien.';
 }
 const ICI = { sol: 'par terre', mauvais: 'sur un mauvais couchage', moyen: '', correct: 'dans un vrai lit' };
 
@@ -178,12 +178,12 @@ export async function ouvrirSommeil({ couchage = null } = {}) {
   boite.append(el('h3', {}, C.nom ? `Dormir : ${C.nom}` : 'Dormir'),
     el('p', { class: 'som-etat' }, fat >= SO().FATIGUE_MAX_POUR_DORMIR ? 'Tu n’as pas sommeil.' : fat < 25 ? 'Tu tombes de sommeil.' : 'Tu as besoin de dormir.'),
     parTerre ? null : el('p', { class: 'som-couchage som-' + C.categorie }, genrer(texteCouchage(C, avecSac))));
-  if (parTerre) boite.append(el('p', { class: 'som-alerte' }, genrer('Tu ne t’allonges pas à même le sol tant que tu tiens debout : il te faut un couchage, même un lit de feuilles. Ici, seul{|e} l’épuisement te ferait dormir.')));
+  if (parTerre) boite.append(el('p', { class: 'som-alerte' }, genrer('Tu ne t’allonges pas à même le sol tant que tu tiens debout : il te faut un couchage, même un lit de feuilles. Ici, tu ne dormirais qu’{épuisé|épuisée}.')));
   boite.append(el('p', { class: !sit.ok || !(sit.sur || guide) ? 'som-alerte' : 'som-sur' }, !sit.ok ? sit.raison : guide
-    ? 'René veille sur le camp.' : sit.sur ? 'Tu es à l’abri.' : `Le lieu est exposé (${sit.raisonRisque || 'des morts rôdent'}). Ferme les portes ou barricade-toi.`));
+    ? 'René veille sur le camp.' : sit.sur ? 'Tu es à l’abri.' : `Le lieu est exposé : ${sit.raisonRisque || 'des morts rôdent'}. Ferme les portes ou barricade-toi.`));
   boite.append(el('p', {}, ambiance.sources.length ? `Tu entends ${ambiance.sources.join(' et ')}. Ton sommeil risque d’être haché.` : 'Les alentours sont calmes.'));
   boite.append(el('p', {}, guide ? 'Tu dormiras jusqu’au matin.' : 'Sans alarme, tu dors jusqu’à ne plus pouvoir récupérer sur ce couchage.'));
-  if (G.mode !== 'solo') boite.append(el('p', { class: 'som-coop' }, 'Vous devez accepter de dormir ensemble. Le premier réveillé réveille l’autre.'));
+  if (G.mode !== 'solo') boite.append(el('p', { class: 'som-coop' }, 'Vous devez décider ensemble de dormir. Le premier réveillé réveille l’autre.'));
   const peut = sit.ok && fat < SO().FATIGUE_MAX_POUR_DORMIR && !parTerre;
   const lancer = async plan => {
     if (G !== g) { fermer(); return; }
@@ -212,7 +212,7 @@ export async function ouvrirSommeil({ couchage = null } = {}) {
       lancer({ alarme: t, regleePar: nouvelId() });
     } }, 'Dormir avec l’alarme');
     boite.append(el('div', { class: 'som-reglage' }, el('label', { for: 'som-alarme' }, 'Alarme de ta montre'), saisie, apercu, bouton));
-  } else boite.append(el('p', { class: 'som-etat' }, 'Seule une montre digitale portée permet de régler une alarme.'));
+  } else boite.append(el('p', { class: 'som-etat' }, 'Pour régler une alarme, il faut porter une montre digitale.'));
   boite.append(erreur, el('button', { class: 'btn som-annuler', type: 'button', onclick: fermer }, 'Annuler'));
   document.body.append(fen);
 }
@@ -284,7 +284,7 @@ export async function lancerApresAccord(offre, couchageInvite = null) {
   couchage ||= couchageIci(sit.V).categorie;
   if (!sit.ok || (locale && !aUneAlarme(G.player))) {
     coop?.envoyer({ t: 'sommeil_fin' }); abandonnerCommun();
-    emit('toast', { texte: !sit.ok ? sit.raison : 'Ta montre digitale n’est plus au poignet : le sommeil est annulé.' }); return;
+    emit('toast', { texte: !sit.ok ? sit.raison : 'Tu n’as plus ta montre digitale au poignet. Vous restez éveillés.' }); return;
   }
   executer(plan, sit, couchage, locale);
 }
@@ -409,7 +409,7 @@ async function executer(plan, sit, couchage = 'sol', alarmeLocale = false) {
   else if (dormi) texte += ' Tu te sens {reposé|reposée}.';
   if (cb) texte += ' Tu as des courbatures.';
   if (sources.size && dormi) texte += ` Tu entendais ${[...sources].join(' et ')} : il t’a fallu plus longtemps pour récupérer.`;
-  if (autre === 'muet') texte += ` Plus de nouvelles de ${c.pairNom()} : tu te lèves.`;
+  if (autre === 'muet') texte += ` Tu n’as plus de nouvelles de ${c.pairNom()} : tu te lèves.`;
   else if (autre === 'debout' && !alarme && !plafond) texte += ` ${c.pairNom()} est debout : tu te lèves aussi.`;
   if (!heureConnue() && dormi) texte += ` ${PHRASES_REVEIL[momentVague()]}`;
   // Un bip local discret, seulement si l'alarme a effectivement atteint son heure.

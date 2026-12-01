@@ -59,10 +59,10 @@ export default plan({
   e.entree('cour', 31, 22);
   e.semer('cendres', 30, 18, 3, 3, 3); e.semer('papiers', 20, 13, 23, 12, 4);
   // le camp : M. Vidal au feu, et huit lycéens
-  e.pnj('emp_vidal', 29, 19, { nom: 'M. Vidal', style: S.adulte, dir: 0, repliques: ['Ici, on fait cours tous les matins. L’histoire, surtout : Salon a déjà tenu des sièges.', 'Tu dors où tu veux, mais tu respectes les règles écrites sur l’ardoise. Les règles sont les mêmes pour tout le monde.', 'Ils avaient quinze ans le jour du Mercredi. Je n’allais pas les laisser seuls au lycée.', 'Une radio, dans la plaine, parle d’un pont sur la Durance. Nous ne sommes pas assez pour traverser tout ça à pied.'] });
-  e.pnj('emp_feu_1', 33, 20, { nom: 'Maëlys', style: S.doudoune, dir: Math.PI, repliques: ['On se relaie pour entretenir le feu toute la nuit. Deux heures chacun.', 'Si tu as des piles, Vidal te dira merci. Il ne le dit jamais.'] });
+  e.pnj('emp_vidal', 29, 19, { nom: 'M. Vidal', style: S.adulte, dir: 0, repliques: ['Ici, on fait cours tous les matins. L’histoire, surtout : Salon a déjà tenu des sièges.', 'Tu dors où tu veux, mais tu respectes les règles écrites sur l’ardoise. Elles sont les mêmes pour tout le monde.', 'Ils avaient quinze ans le jour du Mercredi. Je n’allais pas les laisser seuls au lycée.', 'Une radio, dans la plaine, parle d’un pont sur la Durance. Nous ne sommes pas assez nombreux pour traverser tout ça à pied.'] });
+  e.pnj('emp_feu_1', 33, 20, { nom: 'Maëlys', style: S.doudoune, dir: Math.PI, repliques: ['On se relaie pour entretenir le feu toute la nuit. Deux heures chacun.', 'Si tu as des piles, Vidal te dira merci. Il le dit jamais, d’habitude.'] });
   e.pnj('emp_feu_2', 30, 21, { nom: 'Kylian', style: S.sweat_rouge, dir: -Math.PI / 2, repliques: ['Pois chiches ce soir. Et demain. Et après-demain.', 'Le réchaud ? Plus de gaz depuis lundi.'] });
-  e.pnj('emp_feu_3', 33, 18, { nom: 'Sami', style: S.parka, dir: Math.PI * 0.8, repliques: ['Tu viens d’où, toi ? Personne ne monte jusqu’ici.', 'Mon frère est en bas, au lycée. Enfin, il était.'] });
+  e.pnj('emp_feu_3', 33, 18, { nom: 'Sami', style: S.parka, dir: Math.PI * 0.8, repliques: ['Tu viens d’où, toi ? Personne monte jusqu’ici.', 'Mon frère est en bas, au lycée. Il y était, en tout cas.'] });
   e.pnj('emp_table_1', 26, 14, { nom: 'Chloé', style: S.sweat_gris, dir: Math.PI / 2, repliques: ['On cuisine ce qu’on trouve. Même les orties.', 'Règle numéro trois : on fait bouillir l’eau. Toujours.'] });
   e.pnj('emp_table_2', 27, 19, { nom: 'Yanis', style: S.pull, dir: Math.PI / 2, repliques: ['Le couteau, tu le rends quand tu as fini.', 'Vidal note tout, même les patates.'] });
   e.pnj('emp_lecteur', 35, 22, { nom: 'Mathis', style: S.parka, dir: Math.PI, repliques: ['« Le Comte de Monte-Cristo ». J’en suis au tome deux. On a le temps.', 'Chut. Je lis.'] });
@@ -80,7 +80,7 @@ export default plan({
   e.escalier('monte', po.x0, po.y0 + 1, 2, 4);
   e.objet('barriere', 33, 35, { w: 2, h: 1, nom: 'la grille de chantier', conteneur: false });
   e.objet('palette', 34, 33, { w: 2, h: 1, nom: 'les palettes', conteneur: false });
-  e.pnj('emp_hugo', 30, 34, { nom: 'Hugo', style: S.casque, dir: Math.PI / 2, repliques: ['On ouvre seulement aux gens que Vidal nous dit de laisser entrer.', 'Le sabre ? Il vient du musée. Il coupe encore.'] });
+  e.pnj('emp_hugo', 30, 34, { nom: 'Hugo', style: S.casque, dir: Math.PI / 2, repliques: ['On ouvre qu’à ceux que Vidal nous dit de laisser entrer.', 'Le sabre ? Il vient du musée. Il coupe encore.'] });
   e.pnj('emp_mehdi', 33, 32, { nom: 'Mehdi', style: S.casque, dir: Math.PI / 2, repliques: ['Pas de morsure ? Montre tes bras.', 'La nuit, on entend la ville. Ça ne s’arrête jamais.'] });
 
   // --- la cour Nord, Jardin des Simples (26 × 6, dehors) ---
@@ -106,7 +106,7 @@ export default plan({
     portes: [{ cote: 'e', a: 3, nom: 'la porte du dortoir' }] });
   for (let k = 0; k < 6; k++) { e.objet('matelas', dor.x0 + k * 2, dor.y0, { nom: 'un matelas' }); e.objet('matelas', dor.x0 + k * 2, dor.y1 - 1, { nom: 'un matelas' }); }
   e.semer('papiers', dor.x0, dor.y0 + 2, 12, 4, 3);
-  e.pnj('emp_dortoir', dor.x0 + 6, dor.y0 + 4, { nom: 'Nora', style: S.pull, dir: Math.PI / 2, repliques: ['Chut. Ceux qui ont monté la garde cette nuit dorment.', 'Si Vidal t’accepte, tu auras un matelas. Le dernier, près de la fenêtre.'] });
+  e.pnj('emp_dortoir', dor.x0 + 6, dor.y0 + 4, { nom: 'Nora', style: S.pull, dir: Math.PI / 2, repliques: ['Moins fort. Ceux qui ont monté la garde cette nuit dorment.', 'Si Vidal t’accepte, tu auras un matelas. Le dernier, près de la fenêtre.'] });
 
   // --- le réfectoire et la salle de classe ---
   const ref = e.piece(6, 21, 14, 8, { nom: 'Le réfectoire', sol: 'tomettes', mur: 'pierre', sombre: 1, sansMorts: true, toit: 'tuiles',
@@ -115,7 +115,7 @@ export default plan({
   e.objet('table', ref.x0 + 3, ref.y0 + 2, { w: 6, h: 1, nom: 'la longue table' });
   e.objet('banc', ref.x0 + 3, ref.y0 + 1, { w: 6, h: 1 }); e.objet('banc', ref.x0 + 3, ref.y0 + 3, { w: 6, h: 1 });
   e.objet('cheminee', ref.x0, ref.y0, { nom: 'la cheminée-cuisinière', conteneur: false });
-  e.objet('plan_mural', ref.x0 + 6, ref.y0 - 1, { nom: 'le tableau noir', message: 'Le tableau noir. À la craie : « Cours 9 h. Histoire : les sièges de Salon. »' });
+  e.objet('plan_mural', ref.x0 + 6, ref.y0 - 1, { nom: 'le tableau noir', message: 'Sur le tableau noir, à la craie : « Cours 9 h. Histoire : les sièges de Salon. »' });
   e.objet('caisson', ref.x1, ref.y1, { nom: 'les réserves du groupe', conteneur: false, message: 'Les réserves du groupe. Tout est compté sur l’ardoise : on ne se sert pas.' });
   e.objet('caisson', ref.x1 - 1, ref.y1, { nom: 'les réserves du groupe', conteneur: false, message: 'Les réserves du groupe. Tout est compté sur l’ardoise : on ne se sert pas.' });
 
@@ -125,7 +125,7 @@ export default plan({
   e.objet('bureau', ga.x0 + 1, ga.y0, { w: 2, h: 1, nom: 'le bureau de Vidal', marqueur: 'journal_vidal', conteneur: false });
   e.objet('lit_camp', ga.x0, ga.y1 - 1, { nom: 'le lit de camp de Vidal' });
   e.objet('armoire', ga.x0 + 4, ga.y1, { w: 2, h: 1 });
-  e.objet('plan_mural', ga.x0 + 4, ga.y0 - 1, { nom: 'la carte du quartier', message: 'Une carte du quartier, épinglée. Des croix rouges sur le lycée, la mairie, la place Crousillat. Une croix verte sur le château.' });
+  e.objet('plan_mural', ga.x0 + 4, ga.y0 - 1, { nom: 'la carte du quartier', message: 'Une carte du quartier est épinglée au mur, avec des croix rouges sur le lycée, la mairie et la place Crousillat. Le château a une croix verte.' });
   e.escalier('monte', ga.x1 - 1, ga.y0, 2, 4);
   e.lumiere('lanterne', ga.x0 + 2.5, ga.y0 + 1.2, { r: 4.5, i: 0.7 });
   e.pnj('emp_inventaire', ga.x0 + 6, ga.y0 + 4, { nom: 'M. Ferrand', style: S.adulte, dir: Math.PI, repliques: ['Quarante-deux conserves. Trente et une bouteilles. Je recompte demain.', 'J’étais intendant au lycée. Je le suis toujours, en somme.'] });
@@ -167,7 +167,7 @@ export default plan({
   e1.nommer(40, 34, 'Le chemin de ronde', { sol: 'paves', exterieur: true, sansMorts: true });
   for (const x of [12, 24, 40, 52]) e1.lumiere('lanterne', x + 0.5, 34.5, { r: 3.5, i: 0.55 });
   e1.objet('fut', 36, 35, { nom: 'le seau de pierres' }); e1.objet('fut', 18, 35, { nom: 'les bouteilles d’essence' });
-  e1.pnj('emp_guet_1', 20, 35, { nom: 'Baptiste', style: S.parka, dir: Math.PI / 2, repliques: ['D’ici, on voit toute la montée. Rien ne passe sans qu’on le voie.', 'L’arbalète, c’est Mehdi qui l’a faite. Elle tire à peu près droit.'] });
+  e1.pnj('emp_guet_1', 20, 35, { nom: 'Baptiste', style: S.parka, dir: Math.PI / 2, repliques: ['D’ici, on voit toute la montée. Rien ne passe sans qu’on le sache.', 'L’arbalète, c’est Mehdi qui l’a faite. Elle tire à peu près droit.'] });
   e1.pnj('emp_guet_2', 62, 20, { nom: 'Sarah', style: S.doudoune, dir: 0, repliques: ['Je compte les morts sur l’avenue. Hier, trente. Aujourd’hui, quarante et un.', 'Ne reste pas en haut des créneaux, on te verrait de loin.'] });
   // la tour d'angle (nord-est) : la radio
   const to = e1.piece(57, 4, 8, 8, { nom: 'La tour d’angle', sol: 'planches', mur: 'pierre', sombre: 1, sansMorts: true,

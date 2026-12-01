@@ -50,7 +50,7 @@ export const ITEMS = {
     nom: 'Couteau de cuisine', type: 'arme', poids: 0.3, espace: 1, volume: 0.25,
     dmg: [7, 11], vitesse: 400, sta: 5, allonge: 0, charge: 1.4, stagger: 0.05, crit: 0.15,
     dur: 40, bruit: 0, skill: 'dexterite', reparation: 'lame', usage: ['couper', 'ouvrir'],
-    desc: 'La lame est encore propre. Ça ne durera pas — mais bien aiguisée, elle tient plus longtemps qu\'on ne croit.',
+    desc: 'La lame est encore propre, et ça ne durera pas. Bien aiguisée, elle tient plus longtemps qu’on ne croit.',
   },
   couteau_poche: {
     nom: 'Couteau de poche', type: 'arme', poids: 0.1, espace: 0, volume: 0.08,
@@ -62,13 +62,13 @@ export const ITEMS = {
     nom: 'Couteau artisanal', type: 'arme', poids: 0.3, espace: 1, volume: 0.2,
     dmg: [5, 9], vitesse: 420, sta: 5, allonge: 0, charge: 1.3, stagger: 0.03, crit: 0.12,
     dur: 18, bruit: 0, skill: 'dexterite', reparation: 'lame', usage: ['couper'],
-    desc: 'Un éclat de verre, un chiffon, du scotch. Ça coupe la chair — et parfois la main qui le tient.',
+    desc: 'Un éclat de verre, un chiffon, du scotch. Ça coupe la chair, et parfois la main qui le tient.',
   },
   couteau_combat: {
     nom: 'Couteau de combat', type: 'arme', poids: 0.35, espace: 1, volume: 0.3,
     dmg: [10, 15], vitesse: 380, sta: 5, allonge: 0, charge: 1.5, stagger: 0.08, crit: 0.2,
     dur: 90, bruit: 0, skill: 'dexterite', reparation: 'lame', usage: ['couper', 'ouvrir'],
-    desc: 'Lame noire, dos dentelé, garde en croix. Fait pour ça. Il glisse entre deux vertèbres comme une clé dans sa serrure.',
+    desc: 'Une lame noire au dos dentelé, avec une garde en croix. Elle est faite pour ça : elle glisse entre deux vertèbres sans forcer.',
   },
   tournevis: {
     nom: 'Tournevis', type: 'arme', poids: 0.15, espace: 0, volume: 0.08,
@@ -80,25 +80,25 @@ export const ITEMS = {
     nom: 'Épieu', type: 'arme', poids: 0.9, espace: 2, volume: 3, long: true,
     dmg: [7, 12], vitesse: 600, sta: 7, allonge: 2, charge: 1.5, stagger: 0.2, crit: 0.1,
     dur: 16, bruit: 0, skill: 'dexterite', reparation: 'bois',
-    desc: 'Une branche taillée en pointe. Ça tient un mort à distance — le temps qu\'elle ne casse pas.',
+    desc: 'Une branche taillée en pointe. Elle tient un mort à distance, tant qu’elle ne casse pas.',
   },
   hachette: {
     nom: 'Hachette', type: 'arme', poids: 0.9, espace: 2, volume: 1.2,
     dmg: [11, 17], vitesse: 620, sta: 9, allonge: 0, charge: 1.8, stagger: 0.3, crit: 0.12,
     dur: 55, bruit: 1, skill: 'force', reparation: 'bois', usage: ['couper', 'abattre', 'elaguer'],
-    desc: 'Une hachette de camping au manche verni. Elle fend une bûche, elle ouvre un crâne : c\'est la même main qui décide.',
+    desc: 'Une hachette de camping au manche verni. Elle fend une bûche, et elle ouvre un crâne tout aussi bien.',
   },
   machette: {
     nom: 'Machette', type: 'arme', poids: 0.8, espace: 2, volume: 1.5, long: true,
     dmg: [13, 20], vitesse: 560, sta: 9, allonge: 1, charge: 1.6, stagger: 0.2, crit: 0.15,
     dur: 50, bruit: 0, skill: 'dexterite', reparation: 'lame', usage: ['couper', 'elaguer'],
-    desc: 'Tranche net. Elle tranche net. Chez eux, les moignons ne saignent même plus.',
+    desc: 'Elle tranche net. Chez eux, les moignons ne saignent même plus.',
   },
   machette_aiguisee: {
     nom: 'Machette aiguisée', type: 'arme', poids: 0.8, espace: 2, volume: 1.5, long: true,
     dmg: [15, 22], vitesse: 560, sta: 9, allonge: 1, charge: 1.6, stagger: 0.2, crit: 0.22,
     dur: 42, bruit: 0, skill: 'dexterite', reparation: 'lame', usage: ['couper'],
-    desc: 'Le fil repris à la pierre, affûté à raser. Il tranche les vertèbres — et s\'use plus vite.',
+    desc: 'Le fil a été repris à la pierre, affûté à raser. Il tranche les vertèbres, mais il s’use plus vite.',
   },
   sabre_cavalerie: {
     nom: 'Sabre de cavalerie', type: 'arme', poids: 1.1, espace: 2, volume: 2, long: true,
@@ -136,7 +136,7 @@ export const ITEMS = {
     nom: 'Tonfa', type: 'arme', poids: 0.6, espace: 1, volume: 0.8,
     dmg: [8, 13], vitesse: 460, sta: 6, allonge: 0, charge: 1.6, stagger: 0.35, crit: 0.05,
     dur: 150, bruit: 1, skill: 'force', reparation: 'metal',
-    desc: 'Le bâton à poignée latérale de la police nationale. Increvable. Il ne tue pas vite, mais il fait reculer, et il ne casse jamais.',
+    desc: 'Le bâton à poignée latérale de la police nationale. Il ne tue pas vite, mais il fait reculer, et il ne casse jamais.',
   },
   batte_baseball: {
     nom: 'Batte de baseball', type: 'arme', poids: 1.1, espace: 2, volume: 3.5, long: true,
@@ -154,31 +154,31 @@ export const ITEMS = {
     nom: 'Tuyau d\'acier', type: 'arme', poids: 1.6, espace: 2, volume: 2.5, long: true,
     dmg: [10, 16], vitesse: 640, sta: 9, allonge: 1, charge: 1.8, stagger: 0.35, crit: 0.06,
     dur: 90, bruit: 2, skill: 'force', reparation: 'metal',
-    desc: 'Résonne comme une cloche à chaque impact. Pas discret. Presque indestructible.',
+    desc: 'Il résonne comme une cloche à chaque impact. Pas discret, mais presque indestructible.',
   },
   pied_de_biche: {
     nom: 'Pied-de-biche', type: 'arme', poids: 2.2, espace: 2, volume: 1.5, long: true,
     dmg: [11, 17], vitesse: 600, sta: 9, allonge: 1, charge: 1.9, stagger: 0.4, crit: 0.1,
     dur: 120, bruit: 1, skill: 'force', reparation: 'metal', usage: ['forcer'],
-    desc: 'Ouvre les portes comme les crânes. L\'outil ultime de la fin du monde.',
+    desc: 'Il ouvre les portes comme les crânes. Aucun outil ne te sert autant.',
   },
   pelle: {
     nom: 'Pelle', type: 'arme', poids: 2.0, espace: 3, volume: 10, long: true,
     dmg: [10, 16], vitesse: 720, sta: 11, allonge: 2, charge: 1.8, stagger: 0.4, crit: 0.06,
     dur: 80, bruit: 2, skill: 'force', deux_mains: true, reparation: 'bois', usage: ['creuser'],
-    desc: 'La pelle du fossoyeur de Saint-Roch, le fer poli par des milliers de pelletées. Le tranchant sur la nuque, à bout de bras, et ils ne se relèvent plus.',
+    desc: 'Une pelle ordinaire, le fer usé par des milliers de pelletées. Le tranchant sur la nuque, à bout de bras, et ils ne se relèvent plus.',
   },
   hache_pompier: {
     nom: 'Hache de pompier', type: 'arme', poids: 3.2, espace: 3, volume: 6, long: true,
     dmg: [18, 27], vitesse: 880, sta: 14, allonge: 1, charge: 2.2, stagger: 0.55, crit: 0.12,
     dur: 70, bruit: 1, skill: 'force', deux_mains: true, reparation: 'bois', usage: ['forcer', 'couper', 'abattre'],
-    desc: 'Lourde, lente, définitive. Un seul bon coup suffit souvent.',
+    desc: 'Elle est lourde et lente, mais un seul bon coup suffit souvent.',
   },
   masse_chantier: {
     nom: 'Masse de fortune', type: 'arme', poids: 3.4, espace: 3, volume: 6, long: true,
     dmg: [16, 25], vitesse: 1000, sta: 16, allonge: 1, charge: 2.3, stagger: 0.7, crit: 0.08,
     dur: 55, bruit: 2, skill: 'force', deux_mains: true, reparation: 'bois', usage: ['marteler', 'forcer'],
-    desc: 'Une brique scotchée au bout d\'un tuyau d\'acier. Chaque impact sonne comme un accident de chantier. Rien ne reste debout.',
+    desc: 'Une brique scotchée au bout d’un tuyau d’acier. Chaque impact sonne comme un accident de chantier, et rien ne reste debout.',
   },
 
   // =========================== ARMES À FEU & TRAIT ===========================
@@ -208,7 +208,7 @@ export const ITEMS = {
     dmg: [22, 32], vitesse: 1200, sta: 5, allonge: 2, charge: 1, stagger: 0.5, crit: 0.25,
     dur: 30, bruit: 0, skill: 'visee', deux_mains: true, reparation: 'bois', crosse: [3, 6],
     tir: { munition: 'carreau_fortune', capacite: 1, precision: 0.7, recharge: 3200, portee: 2, recuperable: 0.6 },
-    desc: 'Un arc de planche, des ressorts de sommier, un câble en guise de corde. Lente à armer, silencieuse comme la mort.',
+    desc: 'Un arc de planche, des ressorts de sommier, un câble en guise de corde. Elle est lente à armer, mais elle tire sans un bruit.',
   },
 
   // =========================== MUNITIONS ===========================
@@ -222,18 +222,18 @@ export const ITEMS = {
   },
   munitions_556: {
     nom: 'Munitions 5,56 mm', type: 'munition', poids: 0.012, espace: 0, volume: 0.0015,
-    desc: 'Des cartouches militaires en vrac, encore grasses d\'huile. Rares, bruyantes, décisives.',
+    desc: 'Des cartouches militaires en vrac, encore grasses d’huile. Elles sont rares, et elles font du bruit.',
   },
   carreau_fortune: {
     nom: 'Carreau de fortune', type: 'munition', poids: 0.06, espace: 0, volume: 0.05,
-    desc: 'Du bois taillé, une vis limée en pointe. Ça part de travers, mais ça part sans bruit — et ça se ramasse.',
+    desc: 'Du bois taillé, une vis limée en pointe. Ça part de travers, mais ça part sans bruit, et ça se ramasse.',
   },
 
   // =========================== LANCERS & LEURRES ===========================
   brique: {
     nom: 'Brique', type: 'jet', poids: 1.8, espace: 1, volume: 1.4,
     jet: { portee: 6, bruit: 6, dmg: [7, 13], stagger: 0.4, combat: true },
-    desc: 'L\'arme la plus vieille du monde. Vise la tête — ou la vitrine d\'en face, pour qu\'ils regardent ailleurs.',
+    desc: 'L’arme la plus vieille du monde. Vise la tête, ou la vitrine d’en face pour qu’ils regardent ailleurs.',
   },
   cocktail_molotov: {
     nom: 'Cocktail Molotov', type: 'jet', poids: 0.8, espace: 1, volume: 0.8,
@@ -243,7 +243,7 @@ export const ITEMS = {
   couteau_lancer: {
     nom: 'Couteau de lancer', type: 'jet', poids: 0.25, espace: 0, volume: 0.08,
     jet: { portee: 6, bruit: 0, dmg: [9, 15], crit: 0.2, recuperable: 0.7, combat: true },
-    desc: 'Un éclat de verre lesté d\'un ressort, équilibré au scotch. Dans l\'œil ou dans le mur — question d\'entraînement.',
+    desc: 'Un éclat de verre lesté d’un ressort, équilibré au scotch. Dans l’œil ou dans le mur : c’est une question d’entraînement.',
   },
   petards: {
     nom: 'Pétards', type: 'jet', poids: 0.1, espace: 0, volume: 0.05,
@@ -253,7 +253,7 @@ export const ITEMS = {
   fusee_detresse: {
     nom: 'Fusée de détresse', type: 'jet', poids: 0.3, espace: 1, volume: 0.3,
     jet: { portee: 10, bruit: 4, lumiere: 8, duree_s: 120, combat: false },
-    desc: 'Une torche de signalisation rouge. Elle brûle deux minutes d\'une lumière de fin du monde, et les morts marchent vers elle comme des papillons.',
+    desc: 'Une torche de signalisation rouge. Elle brûle deux minutes, on la voit de très loin, et les morts marchent vers elle comme des papillons.',
   },
   leurre_sonore: {
     nom: 'Réveil piégé', type: 'jet', poids: 0.3, espace: 1, volume: 0.4,
@@ -320,7 +320,7 @@ export const ITEMS = {
   miel: {
     nom: 'Pot de miel de lavande', type: 'nourriture', poids: 0.5, espace: 1, volume: 0.4,
     kcal: 1500,
-    desc: 'Du miel de Provence, étiquette d\'un apiculteur de Lamanon. Il ne se périme jamais, et il soigne les plaies : les anciens le savaient.',
+    desc: 'Du miel de Provence, avec l’étiquette d’un apiculteur de Lamanon. Il ne se périme jamais, et il soigne aussi les plaies.',
   },
   olives: {
     nom: 'Bocal d\'olives', type: 'nourriture', poids: 0.4, espace: 1, volume: 0.45,
@@ -370,7 +370,7 @@ export const ITEMS = {
   viande_cuite: {
     nom: 'Viande cuite', type: 'nourriture', poids: 0.5, espace: 1, volume: 0.5,
     kcal: 900, perissable: 12,
-    desc: 'L\'odeur te fait saliver — et peut-être pas que toi.',
+    desc: 'L’odeur te fait saliver, et peut-être pas que toi.',
   },
   viande_fumee: {
     nom: 'Viande fumée', type: 'nourriture', poids: 0.35, espace: 1, volume: 0.35,
@@ -400,19 +400,19 @@ export const ITEMS = {
   soupe_conserve: {
     nom: 'Soupe de conserves', type: 'nourriture', poids: 0.7, espace: 1, volume: 0.8,
     kcal: 500, perissable: 12, soif: 15,
-    desc: 'Une boîte allongée d\'eau et bouillie. Chaud dans le ventre, ça vaut tous les discours.',
+    desc: 'Une boîte de conserve allongée d’eau et bouillie. Ça met du chaud dans le ventre.',
   },
   ragout_poisson: {
     nom: 'Bouillabaisse du pauvre', type: 'nourriture', poids: 0.6, espace: 1, volume: 0.7,
     kcal: 700, perissable: 12, soif: 12,
-    desc: 'Deux poissons mijotés entiers dans leur bouillon, un filet d\'huile, des herbes. Marseille n\'est pas loin. Elle ne répond plus, mais elle n\'est pas loin.',
+    desc: 'Deux poissons mijotés entiers dans leur bouillon, un filet d’huile, des herbes. Marseille n’est pas loin, même si elle ne répond plus.',
   },
 
   // =========================== BOISSONS ===========================
   bouteille_eau: {
     nom: 'Bouteille d\'eau', type: 'boisson', poids: 0.55, espace: 1, volume: 0.55,
     soif: 40, rend: 'bouteille_vide',
-    desc: 'Claire. Propre. Précieuse.',
+    desc: 'De l’eau claire et propre.',
   },
   eau_croupie: {
     nom: 'Eau croupie', type: 'boisson', poids: 0.55, espace: 1, volume: 0.55,
@@ -437,14 +437,14 @@ export const ITEMS = {
   alcool_fort: {
     nom: 'Bouteille d\'alcool fort', type: 'boisson', poids: 0.9, espace: 1, volume: 0.8,
     soif: -8, special: 'alcool', usage: ['desinfecter', 'combustible'],
-    desc: 'Pastis, marc ou eau-de-vie. Désinfecte les plaies, calme la douleur, ou brûle les morts. Polyvalent.',
+    desc: 'Pastis, marc ou eau-de-vie. Ça désinfecte les plaies, ça calme la douleur, et ça brûle les morts.',
   },
 
   // =========================== CONTENANTS D'EAU ===========================
   gourde: {
     nom: 'Gourde', type: 'recipient', poids: 0.15, espace: 1, volume: 0.8,
     contenance: 1, recipient: 'ferme',
-    desc: 'Un litre, bouchon à vis, mousqueton au col. Légère, étanche — l\'amie du marcheur, l\'assurance-vie du survivant.',
+    desc: 'Une gourde d’un litre, avec un bouchon à vis et un mousqueton au col. Elle est légère, et elle ne fuit pas.',
   },
   thermos: {
     nom: 'Thermos', type: 'recipient', poids: 0.35, espace: 1, volume: 0.6,
@@ -455,7 +455,7 @@ export const ITEMS = {
     nom: 'Bouteille vide', type: 'recipient', poids: 0.1, espace: 1, volume: 0.55,
     contenance: 1.5, recipient: 'ferme',
     jet: { portee: 8, bruit: 9, combat: false },
-    desc: 'À remplir — d\'eau ou de quelque chose qui brûle. Lancée au loin, elle éclate et ils vont voir.',
+    desc: 'Tu peux la remplir d’eau, ou d’essence. Lancée au loin, elle éclate et ils vont voir.',
   },
   jerrican_gasoil: {
     nom: 'Jerrican de gasoil', type: 'materiau', poids: 9.2, espace: 3, volume: 10.5,
@@ -464,13 +464,13 @@ export const ITEMS = {
   bidon_vide: {
     nom: 'Jerrican', type: 'recipient', poids: 0.6, espace: 2, volume: 10,
     contenance: 10, recipient: 'ferme',
-    desc: 'Un jerrican de 10 litres, bouchon à baïonnette. Dix kilos d\'eau à ras bord — remplis-le à la mesure de ton dos.',
+    desc: 'Un jerrican de 10 litres, bouchon à baïonnette. Dix kilos d’eau quand il est plein : remplis-le à la mesure de ton dos.',
   },
   canette_vide: {
     nom: 'Canette vide', type: 'recipient', poids: 0.02, espace: 0, volume: 0.35,
     contenance: 0.25, recipient: 'ouvert',
     jet: { portee: 8, bruit: 5, recuperable: 1, combat: false },
-    desc: 'Écrasée, rouillée. Accrochée à un fil, elle fait du bruit — lancée dans un couloir aussi.',
+    desc: 'Écrasée, rouillée. Accrochée à un fil, elle fait du bruit, et lancée dans un couloir aussi.',
   },
 
   // =========================== SOINS ===========================
@@ -488,11 +488,11 @@ export const ITEMS = {
   },
   desinfectant: {
     nom: 'Désinfectant', type: 'soin', poids: 0.25, espace: 1, volume: 0.3, soin: 'desinfectant',
-    desc: 'Ça pique à hurler. C\'est bon signe. Tient l\'infection à distance des heures durant — et, versé tout de suite sur une griffure, écarte le pire.',
+    desc: 'Ça pique à hurler, et c’est bon signe. Il tient l’infection à distance des heures durant. Versé tout de suite sur une griffure, il écarte le pire.',
   },
   lingette: {
     nom: 'Lingettes désinfectantes', type: 'soin', poids: 0.1, espace: 0, volume: 0.15, soin: 'desinfectant',
-    desc: 'Un paquet à moitié plein. Ça nettoie vite et sans eau — une désinfection de terrain, le temps de souffler.',
+    desc: 'Un paquet à moitié plein. Ça nettoie vite et sans eau : une désinfection de terrain, le temps de souffler.',
   },
   savon: {
     nom: 'Savon de Marseille', type: 'soin', poids: 0.3, espace: 0, volume: 0.25, soin: 'nettoyer',
@@ -516,7 +516,7 @@ export const ITEMS = {
   },
   attelle: {
     nom: 'Attelle', type: 'soin', poids: 0.4, espace: 1, volume: 1, soin: 'attelle',
-    desc: 'Une planche fendue, des chiffons, du scotch. Ça immobilise un os cassé — du travail propre.',
+    desc: 'Une planche fendue, des chiffons, du scotch. Ça immobilise proprement un os cassé.',
   },
   vitamines: {
     nom: 'Vitamines', type: 'soin', poids: 0.05, espace: 0, volume: 0.05, soin: 'vitamines',
@@ -550,11 +550,11 @@ export const ITEMS = {
   },
   lampe_torche: {
     nom: 'Lampe torche', type: 'outil', poids: 0.3, espace: 1, volume: 0.3, usage: ['lumiere'], carburant: 'piles',
-    desc: 'Un cône de lumière dans le noir — et tout ce que la lumière attire. Elle occupe une main : il n\'en reste qu\'une pour l\'arme. Une paire de piles tient environ dix heures.',
+    desc: 'Un cône de lumière dans le noir, avec tout ce que la lumière attire. Elle occupe une main : il n’en reste qu’une pour l’arme. Une paire de piles tient environ dix heures.',
   },
   lampe_frontale: {
     nom: 'Lampe frontale', type: 'outil', poids: 0.15, espace: 0, volume: 0.2, usage: ['lumiere'], carburant: 'piles',
-    desc: 'L\'élastique est distendu mais la LED est vaillante. Les deux mains libres dans le noir — un luxe inestimable.',
+    desc: 'L’élastique est distendu, mais la LED éclaire encore bien. Elle te laisse les deux mains libres dans le noir.',
   },
   lampe_frontale_fortune: {
     nom: 'Frontale de fortune', type: 'outil', poids: 0.35, espace: 1, volume: 0.4, usage: ['lumiere'], carburant: 'piles',
@@ -562,11 +562,11 @@ export const ITEMS = {
   },
   lampe_huile: {
     nom: 'Lampe à huile', type: 'outil', poids: 0.4, espace: 1, volume: 1.2, usage: ['lumiere'], carburant: 'huile_olive',
-    desc: 'Une boîte de conserve, une mèche de chiffon, un fond d\'huile d\'olive. Une lumière de crèche, douce et courte. Pas de piles, jamais.',
+    desc: 'Une boîte de conserve, une mèche de chiffon, un fond d’huile d’olive. Elle donne une lumière de crèche, douce et courte, sans jamais de piles.',
   },
   torche: {
     nom: 'Torche', type: 'outil', poids: 0.6, espace: 1, volume: 1, usage: ['lumiere', 'allumer'],
-    desc: 'Des chiffons serrés au bout d\'un manche. Deux heures et demie d\'une lumière qui danse — et qui dit à tout le quartier où tu es.',
+    desc: 'Des chiffons serrés au bout d’un manche. Deux heures et demie d’une lumière qui danse, et qui dit à tout le quartier où tu es.',
   },
   piles: {
     nom: 'Piles', type: 'outil', poids: 0.05, espace: 0, volume: 0.02,
@@ -600,7 +600,7 @@ export const ITEMS = {
   },
   trousse_couture: {
     nom: 'Trousse de couture', type: 'outil', poids: 0.1, espace: 0, volume: 0.15, usage: ['coudre'],
-    desc: 'Le petit nécessaire des chambres d\'hôtel : aiguilles, fil blanc, fil noir, deux boutons. Pour les ourlets — ou pour la peau.',
+    desc: 'Le petit nécessaire des chambres d’hôtel : aiguilles, fil blanc, fil noir, deux boutons. Pour les ourlets, ou pour la peau.',
   },
   crochets_serrure: {
     nom: 'Crochets de serrurier', type: 'outil', poids: 0.05, espace: 0, volume: 0.02, usage: ['crocheter'],
@@ -608,7 +608,7 @@ export const ITEMS = {
   },
   tuyau_plastique: {
     nom: 'Tuyau en plastique', type: 'outil', poids: 0.3, espace: 1, volume: 1, usage: ['siphon'],
-    desc: 'Un mètre de tuyau souple. Pour siphonner les réservoirs — le goût de l\'essence reste deux jours.',
+    desc: 'Un mètre de tuyau souple, pour siphonner les réservoirs. Le goût de l’essence reste deux jours.',
   },
   canne_peche: {
     nom: 'Canne à pêche', type: 'outil', poids: 0.8, espace: 2, volume: 3, long: true, usage: ['peche'],
@@ -632,7 +632,7 @@ export const ITEMS = {
   },
   filtre_fortune: {
     nom: 'Filtre de fortune', type: 'outil', poids: 0.2, espace: 1, volume: 0.6, usage: ['filtrer'],
-    desc: 'Une bouteille coupée, bourrée de chiffon et gainée de plastique. L\'eau ressort claire — sans feu, sans bruit.',
+    desc: 'Une bouteille coupée, bourrée de chiffon et gainée de plastique. L’eau en ressort claire, sans feu et sans bruit.',
   },
   filtre_gaz: {
     nom: 'Cartouche filtrante', type: 'outil', poids: 0.25, espace: 1, volume: 0.35,
@@ -647,7 +647,7 @@ export const ITEMS = {
   radio_portable: {
     nom: 'Poste radio', type: 'outil', poids: 3.2, espace: 3, volume: 9, usage: ['radio'], carburant: 'piles', radio: 'piles',
     encombrant: true, deux_mains: true,
-    desc: 'Un gros poste de chantier à antenne télescopique, poignée de métal, haut-parleur grillagé. Il mange des piles, il pèse comme une pierre — et il entend l’armée, Calès, les bulletins. Ça se porte à deux mains.',
+    desc: 'Un gros poste de chantier à antenne télescopique, poignée de métal, haut-parleur grillagé. Il mange des piles et il pèse comme une pierre, mais il entend l’armée, Calès, les bulletins. Ça se porte à deux mains.',
   },
   radio_manivelle: {
     nom: 'Radio à manivelle (bricolée)', type: 'outil', poids: 2.4, espace: 3, volume: 7, usage: ['radio'], radio: 'manivelle',
@@ -666,7 +666,7 @@ export const ITEMS = {
   },
   guide_survie: {
     nom: 'Guide de survie', type: 'livre', poids: 0.4, espace: 1, volume: 0.6, lecture: 30, xp: { chasse: 15, construction: 10, recherche: 15 },
-    desc: 'Un guide de randonneur fanfaron, « survivre en milieu hostile ». Écrit pour les Cévennes, pas pour ça. Mais les nœuds sont les mêmes.',
+    desc: 'Un guide de randonneur fanfaron, « survivre en milieu hostile ». Il a été écrit pour les Cévennes, mais les nœuds sont les mêmes.',
   },
   precis_secourisme: {
     nom: 'Précis de secourisme', type: 'livre', poids: 0.4, espace: 1, volume: 0.6, lecture: 30, xp: { medecine: 30 },
@@ -686,7 +686,7 @@ export const ITEMS = {
   },
   traite_confitures: {
     nom: 'Traité des confitures', type: 'livre', poids: 0.3, espace: 0, volume: 0.4, lecture: 30, xp: { medecine: 15, chasse: 10 },
-    desc: 'Un fac-similé de l\'« Excellent et moult utile opuscule » de Nostradamus, 1555 : fards, confitures, remèdes. Le prophète était apothicaire. Ses recettes, elles, ne mentent pas.',
+    desc: 'Un fac-similé de l’« Excellent et moult utile opuscule » de Nostradamus, 1555 : fards, confitures, remèdes. Avant d’être prophète, il était apothicaire, et ses recettes marchent encore.',
   },
   plans_arbalete: {
     nom: 'Plans griffonnés', type: 'livre', poids: 0.05, espace: 0, volume: 0.02, lecture: 15, xp: { construction: 10 },
@@ -816,11 +816,11 @@ export const ITEMS = {
   },
   bache_plastique: {
     nom: 'Bâche plastique', type: 'materiau', poids: 0.6, espace: 1, volume: 2.5,
-    desc: 'Une bâche de chantier raide de poussière. Toit, sol, linceul — au choix.',
+    desc: 'Une bâche de chantier raide de poussière. Elle sert de toit, de sol ou de linceul.',
   },
   sac_plastique: {
     nom: 'Sac plastique', type: 'materiau', poids: 0.01, espace: 0, volume: 0.02,
-    desc: 'Il en traîne partout, comme avant. Garde l\'eau dehors — ou dedans.',
+    desc: 'Il en traîne partout, comme avant. Il garde l’eau dehors, ou dedans.',
   },
   journal_papier: {
     nom: 'Vieux journaux', type: 'materiau', poids: 0.1, espace: 0, volume: 0.4,
@@ -860,7 +860,7 @@ export const ITEMS = {
   },
   herbes_simples: {
     nom: 'Herbes médicinales', type: 'materiau', poids: 0.05, espace: 0, volume: 0.1,
-    desc: 'Sauge, thym, millepertuis — cueillis au jardin des Simples de l\'Empéri ou dans la garrigue. Les vieux remèdes n\'ont pas de date de péremption.',
+    desc: 'De la sauge, du thym, du millepertuis, cueillis au jardin des Simples de l’Empéri ou dans la garrigue. Les vieux remèdes n’ont pas de date de péremption.',
   },
   huile_olive: {
     nom: 'Bouteille d\'huile d\'olive', type: 'materiau', poids: 0.8, espace: 1, volume: 1.1, usage: ['combustible'],

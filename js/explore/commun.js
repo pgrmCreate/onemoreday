@@ -2,6 +2,7 @@
 // Chaque module reçoit l'état de la vue courante (V) par lier(V) à l'entrée dans un lieu, lier(null) à la sortie.
 import { G } from '../core/state.js';
 import { pref } from '../core/prefs.js';
+import { insecables } from '../core/util.js';
 import { objet } from '../game/donnees.js';
 import { niveauDepuisXp } from '../data/reglages.js';
 import { K } from './niveau.js';
@@ -47,7 +48,7 @@ export const nomObjet = (id) => { const o = objet(id); return o ? o.nom : id; };
 export function outil(id) { return compter(id) > 0 || (G.player.equip && G.player.equip.arme === id); }
 export const capitaliser = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
 
-export function message(t, ms = 2600) { if (!V) return; V.hud.msg.textContent = t; V.hud.msg.classList.add('on'); V.msgT = ms; }
+export function message(t, ms = 2600) { if (!V) return; V.hud.msg.textContent = insecables(t); V.hud.msg.classList.add('on'); V.msgT = ms; }
 export function afficherLieu(t) { if (!V) return; const h = V.hud.lieu; h.textContent = t; h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); }
 
 // Case libre la plus proche d'un marqueur (PNJ posé sur un meuble, entrée sur un objet…).

@@ -63,13 +63,13 @@ const ZONE_JAMBE = /jambe|genou|cuisse|mollet|pied|cheville/i;
 export function vitesse(ctx, { surpoids = ctx.surpoids || 0 } = {}) {
   const A = V().ALLURES[ctx.allure], M = V().MALUS_VITESSE; const raisons = [];
   let v = A.kmh * 1000 / 60;
-  if (surpoids > 0) { v *= 1 + (M.surpoids - 1) * Math.min(1, surpoids); raisons.push('trop chargé'); }
+  if (surpoids > 0) { v *= 1 + (M.surpoids - 1) * Math.min(1, surpoids); raisons.push('tu portes trop lourd'); }
   const P = G ? G.player : null;
   if (P) {
     let pire = 0;
     for (const b of P.blessures || []) if (ZONE_JAMBE.test(b.zone || '') && !b.suturee && !b.attelle) pire = Math.max(pire, b.gravite || 0);
     if (pire >= 2) { v *= M.jambe[Math.min(4, pire)] || 1; raisons.push('tu boites'); }
-    if ((P.fatigue ?? 100) < 25) { v *= M.fatigue; raisons.push('épuisé'); }
+    if ((P.fatigue ?? 100) < 25) { v *= M.fatigue; raisons.push('tu n’en peux plus'); }
   }
   if (ctx.nuit) { v *= M.nuit; raisons.push('dans le noir'); }
   if (ctx.meteo === 'pluie') { v *= M.pluie; raisons.push('sous la pluie'); }

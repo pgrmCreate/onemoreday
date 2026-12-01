@@ -64,9 +64,28 @@ export function charger(mode = 'solo') {
     if (!raw) return null;
     const g = JSON.parse(raw);
     if (!g || g.v !== VERSION) return null;
+    migrerDebut(g);
     G = g;
     return G;
   } catch (e) { console.error('Chargement impossible', e); return null; }
+}
+// Le début a été raccourci le 1er déc. 2026 (au réveil du jour 2, l'enfant a disparu : docs/HISTOIRE_DEBUT_V3.md) : les
+// étapes « vivres », « camp », « nuit », « vigie_haut », « chercher », « nuit3 » n'existent plus. Une partie arrêtée au
+// milieu de l'ancien début reprend au point équivalent du nouveau, sans rien perdre de ce qu'on porte ni de ce qu'on a bâti.
+export function migrerDebut(g) {
+  const W = g && g.world, q = W && W.quetes && W.quetes.q_debut;
+  if (!q || q.faite || !q.etape) return g;
+  const F = W.flags || (W.flags = {}), M = W.missions || {};
+  if (F.mathis_parti) return g;                                             // une partie du nouveau début
+  if (['fourgon', 'bois', 'coin', 'dormir'].includes(q.etape)) return g;    // le premier soir n'a pas changé
+  for (const id of ['m_vivres', 'm_camp']) if (M[id] && M[id].etat === 'active') M[id].etat = 'close';
+  // encore au camp, tout le monde est là : on se recouche, et l'on dort jusqu'au matin comme le premier soir (debut_guide),
+  // pour se réveiller à 7 h, quand Mathis a disparu (bb_reveil ne se joue qu'au petit matin)
+  if (!F.camp_attaque) { q.etape = 'dormir'; F.debut_guide = true; return g; }
+  // le camp a déjà été attaqué : Mathis est avec toi, la porte de la vigie est ouverte
+  Object.assign(F, { mathis_parti: true, vigie_libre: true, mathis_trouve: true });
+  q.etape = F.radio_refuge ? 'route' : F.retour_vu ? 'depart' : 'retour';
+  return g;
 }
 export function aSauvegarde(mode = 'solo') {
   try { const r = localStorage.getItem(CLE[mode] || mode); return !!r && JSON.parse(r).v === VERSION; } catch (e) { return false; }

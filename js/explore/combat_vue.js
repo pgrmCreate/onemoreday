@@ -12,7 +12,6 @@ import { G, setFlag } from '../core/state.js';
 import { pref, setPref } from '../core/prefs.js';
 import { emit } from '../core/bus.js';
 import { REGLAGES } from '../data/reglages.js';
-import { nomMort } from '../data/zombies.js';
 import { statsCombat } from '../game/stats_combat.js';
 import { profilMelee, dureeGeste, chargeDepuisAppui, coutCoup, essouffle, dureeChargePleine } from './combat.js';
 
@@ -61,7 +60,7 @@ export function creerCombatVue(o) {
   let tEpuise = 0;
   function epuise() {
     const t = now(); if (t - tEpuise < 1300) return; tEpuise = t;
-    o.message('À bout de souffle : tu n’as plus la force de frapper ni de pousser. Recule, reprends ton souffle.', 1800);
+    o.message('Tu n’as plus la force de frapper ni de pousser. Recule et reprends ton souffle.', 1800);
     o.sfx('souffle_course', { volume: 0.5 });
   }
   const accroupi = () => !!(o.mouvement && o.mouvement() && o.mouvement().accroupi);
@@ -181,7 +180,7 @@ export function creerCombatVue(o) {
     if (!v || S.mort) return;
     if (garder) S.charge = { t0: now() - RC.TIR.VISEE_MS * 0.35, visee: true };
     const a = etatArmeTir();
-    if (a.balles <= 0) { o.sfx('clic'); o.message('Vide. Recharge (R / bouton Recharger) — ou frappe à la crosse.', 1800); return; }
+    if (a.balles <= 0) { o.sfx('clic'); o.message('Ton arme est vide. Recharge avec R ou le bouton Recharger, ou frappe à la crosse.', 1800); return; }
     const TI = RC.TIR;
     const tv = Math.max(200, TI.VISEE_MS - TI.VISEE_PAR_NIVEAU * ((stats().niveaux || {}).visee || 0));
     const visee = Math.max(0, Math.min(1, (now() - v.t0) / tv)) * (o.j().allure === 'immobile' ? 1 : 0.5);
@@ -199,9 +198,9 @@ export function creerCombatVue(o) {
   function recharger() {
     if (S.mort || !estTir() || S.recharge) return;
     const a = etatArmeTir(); const cap = a.tir.capacite;
-    if (a.balles >= cap) { o.message('Chargeur plein.', 1200); return; }
+    if (a.balles >= cap) { o.message('Ton chargeur est plein.', 1200); return; }
     const dispo = o.inv ? o.inv.countItem(a.tir.munition) : 0;
-    if (!dispo) { o.message('Plus de munitions.', 1600); return; }
+    if (!dispo) { o.message('Tu n’as plus de munitions.', 1600); return; }
     const d = a.tir.recharge * (1 - RC.TIR.RECHARGE_PAR_NIVEAU * ((stats().niveaux || {}).visee || 0));
     S.charge = null;
     S.recharge = { fin: now() + d, duree: d };
@@ -224,7 +223,7 @@ export function creerCombatVue(o) {
   function dos() {
     if (!o.inv || occupe()) return;
     const p = G.player;
-    const r = p.equip.dos ? o.inv.dosVersMain() : p.equip.arme ? o.inv.mainVersDos('arme') : { ok: false, raison: 'Rien à passer dans le dos.' };
+    const r = p.equip.dos ? o.inv.dosVersMain() : p.equip.arme ? o.inv.mainVersDos('arme') : { ok: false, raison: 'Tu n’as rien à passer dans le dos.' };
     if (!r.ok) { o.message(r.raison, 1600); return; }
     S.geste = { type: 'change', t0: now(), duree: REGLAGES.inventaire.CHANGER_MAIN_MS, dir: o.j().dir };
     o.sfx('vetement', { volume: 0.6 }); majStats();
@@ -241,7 +240,7 @@ export function creerCombatVue(o) {
     if (!r.ok) { o.message(r.raison, 1600); return; }
     S.charge = null;
     S.geste = { type: 'change', t0: now(), duree: REGLAGES.inventaire.CHANGER_MAIN_MS, dir: o.j().dir };
-    if (enMain) o.message(`${d.nom || id} : remis à la ceinture.`, 1100);
+    if (enMain) o.message(`Tu remets à la ceinture : ${d.nom || id}.`, 1100);
     o.sfx('clic'); majStats();
   }
   // Ranger ce que tient la main droite là d'où il vient (dos, ceinture, sac).
@@ -250,7 +249,7 @@ export function creerCombatVue(o) {
     const r = o.inv.rangerMain(); if (!r.ok) { o.message(r.raison, 1400); return; }
     S.charge = null;
     S.geste = { type: 'change', t0: now(), duree: REGLAGES.inventaire.CHANGER_MAIN_MS, dir: o.j().dir };
-    o.message({ dos: 'Remis dans le dos.', ceinture: 'Remis à la ceinture.', sac: 'Rangé dans le sac.' }[r.ou] || 'Rangé.', 1100);
+    o.message({ dos: 'C’est remis dans le dos.', ceinture: 'C’est remis à la ceinture.', sac: 'C’est rangé dans le sac.' }[r.ou] || 'C’est rangé.', 1100);
     o.sfx(r.ou === 'dos' ? 'vetement' : 'clic', { volume: r.ou === 'dos' ? 0.6 : 0.4 }); majStats();
   }
 
@@ -360,21 +359,21 @@ export function creerCombatVue(o) {
         if (!S.tuto && !pref('tutoCombat2Vu')) {
           S.tuto = true; try { setPref('tutoCombat2Vu', true); } catch (err) {}
           o.message(o.tactile()
-            ? 'Il arme son coup (arc rouge) : RECULE, POUSSE-le, ou maintiens Frapper pour l\'interrompre. Arc ambre : il veut t\'agripper.'
-            : 'Il arme son coup (arc rouge) : RECULE, clic droit ou Espace pour le repousser, ou maintiens le clic pour un coup qui l\'interrompt.', 7000);
+            ? 'L’arc rouge annonce son coup. Recule, pousse-le, ou maintiens Frapper pour l’interrompre. Un arc ambre veut dire qu’il va t’agripper.'
+            : 'L’arc rouge annonce son coup. Recule, repousse-le au clic droit ou avec Espace, ou maintiens le clic pour l’interrompre.', 7000);
         }
       } break;
       case 'attaque': if (e.joueur === moi && e.issue === 'vide') o.sfx('rate', { volume: 0.3 }); break;
       case 'saisie': if (e.joueur === moi) {
         S.empoigne = { uid: e.uid, requis: e.requis, taps: 0, t0: now(), duree: e.duree, fin: now() + e.duree };
         S.charge = null;
-        o.message(`${nomMort(e.typeMort, e.sexe)} t'agrippe ! Martèle Frapper (${e.requis} fois).`, 2200);
+        o.message(`${e.sexe === 'f' ? 'Une morte' : 'Un mort'} t’agrippe ! ${o.tactile() ? `Tape ${e.requis} fois sur Frapper` : `Clique ${e.requis} fois, vite,`} pour te dégager.`, 2200);
         o.sfx('saisie'); o.vib([40, 30, 40]);
         S.secousse = Math.max(S.secousse, 0.55);
       } break;
       case 'martele': if (e.joueur === moi && S.empoigne) S.empoigne.taps = e.taps; break;
       case 'degage': if (e.joueur === moi) {
-        if (S.empoigne && !e.lache) { o.message('Tu te dégages ! Il tombe : achève-le.', 1500); xp('force', X.empoignade); }
+        if (S.empoigne && !e.lache) { o.message('Tu te dégages ! Il tombe. Achève-le.', 1500); xp('force', X.empoignade); }
         S.empoigne = null;
       } break;
       case 'blessure': if (e.joueur === moi) appliquerBlessure(e); break;

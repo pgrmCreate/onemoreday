@@ -8,6 +8,8 @@
 //     nuit: moment            de 22 h à 6 h (pose 'dort' : il dort ; sans nuit, il continue)
 //     vitesse: 2.2            unités par seconde en marchant (René et sa canne : 1.1 ; un enfant : 2.8)
 //     canne: true             il marche appuyé sur une canne (et la canne tape le sol)
+//     suit: 'joueur'          il te SUIT (un enfant qu'on ramène) : pas de moments ; il reste à `distance` unités derrière
+//                             toi, trotte quand tu t'éloignes, s'arrête quand tu t'arrêtes, change d'étage avec toi
 //   }
 //   moment = {
 //     a: [x, y] | 'pnjId'     où aller d'abord (unités ; le centre d'une case = x + 0,5) ; près d'un autre PNJ : 'pnjId'
@@ -162,18 +164,80 @@ function arriver(V, q, S, m) {
 }
 function dire(S, l) { S.bulle = { txt: l[Math.floor(Math.random() * l.length)], t: 0, duree: 3600 }; S.tBulle = hasard(14000, 26000); }
 
+// ---------- Celui qui te suit (vie.suit) ----------
+// Une place libre à un pas du joueur, d'abord derrière lui.
+function presDuJoueur(V, E, bloque) {
+  const j = V.j, M = grilleMarge(E, bloque);
+  for (let k = 0; k < 8; k++) {
+    const a = j.dir + Math.PI + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * TAU / 8, x = j.x + Math.cos(a) * 1.1, y = j.y + Math.sin(a) * 1.1, i = icase(E, x, y);
+    if (i >= 0 && !M[i]) return [x, y];
+  }
+  return [j.x, j.y];
+}
+// Il change d'étage avec toi : il arrive un instant après, au pied de l'escalier. (V.pnj est refait toutes les 800 ms avec
+// l'étage du plan : c'est l'état S qui garde où il en est.)
+function suivreEtage(V, q, dt, E, bloque) {
+  const S = etatDe(V, q), j = V.j;
+  if (!S.place) { S.place = true; S.etage = j.etage; [S.x, S.y] = presDuJoueur(V, E, bloque); }
+  if (S.etage == null) S.etage = q.etage;
+  if (S.etage !== j.etage) {
+    S.tEtage = (S.tEtage || 0) + dt;
+    if (S.tEtage > 700) { [S.x, S.y] = presDuJoueur(V, E, bloque); S.etage = j.etage; S.tEtage = 0; S.ch = null; S.tPerdu = 0; }
+  } else S.tEtage = 0;
+  q.etage = S.etage;
+}
+function suivre(V, q, S, vie, dt, E, bloque) {
+  const j = V.j, d = Math.hypot(j.x - S.x, j.y - S.y), dist = vie.distance || 1.5;
+  S.pose = null; S.geste = null; S.m = null;
+  S.tBulle -= dt;
+  if (S.bulle) { S.bulle.t += dt; if (S.bulle.t > S.bulle.duree) S.bulle = null; }
+  if (S.ecoute > 0) S.ecoute -= dt;
+  // près de toi (ou tu lui parles) : il attend, tourné vers toi
+  if (d <= dist || S.ecoute > 0) {
+    S.ch = null; S.tPerdu = 0; S.marche = Math.max(0, S.marche - dt / 180);
+    tourner(S, Math.atan2(j.y - S.y, j.x - S.x), dt, 4);
+    return;
+  }
+  // un chemin vers toi, refait quand tu as bougé (deux fois par seconde au plus)
+  S.tCh = (S.tCh || 0) - dt;
+  if (!S.ch || !S.ch.length || (S.tCh <= 0 && Math.hypot((S.cx ?? j.x) - j.x, (S.cy ?? j.y) - j.y) > 0.8)) {
+    let ch = chemin(E, bloque, S.x, S.y, j.x, j.y);
+    // pas de chemin (une porte refermée entre vous) : il ne traverse pas les murs
+    if (ch && ch.length === 1 && ch[0][0] === j.x && ch[0][1] === j.y && !ligneLibre(E.w, E.h, bloque, S.x, S.y, j.x, j.y)) ch = null;
+    S.ch = ch; S.cx = j.x; S.cy = j.y; S.tCh = 450;
+  }
+  const but = S.ch && S.ch[0];
+  // semé pour de bon : au bout de trois secondes, il te retrouve
+  if (!but || d > 16) {
+    S.marche = Math.max(0, S.marche - dt / 180);
+    S.tPerdu = (S.tPerdu || 0) + dt;
+    if (S.tPerdu > 3000) { [S.x, S.y] = presDuJoueur(V, E, bloque); S.ch = null; S.tPerdu = 0; }
+    return;
+  }
+  S.tPerdu = 0;
+  const v = (vie.vitesse || 3.4) * (d > 4.5 ? 1.6 : 1), pas = v * dt / 1000;
+  const dx = but[0] - S.x, dy = but[1] - S.y, db = Math.hypot(dx, dy);
+  if (db <= pas) { S.x = but[0]; S.y = but[1]; S.ch.shift(); }
+  else { S.x += dx / db * pas; S.y += dy / db * pas; tourner(S, Math.atan2(dy, dx), dt, 8); }
+  S.marche = Math.min(1, S.marche + dt / 160);
+  S.tPas -= dt * v / 2.2;
+  if (S.tPas <= 0) { S.tPas = 480; if (d < 7) sfxA('pas_gravier', S.x, S.y, q.etage, 8, 0.35); }
+}
+
 // ---------- À chaque image ----------
 // bloque : la grille fine de l'étage (portes fermées comprises) ; dt en ms.
 export function animerPnj(V, dt, bloque) {
   const E = V.E, j = V.j; if (!E || !V.pnj) return;
   const nuit = estNuit();
   for (const q of V.pnj) {
+    if (q.vie && q.vie.suit) suivreEtage(V, q, dt, E, bloque);
     if (q.etage !== E.id) continue;
     const S = etatDe(V, q);
     const vie = q.vie;
     // sans vie : il reste où le jeu le met (un personnage de mission peut bouger), mais il tourne la tête vers toi
     if (!vie) { S.x = q.x; S.y = q.y; regarderJoueur(V, q, S, dt, q.dir ?? Math.PI / 2); q.tete = S.tete; continue; }
     if (S.vie !== vie) { S.vie = vie; S.m = null; S.i = -1; }
+    if (vie.suit) { suivre(V, q, S, vie, dt, E, bloque); ecrire(q, S, dt); continue; }
     if (S.nuit !== nuit) { S.nuit = nuit; if (S.ecoute <= 0) S.m = null; }
     S.tBulle -= dt;
     if (S.bulle) { S.bulle.t += dt; if (S.bulle.t > S.bulle.duree) S.bulle = null; }

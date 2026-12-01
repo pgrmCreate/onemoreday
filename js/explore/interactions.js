@@ -27,7 +27,7 @@ import { ciblesConstruction, libelleConstruction, agirConstruction, construction
 import { DEMONTABLES } from '../data/construction.js';
 import { recoltable, propositionNature, libelleNature, secondaireNature, agirNature } from './nature.js';
 import { pnjsMissions, ciblesMissions } from './missions_vue.js';
-import { depotIci } from './missions_vue.js';
+import { depotIci, meubleVoulu } from './missions_vue.js';
 import { ecouter } from './pnj_vie.js';
 import { estCellule, carteEnMain, departPar, NOM_COTE } from '../travel/errance.js';
 
@@ -84,7 +84,9 @@ export function chercherCible() {
         if (!DEMONTABLES[m.type] || !secondaireMeuble(m)) continue;   // démonter : seulement avec l'outil
         seul2 = true;
       }
-      garder('m' + m.idx, d, decl ? 0.2 : 0, () => ({ type: 'meuble', m, decl, seul2, etage: E.id, x0: m.x0, y0: m.y0, x1: m.x1 + 1, y1: m.y1 + 1, cx: ux + t / 2, cy: uy + t / 2 }));
+      // le meuble qu'attend l'objectif en cours passe devant tout ce qui l'entoure, où que l'on regarde : à portée de main
+      // du fourgon, E le fouille, même si Martine est à côté (on lui parle alors par le menu des autres actions)
+      garder('m' + m.idx, d, decl ? 0.2 : !seul2 && meubleVoulu(m.cle) ? 2 : 0, () => ({ type: 'meuble', m, decl, seul2, etage: E.id, x0: m.x0, y0: m.y0, x1: m.x1 + 1, y1: m.y1 + 1, cx: ux + t / 2, cy: uy + t / 2 }));
     } else if (code === K.ESC_MONTE || code === K.ESC_DESCEND) {
       const s = n.escaliers.find(e => e.etage === E.id && e.cases.includes(i));
       if (s && s.arrivee) garder('e' + s.cle, d, 0.1, () => ({ type: 'escalier', s, etage: E.id, x0: ux, y0: uy, x1: ux + t, y1: uy + t, cx: ux + t / 2, cy: uy + t / 2 }));

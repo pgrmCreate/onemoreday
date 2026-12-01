@@ -24,11 +24,11 @@ export const SCENES_RENCONTRES = {
   // ═══════════════════════════ SALON ═══════════════════════════
   rv_horde_carrefour: {
     illu: 'carrefour', musique: 'tension', orateur: null,
-    texte: "Le carrefour est noir de monde. Une ambulance est couchée sur le flanc, les portes arrière grandes ouvertes, et autour d’elle, trente morts debout, peut-être plus, se balancent lentement sur place.\n\nQuelque chose dans l’ambulance les retient là, et tu ne veux pas savoir quoi. Le problème, c’est que ta route passe de l’autre côté.",
+    texte: "Le carrefour est noir de monde. Une ambulance est couchée sur le flanc, les portes arrière grandes ouvertes, et autour d’elle, trente morts debout, peut-être plus, se balancent sur place.\n\nQuelque chose dans l’ambulance les retient là, et tu ne veux pas savoir quoi. Le problème, c’est que ta route passe de l’autre côté.",
     choix: [
       {
         label: 'Contourner par les ruelles (+400 m)',
-        texte: "Tu recules sans te retourner, un pas après l’autre, jusqu’au coin de la rue. Puis tu fais un détour de trois pâtés de maisons, les épaules raides, en guettant chaque porte cochère.",
+        texte: "Tu recules sans te retourner, un pas après l’autre, jusqu’au coin de la rue. De là, tu fais un détour de trois pâtés de maisons, les épaules raides, en guettant chaque porte cochère.",
         effets: { detour: 400 }, suivant: FIN,
       },
       {
@@ -57,7 +57,7 @@ export const SCENES_RENCONTRES = {
           effets: { sta: -30, xp: { agilite: 8 } }, suivant: FIN,
         },
         echec: {
-          texte: "Tu cours, mais un bras te fauche au passage. Tu roules par terre et tu te relèves, mais ils sont déjà deux sur toi.",
+          texte: "Tu cours, mais un bras te fauche au passage. Tu roules par terre, et le temps de te relever, ils sont déjà deux sur toi.",
           effets: { combat: { zombies: ['errant', 'errant'] } }, suivant: COMBAT,
         },
       },
@@ -77,7 +77,7 @@ export const SCENES_RENCONTRES = {
           effets: { objets: [['conserve_haricots', 1], ['soda', 1]], butin: { table: 'voyage.voiture', n: 1 }, xp: { mecanique: 12 }, tempsMin: 15 }, suivant: FIN,
         },
         echec: {
-          texte: "Ton tournevis ripe, et l’alarme explose dans la rue déserte, assourdissante. Une à une, des silhouettes se décollent des murs et viennent vers toi.",
+          texte: "Ton tournevis ripe, et l’alarme explose dans la rue déserte, assourdissante. Une à une, des silhouettes se détachent des façades et viennent vers toi.",
           effets: { bruit: 3, combat: { zombies: ['errant', 'errant'] } }, suivant: COMBAT,
         },
       },
@@ -85,7 +85,7 @@ export const SCENES_RENCONTRES = {
         label: 'Briser la vitre et rafler un sac',
         test: { skill: 'agilite', difficulte: 1 },
         reussite: {
-          texte: "La vitre éclate et l’alarme se met à hurler, mais tu as déjà plongé à mi-corps dans l’habitacle. En dix secondes, tu rafles un sac, puis tu cours sans te retourner pendant que toute la rue se réveille derrière toi.",
+          texte: "La vitre éclate et l’alarme se met à hurler, mais tu as déjà plongé à mi-corps dans l’habitacle. En dix secondes, tu as raflé un sac et tu détales, pendant que toute la rue se réveille derrière toi.",
           effets: { objets: [['soda', 1], ['biscuits', 1]], sta: -20, bruit: 3, xp: { agilite: 6 } }, suivant: FIN,
         },
         echec: {
@@ -103,12 +103,12 @@ export const SCENES_RENCONTRES = {
 
   rv_rampant_voiture: {
     illu: 'voiture', musique: 'sombre', orateur: null,
-    texte: "Une petite voiture a été abandonnée là, la portière ouverte, avec un sac à dos posé sur le siège passager.\n\nUne traînée noire, comme du sang séché, part du trottoir et disparaît sous la voiture, et elle ne ressort pas de l’autre côté.",
+    texte: "Une petite voiture est restée là, la portière ouverte, avec un sac à dos posé sur le siège passager.\n\nUne traînée noire, comme du sang séché, part du trottoir et disparaît sous la voiture, et elle ne ressort pas de l’autre côté.",
     choix: [
       {
         label: 'Taper sous le châssis avec une arme longue',
         besoin: ARME_LONGUE,
-        texte: "Tu enfonces le bout de ton arme sous le bas de caisse, à l’aveugle, jusqu’à sentir une résistance molle. Quelque chose gargouille, se débat, puis s’arrête. Le sac est à toi.",
+        texte: "Tu enfonces le bout de ton arme sous le bas de caisse, à l’aveugle, jusqu’à sentir une résistance molle. Là-dessous, un mort gargouille et se débat, puis il s’arrête. Le sac est à toi.",
         effets: { butin: { table: 'voyage.cadavre', n: 2 }, xp: { dexterite: 4 } }, suivant: FIN,
       },
       {
@@ -175,7 +175,7 @@ export const SCENES_RENCONTRES = {
 
   rv_gonfleur_ruelle: {
     illu: 'ruelle', musique: 'sombre', orateur: null,
-    texte: "La ruelle est bouchée par un mort gonflé, coincé entre deux poubelles, le ventre énorme et tendu comme un ballon rempli d’eau. S’il éclate près de toi, ses gaz te rendront malade.\n\nIl t’a senti, et il se retourne lentement, en laissant échapper un gargouillement.",
+    texte: "La ruelle est bouchée par un mort gonflé, coincé entre deux poubelles, le ventre énorme et tendu comme un ballon rempli d’eau. S’il éclate près de toi, ses gaz te rendront malade.\n\nIl t’a senti{|e}, et il se retourne lentement, en laissant échapper un gargouillement.",
     choix: [
       {
         label: 'Le faire éclater à distance',
@@ -198,7 +198,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Faire le tour (+300 m)',
-        texte: "Certains combats ne valent pas la peine d’être gagnés, et tu prends un autre chemin.",
+        texte: "Tu n’as rien à gagner à te battre contre celui-là, et tu prends un autre chemin.",
         effets: { detour: 300 }, suivant: FIN,
       },
       {
@@ -211,18 +211,18 @@ export const SCENES_RENCONTRES = {
 
   rv_pillards_barrage: {
     illu: 'barricade', musique: 'tension', orateur: 'Les pillards',
-    texte: "La rue est barrée par un bus mis en travers, des palettes et des barbelés. Derrière, il y a deux hommes et une femme, avec un fusil de chasse et une arbalète.\n\n« C’est un péage. Tu payes, et tu passes. »\n\nLa femme ne te regarde pas : elle regarde tes mains.",
+    texte: "La rue est barrée par un bus mis en travers, des palettes et des barbelés. Derrière, il y a deux hommes et une femme, avec un fusil de chasse et une arbalète.\n\n« C’est un péage. Tu payes, tu passes. »\n\nLa femme ne te regarde pas : elle regarde tes mains.",
     choix: [
       {
         label: 'Donner deux conserves',
         besoin: { objet: ['conserve_haricots', 2] },
-        texte: "Tu poses les boîtes sur le capot du bus. L’homme au fusil les soupèse et hoche la tête, puis on t’ouvre entre les palettes un passage juste assez large pour toi.",
+        texte: "Tu poses les boîtes sur le capot du bus. L’homme au fusil les soupèse, et on t’ouvre entre les palettes un passage juste assez large pour toi.",
         effets: { objet: ['conserve_haricots', -2] }, suivant: FIN,
       },
       {
         label: 'Donner une bouteille d’alcool',
         besoin: { objet: 'alcool_fort' },
-        texte: "« Ça, ça passe. » La bouteille disparaît derrière le bus, et tu entends le bouchon sauter avant même d’avoir franchi les barbelés.",
+        texte: "« Avec ça, tu passes. » La bouteille disparaît derrière le bus, et tu entends le bouchon sauter avant même d’avoir franchi les barbelés.",
         effets: { objet: ['alcool_fort', -1] }, suivant: FIN,
       },
       {
@@ -239,7 +239,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Faire demi-tour',
-        texte: "Tu lèves les mains et tu recules. Ils ne te suivent pas : ils n’en ont pas besoin.",
+        texte: "Tu recules, les mains bien en vue. Ils te laissent partir sans bouger de leur barrage.",
         effets: { demiTour: true }, suivant: FIN,
       },
     ],
@@ -258,7 +258,7 @@ export const SCENES_RENCONTRES = {
         label: 'Ne pas ralentir',
         test: { skill: 'agilite', difficulte: 1 },
         reussite: {
-          texte: "Quelque chose accroche ta cheville et cède. Des canettes dégringolent et un parpaing s’écrase derrière toi, mais tu cours déjà.",
+          texte: "Un fil accroche ta cheville et cède. Des canettes dégringolent et un parpaing s’écrase derrière toi, mais tu cours déjà.",
           effets: { bruit: 2, sta: -10 }, suivant: FIN,
         },
         echec: {
@@ -271,7 +271,7 @@ export const SCENES_RENCONTRES = {
 
   rv_colosse_barrage: {
     illu: 'barrage_police', musique: 'tension', orateur: null,
-    texte: "Tu tombes sur un barrage de police : deux fourgons, des barrières et un camion à canon à eau. Au milieu se tient un CRS mort en tenue anti-émeute complète, debout et immobile. Il fait deux mètres, et sa visière est baissée.\n\nIl ne bouge pas, du moins pas encore.",
+    texte: "Tu tombes sur un barrage de police : deux fourgons, des barrières et un camion à canon à eau. Au milieu se tient un CRS mort en tenue anti-émeute complète. Il fait deux mètres, et sa visière est baissée.\n\nIl ne bouge pas, du moins pas encore.",
     choix: [
       {
         label: 'Passer entre les fourgons, sans bruit',
@@ -299,7 +299,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Faire le grand tour (+500 m)',
-        texte: "Deux mètres de muscle mort sous des coques de protection : non, très peu pour toi.",
+        texte: "Deux mètres de muscle mort sous des coques de protection : tu préfères faire le grand tour.",
         effets: { detour: 500 }, suivant: FIN,
       },
     ],
@@ -311,7 +311,7 @@ export const SCENES_RENCONTRES = {
     choix: [
       {
         label: 'Achever le mort sous le drap',
-        texte: "Tu appuies le drap sur son visage et tu frappes au travers, une fois, deux fois, jusqu’à ce que le tissu rougisse et ne bouge plus. Ensuite, tu mets longtemps à ouvrir les casiers, parce que tes mains tremblent.",
+        texte: "Tu appuies le drap sur son visage et tu frappes au travers, une fois, deux fois, jusqu’à ce que le tissu rougisse et ne bouge plus. Ensuite, tes mains tremblent trop pour ouvrir les casiers du premier coup.",
         effets: { butin: { table: 'voyage.secours', n: 2 }, tempsMin: 10 }, suivant: FIN,
       },
       {
@@ -328,7 +328,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Laisser l’ambulance',
-        texte: "Tu refermes doucement les portes arrière. Quelqu’un d’autre ouvrira les casiers, ou peut-être personne.",
+        texte: "Tu refermes doucement les portes arrière, et tu laisses les casiers à quelqu’un d’autre.",
         effets: {}, suivant: FIN,
       },
     ],
@@ -346,13 +346,13 @@ export const SCENES_RENCONTRES = {
           effets: { sta: -20, pv: -3 }, suivant: FIN,
         },
         echec: {
-          texte: "Dans la fumée, tu perds de vue le trottoir, tu te cognes à une voiture et tu respires la fumée. Quand tu ressors, tes poumons te brûlent, et ton bras aussi.",
+          texte: "Tu perds de vue le trottoir, tu te cognes à une voiture et tu avales de la fumée. Quand tu ressors, tes poumons te brûlent, et ton bras aussi.",
           effets: { pv: -10, sta: -25, blessure: { type: 'brulure', zone: "à l'avant-bras" } }, suivant: FIN,
         },
       },
       {
         label: 'Contourner (+300 m)',
-        texte: "Tu fais le tour du pâté de maisons, pendant que des cendres tombent sur tes épaules comme une neige grise.",
+        texte: "Tu fais le tour du pâté de maisons, et des cendres grises te tombent sur les épaules pendant tout le détour.",
         effets: { detour: 300 }, suivant: FIN,
       },
       {
@@ -369,15 +369,15 @@ export const SCENES_RENCONTRES = {
     choix: [
       {
         label: 'Monter voir',
-        texte: "L’escalier sent le renfermé, et au premier, la porte est ouverte. Sur la table de la cuisine, un babyphone est branché sur une batterie de voiture, à côté d’un téléphone qui rejoue en boucle le même message vocal.\n\nAutour de la table, quatre morts sont assis, les poignets liés aux chaises, et ils tournent la tête vers toi. Quelqu’un a monté ce piège pour attirer les vivants jusqu’ici, et quelqu’un a mangé ici, ensuite.\n\nTu prends les piles, tu laisses les morts, et tu ne restes pas.",
-        effets: { objets: [['piles', 2]], tempsMin: 15, flag: 'rv_appat_babyphone', journal: "Un appât dans un immeuble : un babyphone, quatre morts attachés. Quelqu'un chasse dans ces rues. Pas des morts." },
+        texte: "L’escalier sent le renfermé, et au premier, la porte est ouverte. Sur la table de la cuisine, un babyphone est branché sur une batterie de voiture, à côté d’un téléphone qui rejoue en boucle le même message vocal.\n\nAutour de la table, quatre morts sont assis, les poignets liés aux chaises, et ils tournent la tête vers toi. Quelqu’un a monté ce piège pour attirer les vivants jusqu’ici, et quelqu’un a mangé ici, ensuite.\n\nTu prends les piles, et tu ne restes pas.",
+        effets: { objets: [['piles', 2]], tempsMin: 15, flag: 'rv_appat_babyphone', journal: "Un appât dans un immeuble : un babyphone, quatre morts attachés. Quelqu’un chasse dans ces rues. Pas des morts." },
         suivant: FIN,
       },
       {
         label: 'Faire taire la voix à coups de cailloux',
         test: { chance: 0.7 },
         reussite: {
-          texte: "Le deuxième caillou passe par la fenêtre et touche quelque chose, et la voix se tait. Le silence qui suit est pire.",
+          texte: "Le deuxième caillou passe par la fenêtre et touche quelque chose, et la voix se tait. Dans la rue, on n’entend plus rien du tout.",
           effets: {}, suivant: FIN,
         },
         echec: {
@@ -387,7 +387,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Passer vite',
-        texte: "Tu presses le pas, mais la voix te suit longtemps, toujours sur le même ton.",
+        texte: "Tu presses le pas, mais la voix te suit pendant deux rues, toujours sur le même ton.",
         effets: {}, suivant: FIN,
       },
     ],
@@ -399,7 +399,7 @@ export const SCENES_RENCONTRES = {
     choix: [
       {
         label: 'Faire signe en retour',
-        texte: "Tu lèves le bras, et le miroir disparaît. Une minute plus tard, un sac descend au bout d’une corde jusqu’au trottoir. Dedans, il y a deux bouteilles d’eau et un papier plié : « On ne peut pas ouvrir. Pardon. Bonne chance. »\n\nPuis le rideau se referme.",
+        texte: "Tu lèves le bras, et le miroir disparaît. Une minute plus tard, un sac descend au bout d’une corde jusqu’au trottoir. Dedans, il y a deux bouteilles d’eau et un papier plié : « On ne peut pas ouvrir. Pardon. Bonne chance. »\n\nLà-haut, le rideau se referme.",
         effets: { objets: [['bouteille_eau', 2]], tempsMin: 5 }, suivant: FIN,
       },
       {
@@ -412,11 +412,11 @@ export const SCENES_RENCONTRES = {
 
   rv_mourante: {
     illu: 'vitrine', musique: 'sombre', orateur: 'La femme',
-    texte: "Une femme est assise contre la vitrine d’une boulangerie, les mains pressées sur son ventre. Entre ses doigts, tu vois une morsure nette et profonde, déjà noire sur les bords. Elle te suit des yeux, sans peur.\n\n« Approche. Je mords pas. Pas encore. »\n\nElle pousse son sac vers toi du bout du pied.\n\n« Prends-le. Mais avant de partir… fais en sorte que je ne me relève pas. S’il te plaît. »",
+    texte: "Une femme est assise contre la vitrine d’une boulangerie, les mains pressées sur son ventre. Entre ses doigts, tu vois une morsure nette et profonde, déjà noire sur les bords. Elle te suit des yeux, sans peur.\n\n« Approche. Je mords pas. Pas encore. »\n\nElle pousse son sac vers toi du bout du pied.\n\n« Prends-le. Mais avant de partir… fais en sorte que je me relève pas. S’il te plaît. »",
     choix: [
       {
         label: 'Lui tenir la main et faire vite',
-        texte: "Elle te serre les doigts une fois, fort, comme pour dire merci, et tu fais ce qu’elle te demande pendant qu’elle regarde le ciel.\n\nDans son sac, il y a une photo d’elle avec un homme et deux enfants, sur une plage. Tu la gardes, parce qu’il faut bien que quelqu’un se souvienne.",
+        texte: "Elle te serre les doigts une fois, fort, et tu fais ce qu’elle te demande pendant qu’elle regarde le ciel.\n\nDans son sac, il y a une photo d’elle avec un homme et deux enfants, sur une plage. Tu la gardes, parce qu’il faut bien que quelqu’un se souvienne.",
         effets: { objets: [['barre_cereales', 1], ['bouteille_eau', 1], ['photo_famille', 1]], sta: -10, tempsMin: 15, flag: 'rv_derniere_volonte' },
         suivant: FIN,
       },
@@ -428,7 +428,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Prendre le sac et partir sans répondre',
-        texte: "Tu ramasses le sac sans croiser son regard. Dans ton dos, sa voix ne tremble même pas : « J’espère que quelqu’un fera pareil pour toi. »\n\nTu marches longtemps plus vite que nécessaire.",
+        texte: "Tu ramasses le sac sans croiser son regard. Dans ton dos, sa voix ne tremble même pas : « J’espère que quelqu’un fera pareil pour toi. »\n\nTu repars en marchant plus vite que nécessaire.",
         effets: { objets: [['barre_cereales', 1], ['bouteille_eau', 1]], tempsMin: 5, flag: 'rv_mourante_abandonnee' },
         suivant: FIN,
       },
@@ -437,7 +437,7 @@ export const SCENES_RENCONTRES = {
 
   rv_marchand_grille: {
     illu: 'soupirail', musique: 'calme', orateur: 'Le barbu du soupirail',
-    texte: "Tu entends un sifflement bref venant d’un soupirail à moitié muré. Derrière la grille, tu distingues un visage barbu éclairé par une lampe à huile.\n\n« Du calme. Je vends, j’achète, je tire pas. »\n\nIl pousse une caisse de médicaments et de matériel contre les barreaux. « On fait affaire, ou tu passes ton chemin. »",
+    texte: "Un sifflement bref sort d’un soupirail à moitié muré. Derrière la grille, tu distingues un visage barbu éclairé par une lampe à huile.\n\n« Du calme. Je vends, j’achète, je tire pas. »\n\nIl pousse une caisse de médicaments et de matériel contre les barreaux. « On fait affaire, ou tu passes ton chemin. »",
     choix: [
       {
         label: 'Échanger une cartouche contre des antibiotiques',
@@ -448,7 +448,7 @@ export const SCENES_RENCONTRES = {
       {
         label: 'Échanger de l’alcool contre un kit de suture',
         besoin: { objet: 'alcool_fort' },
-        texte: "Ses yeux s’allument quand il voit l’étiquette. « Ça, ça soigne ce que les médocs soignent pas. » Il te passe le kit entre les barreaux, encore sous emballage.",
+        texte: "Il lit l’étiquette à mi-voix. « Ça, ça soigne ce que les médocs soignent pas. » Il te passe le kit entre les barreaux, encore sous emballage.",
         effets: { objets: [['alcool_fort', -1], ['kit_suture', 1]], tempsMin: 5 }, suivant: 'rv_marchand_grille',
       },
       {
@@ -459,7 +459,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Lui demander ce qu’il sait',
-        texte: "Il hausse les épaules. « Le monde, il tient dans dix rues, maintenant. » Puis il ajoute plus bas : « Il y a des gens qui se cachaient dans les grottes de Calès, à Lamanon, comme les troglodytes du Moyen Âge. Ça tient, un rocher. » Il souffle sa lampe, et la conversation est terminée.",
+        texte: "« Le monde, il tient dans dix rues, maintenant. » Il baisse la voix : « Il y a des gens qui se cachaient dans les grottes de Calès, à Lamanon, comme les troglodytes du Moyen Âge. Ça tient, un rocher. » Il souffle sa lampe, et la conversation est terminée.",
         effets: { decouvrir: ['cales'], tempsMin: 10 }, suivant: FIN,
       },
       {
@@ -483,17 +483,17 @@ export const SCENES_RENCONTRES = {
       {
         label: 'Lui donner de l’alcool',
         besoin: { objet: 'alcool_fort' },
-        texte: "Il boit longtemps au goulot. « Ça, ça fait du bien. » Il pousse son sac vers toi du pied. « Prends-le, et va-t’en avant que je me transforme. »",
+        texte: "Il boit au goulot, à longues gorgées. « Ah, ça fait du bien. » Il te montre le sac posé à ses pieds. « Prends-le, et va-t’en avant que je me transforme. »",
         effets: { objets: [['alcool_fort', -1], ['conserve_raviolis', 2]], butin: { table: 'voyage.cadavre', n: 1 }, flag: 'rv_mordu_aide' }, suivant: FIN,
       },
       {
         label: 'Lui demander ce que ça fait',
-        texte: "« Ça brûle, et puis ça ne brûle plus, et c’est pire. Les veines deviennent noires, et on a soif, soif tout le temps. » Il te regarde. « Si tu te fais mordre, perds pas ton temps à espérer. Profite. »\n\nPuis il ferme les yeux.",
-        effets: { journal: "Un mordu, à la fontaine. Il m'a dit : les veines noircissent, on a soif. Si tu te fais mordre, profite." }, suivant: FIN,
+        texte: "« Ça brûle, et puis ça ne brûle plus, et c’est pire. Les veines deviennent noires, et on a soif, soif tout le temps. » Il te montre son avant-bras. « Si tu te fais mordre, perds pas ton temps à espérer. Profite. »\n\nPuis il ferme les yeux.",
+        effets: { journal: "Un mordu, à la fontaine. Il m’a dit : les veines noircissent, on a soif. Si tu te fais mordre, profite." }, suivant: FIN,
       },
       {
         label: 'Partir',
-        texte: "Tu ne peux rien pour lui, et tu te le répètes. C’est vrai, mais ça ne console pas.",
+        texte: "Tu te dis en partant que tu ne peux rien pour lui. C’est vrai, mais ça ne console pas.",
         effets: {}, suivant: FIN,
       },
     ],
@@ -533,17 +533,17 @@ export const SCENES_RENCONTRES = {
 
   rv_troupeau_crau: {
     illu: 'crau', musique: 'calme', orateur: null,
-    texte: "Un troupeau de moutons mérinos sans berger dérive sur la plaine caillouteuse de la Crau, des centaines de dos laineux, sales et lents. Les chiens de garde ne sont plus là.\n\nLes brebis te regardent passer et s’écartent à peine.",
+    texte: "Un troupeau de moutons mérinos sans berger dérive sur la plaine caillouteuse de la Crau, des centaines de dos sales et lents. Les chiens de garde ne sont plus là.\n\nLes brebis te regardent passer et s’écartent à peine.",
     choix: [
       {
         label: 'Abattre une bête',
         besoin: LAME,
-        texte: "Tu en coinces une contre un muret de pierres sèches. C’est plus dur que tu ne le croyais, plus long et plus bruyant, et le troupeau s’éloigne sans se presser pendant que tu découpes ce que tu peux porter.",
+        texte: "Tu en coinces une contre un muret de pierres sèches. C’est plus long et plus bruyant que tu ne le croyais, et le troupeau s’éloigne sans se presser pendant que tu découpes ce que tu peux porter.",
         effets: { objets: [['viande_crue', 3]], tempsMin: 40, bruit: 1, xp: { chasse: 12 } }, suivant: FIN,
       },
       {
         label: 'Marcher au milieu du troupeau',
-        texte: "Au milieu des brebis, ton odeur se noie dans la leur, et pour la première fois depuis des jours, plus rien ne te regarde. Le troupeau va à peu près dans ta direction, alors tu avances avec lui.",
+        texte: "Au milieu des brebis, ton odeur se noie dans la leur, et pour la première fois depuis des jours, plus rien ne te cherche. Le troupeau va à peu près dans ta direction, alors tu avances avec lui.",
         effets: { tempsMin: 20, fatigue: 3 }, suivant: FIN,
       },
       {
@@ -578,13 +578,13 @@ export const SCENES_RENCONTRES = {
           effets: { butin: { table: 'voyage.convoi', n: 3 }, tempsMin: 25, sta: -20 }, suivant: FIN,
         },
         echec: {
-          texte: "Ton coup glisse sur un casque. Le soldat se cabre, la sangle claque, et il se retrouve dehors.",
+          texte: "Ton coup glisse sur un casque. Le soldat se jette en avant, la sangle claque, et il se retrouve dehors.",
           effets: { butin: { table: 'voyage.convoi', n: 2 }, combat: { zombies: ['militaire'] } }, suivant: COMBAT,
         },
       },
       {
         label: 'Passer au large',
-        texte: "Ce sont des caisses de l’armée, dans un fossé, gardées par des soldats qui, même morts, font encore leur travail.",
+        texte: "Tu laisses les caisses de l’armée dans leur fossé, à des soldats qui, même morts, font encore leur travail.",
         effets: {}, suivant: FIN,
       },
     ],
@@ -656,7 +656,7 @@ export const SCENES_RENCONTRES = {
         label: 'Fouiller la cuisine',
         test: { chance: 0.7 },
         reussite: {
-          texte: "Les placards sont à moitié vides, mais les gens d’ici cachaient des choses partout : derrière les rideaux, au-dessus du buffet et dans les boîtes à biscuits.",
+          texte: "Les placards sont à moitié vides, mais les gens d’ici cachaient leurs réserves ailleurs : au-dessus du buffet et dans les boîtes à biscuits.",
           effets: { butin: { table: 'voyage.ferme', n: 2 }, tempsMin: 20 }, suivant: FIN,
         },
         echec: {
@@ -672,7 +672,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Passer ton chemin',
-        texte: "Un chien mort au bout de sa chaîne et une porte qui bat : tu connais la suite, et tu passes ton chemin.",
+        texte: "Tu connais la suite, quand un chien est mort au bout de sa chaîne et qu’une porte bat, et tu restes sur le chemin.",
         effets: {}, suivant: FIN,
       },
     ],
@@ -690,7 +690,7 @@ export const SCENES_RENCONTRES = {
           effets: { soif: 30, tempsMin: 10 }, suivant: 'rv_puits_remplir',
         },
         echec: {
-          texte: "Le seau remonte lourd, beaucoup trop lourd, et dedans, il y a une main, seule, gonflée, avec une alliance.\n\nTu n’as plus soif.",
+          texte: "Le seau remonte lourd, beaucoup trop lourd, et dedans, il y a une main gonflée, avec une alliance.\n\nTu n’as plus soif.",
           effets: { tempsMin: 5 }, suivant: FIN,
         },
       },
@@ -708,7 +708,7 @@ export const SCENES_RENCONTRES = {
       {
         label: 'Remplir une bouteille',
         besoin: { objet: 'bouteille_vide' },
-        texte: "C’est de l’eau de puits, fraîche, mais que personne n’a analysée depuis longtemps : il faudra la faire bouillir.",
+        texte: "L’eau du puits est fraîche, mais personne ne l’a analysée depuis longtemps. Il faudra la faire bouillir.",
         effets: { objets: [['bouteille_vide', -1], ['eau_croupie', 1]] }, suivant: 'rv_puits_remplir',
       },
       { label: 'Repartir', texte: "Tu laisses retomber le seau.", effets: {}, suivant: FIN },
@@ -727,7 +727,7 @@ export const SCENES_RENCONTRES = {
           effets: { tempsMin: 60, xp: { discretion: 12 } }, suivant: FIN,
         },
         echec: {
-          texte: "Un traînard s’arrête au bord du fossé et te regarde. Il ne crie pas : il se laisse simplement tomber sur toi.",
+          texte: "Un traînard s’arrête au bord du fossé et te regarde. Il se laisse simplement tomber sur toi, sans pousser un cri.",
           effets: { tempsMin: 30, combat: { zombies: ['errant'], surprise: true } }, suivant: COMBAT,
         },
       },
@@ -757,14 +757,14 @@ export const SCENES_RENCONTRES = {
       {
         label: 'Payer avec des antibiotiques',
         besoin: { objet: 'antibiotiques' },
-        texte: "Le plus vieux lit longtemps la boîte. « Ma fille », dit-il seulement, et il te laisse passer.",
+        texte: "Le plus vieux lit la boîte ligne par ligne. « Ma fille », dit-il seulement, et il te laisse passer.",
         effets: { objet: ['antibiotiques', -1] }, suivant: FIN,
       },
       {
         label: 'Leur faire croire qu’une horde arrive',
         test: { chance: 0.45 },
         reussite: {
-          texte: "Tu leur montres la poussière au loin, un vrai troupeau. Ils se regardent, le plus vieux siffle entre ses dents, puis ils démarrent le tracteur et filent vers le village. Tu passes pendant qu’ils s’en vont.",
+          texte: "Tu leur montres la poussière au loin, un vrai troupeau. Le plus vieux siffle entre ses dents, et ils démarrent le tracteur pour filer vers le village. Tu passes pendant qu’ils s’en vont.",
           effets: {}, suivant: FIN,
         },
         echec: {
@@ -811,16 +811,16 @@ export const SCENES_RENCONTRES = {
 
   rv_mas_fortifie: {
     illu: 'mas', musique: 'tension', orateur: 'Le vieux du mas',
-    texte: "Au bout d’une allée de platanes se dresse un mas aux volets clos, avec des barbelés sur le mur d’enceinte. Une voix t’interpelle depuis le portail : c’est un vieux, le fusil au poing.\n\n« Arrête-toi là. T’es mordu{|e} ? Montre tes bras. »",
+    texte: "Une allée de platanes mène à un mas aux volets clos, avec des barbelés sur le mur d’enceinte. Une voix t’interpelle depuis le portail : c’est un vieux, le fusil au poing.\n\n« Arrête-toi là. T’es mordu{|e} ? Montre tes bras. »",
     choix: [
       {
         label: 'Montrer tes bras',
-        texte: "Tu remontes lentement tes manches. Il regarde longtemps, sans baisser le canon, puis il crache de côté.",
+        texte: "Tu remontes lentement tes manches. Il examine tes deux bras, sans baisser le canon, et il crache de côté.",
         effets: { tempsMin: 5 }, suivant: 'rv_mas_fortifie_2',
       },
       {
         label: 'Repartir',
-        texte: "Tu recules jusqu’à la route, et il te suit du regard en gardant son fusil pointé sur toi.",
+        texte: "Tu recules jusqu’à la route, et son fusil reste pointé sur toi tout le long de l’allée.",
         effets: {}, suivant: FIN,
       },
     ],
@@ -843,7 +843,7 @@ export const SCENES_RENCONTRES = {
       },
       {
         label: 'Lui demander la route',
-        texte: "« Évite La Barben. Il y a des bêtes qui sont sorties, et pas des chiens : des bêtes. » Il crache encore. « Et la base aérienne, c’est même pas la peine d’y penser. »",
+        texte: "« Évite La Barben. Y a des bêtes qui sont sorties, et pas des chiens : des bêtes. » Il crache encore. « Et la base aérienne, c’est même pas la peine d’y penser. »",
         effets: { decouvrir: ['la_barben'] }, suivant: FIN,
       },
       {

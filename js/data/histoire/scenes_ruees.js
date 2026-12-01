@@ -24,7 +24,7 @@ export const SCENES_RUEES = {
   // ─────────── Les sirènes sur les villages de la plaine ───────────
   ru_plaine_annonce: {
     illu: 'plaine_route', musique: 'tension', orateur: null,
-    texte: 'Le soir, le bourdonnement des drones revient, plus bas cette fois, et la même voix enregistrée tombe sur la campagne.\n\n« Avis à la population civile. Phase deux de l’opération de rabattage : Pélissanne, Lamanon, Eyguières, Grans et les axes de la nationale, à partir de demain à l’aube. Toute personne présente dans ces zones doit s’en éloigner et éviter les routes. »\n\nCette fois, ce sont les villages qui vont hurler, et les routes qui les relient. Les morts de toute la plaine vont se lever en même temps et courir d’un bourg à l’autre en suivant le bruit.\n\nDemain, il faudra éviter les routes et les villages. Les collines, la Crau ou les berges de la Touloubre, là où les morts sont rares, seront plus sûres que n’importe quel mur.',
+    texte: 'Le soir, le bourdonnement des drones revient, plus bas, et la même voix enregistrée tombe sur la campagne.\n\n« Avis à la population civile. Phase deux de l’opération de rabattage : Pélissanne, Lamanon, Eyguières, Grans et les axes de la nationale, à partir de demain à l’aube. Toute personne présente dans ces zones doit s’en éloigner et éviter les routes. »\n\nCette fois, ce sont les villages qui vont hurler, et les routes qui les relient. Les morts de toute la plaine vont se lever en même temps et courir d’un bourg à l’autre en suivant le bruit.\n\nDemain, il faudra éviter les routes et les villages. Les collines, la Crau ou les berges de la Touloubre, là où les morts sont rares, seront plus sûres que n’importe quel mur.',
     choix: [
       {
         label: 'Retenir l’avertissement',

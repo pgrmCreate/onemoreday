@@ -17,7 +17,7 @@ export const SCENES_PNJ = {
   // ─────────── HÉLÈNE ───────────
   helene_parler: {
     illu: 'refuge_donjon', musique: 'calme', orateur: 'Hélène',
-    texte: 'Hélène lève les yeux de son carnet. Elle ne sourit pas, mais elle t’écoute vraiment, comme si elle allait noter ce que tu vas dire.',
+    texte: 'Hélène lève les yeux de son carnet. Elle ne sourit pas, mais elle pose son crayon en travers de la page, et elle t’écoute vraiment.',
     choix: [
       { label: 'Demander où trouver des planches', si: PLANCHES, suivant: 'helene_planches' },
       { label: 'Lui demander ce qu’elle note dans son carnet', suivant: 'helene_carnet' },
@@ -43,14 +43,14 @@ export const SCENES_PNJ = {
   },
   helene_radio: {
     illu: 'refuge_donjon', musique: 'sombre', orateur: 'Hélène',
-    texte: 'Hélène ne cille pas.\n\n« Je dors mal. La nuit, je fais mes comptes, à voix haute. Ça m’aide. » Elle referme son carnet d’un geste net. « Tu devrais dormir, toi aussi, quand tu n’es pas de garde. Ici, on a besoin de gens bien réveillés. »\n\nElle a déjà tourné la tête vers autre chose. La conversation est finie, et tu as l’impression très nette qu’elle vient de te mentir pour la première fois.',
+    texte: 'Hélène ne cille pas.\n\n« Je dors mal. La nuit, je fais mes comptes, à voix haute. Ça m’aide. » Elle referme son carnet. « Tu devrais dormir, toi aussi, quand tu n’es pas de garde. Ici, on a besoin de gens bien réveillés. »\n\nElle a déjà tourné la tête vers autre chose. La conversation est finie, et tu as l’impression très nette qu’elle vient de te mentir pour la première fois.',
     choix: [retour('helene_parler')],
   },
 
   // ─────────── FERNAND ───────────
   fernand_parler: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Fernand',
-    texte: 'Fernand est assis sur le banc, sous le platane de la place, son bâton entre les genoux, et il regarde vers la Crau comme d’autres regardent la mer.\n\n« Tiens, {le nouveau|la nouvelle}. Assieds-toi, ça ne coûte rien. »',
+    texte: 'Fernand est assis sur le banc, sous le platane de la place, son bâton entre les genoux, et il regarde vers la Crau comme d’autres regardent la mer.\n\n« Tiens, {le nouveau|la nouvelle}. Assieds-toi, ça coûte rien. »',
     choix: [
       { label: 'Lui demander qui il est', suivant: 'fernand_qui' },
       { label: 'Demander où trouver des planches', si: PLANCHES, suivant: 'fernand_planches' },
@@ -61,7 +61,7 @@ export const SCENES_PNJ = {
   },
   fernand_qui: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Fernand',
-    texte: '« Fernand Abrieu, berger. Enfin, berger à la retraite : j’ai vendu mes bêtes il y a six ans à Gérard, un ami de Cabassole. » Il montre une maison au volet bleu, en bas de la place. « Je suis né là. J’en suis parti à quatorze ans derrière un troupeau, et je suis revenu à soixante-dix ans derrière un cercueil, celui de ma femme. »\n\nIl hausse les épaules.\n\n« Et maintenant, je garde des gens. C’est plus bête qu’une brebis, et ça mange davantage. »',
+    texte: '« Fernand Abrieu, berger. Enfin, berger à la retraite : j’ai vendu mes bêtes il y a six ans à Gérard, un ami de Cabassole. » Il montre une maison au volet bleu, en bas de la place. « Je suis né là. J’en suis parti à quatorze ans derrière un troupeau, et je suis revenu à soixante-dix ans derrière un cercueil, celui de ma femme. »\n\nIl rajuste sa casquette.\n\n« Et maintenant, je garde des gens. C’est plus bête qu’une brebis, et ça mange davantage. »',
     choix: [retour('fernand_parler')],
   },
   fernand_planches: {
@@ -71,12 +71,12 @@ export const SCENES_PNJ = {
   },
   fernand_pauvres: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Fernand',
-    texte: '« Parce que c’est ce qu’ils sont. Un mercredi matin, ils sont allés au marché de Salon acheter des tomates, et ils n’avaient rien demandé, eux. » Il crache de côté. « Ça n’empêche pas de leur taper sur la tête. Une brebis malade, on l’abat aussi, mais on ne la déteste pas. »\n\nIl lève un doigt noueux.\n\n« Tape à la tête, et tape fort. Quand ils sont plusieurs, ne reste jamais au milieu : recule jusqu’à un mur, ou jusqu’à une porte. Et ne cours pas sans savoir où tu vas, parce qu’eux, ils ne se fatiguent pas. »',
+    texte: '« Parce que c’est ce qu’ils sont, peuchère. Un mercredi matin, ils sont allés au marché de Salon acheter leurs légumes, et ils avaient rien demandé, eux. » Il crache de côté. « Ça n’empêche pas de leur taper sur la tête. Une brebis malade, on l’abat aussi, mais on la déteste pas. »\n\nIl lève un doigt noueux.\n\n« Tape à la tête, et tape fort. Quand ils sont plusieurs, ne reste jamais au milieu : recule jusqu’à un mur, ou jusqu’à une porte. Et ne cours pas sans savoir où tu vas, parce qu’eux, ils se fatiguent pas. »',
     choix: [retour('fernand_parler')],
   },
   fernand_radio: {
     illu: 'refuge_place', musique: 'sombre', orateur: 'Fernand',
-    texte: 'Fernand ne te regarde pas. Il regarde toujours la Crau.\n\n« Hélène parle à qui elle veut. » Il se tait longtemps. « Je la connais depuis soixante-dix ans. Si elle ne t’a rien dit, c’est qu’elle a ses raisons. Et elle a toujours ses raisons : c’est même ce qu’il y a de plus fatigant chez elle. »',
+    texte: 'Fernand ne quitte pas la Crau des yeux.\n\n« Hélène parle à qui elle veut. » Il fait rouler son bâton entre ses paumes, un bon moment. « Je la connais depuis soixante-dix ans. Si elle t’a rien dit, c’est qu’elle a ses raisons. Et elle a toujours ses raisons. C’est même ce qu’il y a de plus fatigant, chez elle. »',
     choix: [retour('fernand_parler')],
   },
 
@@ -99,7 +99,7 @@ export const SCENES_PNJ = {
   },
   ines_radio: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Inès',
-    texte: '« Mon père était radioamateur. Il m’a appris le morse presque avant de m’apprendre à lire. » Elle tripote le câble de son casque. « Le 2 septembre, il est allé au marché de Salon acheter des tomates. Je l’ai attendu deux jours avec la radio allumée, et puis j’ai compris. »\n\n« Mon poste, c’est celui-là, et l’antenne est tendue sur le toit de la maison. Le jour, je lis le message en direct quand j’ai le temps. La nuit, c’est un enregistrement qui passe toutes les heures, avec un vieux magnétophone, une minuterie de four et beaucoup de chatterton. » Elle a un petit sourire. « Mon père aurait détesté. Mais ça marche. »',
+    texte: '« Mon père était radioamateur. Il m’a appris le morse presque avant de m’apprendre à lire. » Elle tripote le câble de son casque. « Le 2 septembre, il est allé au marché de Salon acheter des tomates. Je l’ai attendu deux jours avec la radio allumée, et puis j’ai compris. »\n\n« Mon poste, c’est celui-là, et l’antenne est tendue sur le toit de la maison. Le jour, je lis le message en direct quand j’ai le temps. La nuit, c’est un enregistrement qui passe toutes les heures, avec un vieux magnétophone, une minuterie de four et beaucoup de chatterton. Mon père aurait détesté. Mais ça marche. »',
     choix: [retour('ines_parler')],
   },
   ines_helene: {
@@ -109,7 +109,7 @@ export const SCENES_PNJ = {
   },
   ines_autre_radio: {
     illu: 'refuge_place', musique: 'sombre', orateur: 'Inès',
-    texte: 'Inès fronce les sourcils.\n\n« Une autre radio ? Elle m’a interdit le donjon, je n’y suis jamais montée. » Elle réfléchit. « Une nuit, en cherchant des fréquences, je suis tombée sur une femme de l’armée qui parlait avec quelqu’un. Son interlocutrice répondait « Beauvezer ». J’ai cru que c’était un code militaire, et j’ai changé de fréquence. »\n\nElle te regarde, et elle ne sourit plus.\n\n« Beauvezer, c’est le nom de notre église. »',
+    texte: 'Inès fronce les sourcils.\n\n« Une autre radio ? Elle m’a interdit le donjon, je n’y suis jamais montée. » Elle réfléchit. « Une nuit, en cherchant des fréquences, je suis tombée sur une femme de l’armée qui parlait avec une autre femme. L’autre répondait « Beauvezer ». J’ai cru que c’était un code militaire, et j’ai changé de fréquence. »\n\nElle te regarde, et elle ne sourit plus.\n\n« Beauvezer, c’est le nom de notre église. »',
     choix: [retour('ines_parler')],
   },
 
@@ -127,17 +127,17 @@ export const SCENES_PNJ = {
   },
   bastien_noa: {
     illu: 'refuge_place', musique: 'sombre', orateur: 'Bastien',
-    texte: '« Mal. » Il baisse la voix pour que Karine n’entende pas. « C’est une pneumonie, sûrement bactérienne. Avec de l’amoxicilline, elle serait debout dans une semaine. Sans… » Il ne finit pas sa phrase.\n\n« Si tu trouves des antibiotiques, n’importe où, dans une voiture, une trousse de secours, une armoire de salle de bain, apporte-les-moi. Même périmés. Surtout ne les avale pas toi-même si tu as un rhume : ils sont pour elle. »',
+    texte: '« Pas bien du tout. » Il baisse la voix pour que Karine n’entende pas. « C’est une pneumonie, sûrement bactérienne. Avec de l’amoxicilline, elle serait debout dans une semaine. Sans… »\n\n« Si tu trouves des antibiotiques, n’importe où, dans une voiture, une trousse de secours, une armoire de salle de bain, apporte-les-moi. Même périmés. Surtout ne les avale pas toi-même si tu as un rhume : ils sont pour elle. »',
     choix: [retour('bastien_parler')],
   },
   bastien_soins: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Bastien',
-    texte: '« D’abord, l’eau : toujours bouillie, même celle du puits. La diarrhée tue plus vite que les morts, ici. » Il compte sur ses doigts. « Une plaie, tu la laves à l’eau propre, tu la désinfectes si tu peux, et tu la couvres. Tu changes le pansement tous les jours, et si ça devient rouge, chaud et que ça sent mauvais, tu viens me voir tout de suite. »\n\n« Pour les morsures, je ne peux rien faire. Personne ne peut rien faire. On meurt au bout de trois à trente heures, ça dépend des gens. » Il te regarde. « Si ça t’arrive, dis-le. Ici, on ne te jettera pas dehors : on restera avec toi jusqu’au bout. »',
+    texte: '« D’abord, l’eau : toujours bouillie, même celle du puits. La diarrhée tue plus vite que les morts, ici. » Il compte sur ses doigts. « Une plaie, tu la laves à l’eau propre, tu la désinfectes si tu peux, et tu la couvres. Tu changes le pansement tous les jours, et si ça devient rouge, chaud et que ça sent mauvais, tu viens me voir tout de suite. »\n\n« Pour les morsures, je ne peux rien faire. Personne ne peut rien faire. On meurt au bout de trois à trente heures, ça dépend des gens. Si ça t’arrive, dis-le. Ici, on ne te jettera pas dehors : on restera avec toi jusqu’au bout. »',
     choix: [retour('bastien_parler')],
   },
   bastien_hopital: {
     illu: 'refuge_place', musique: 'sombre', orateur: 'Bastien',
-    texte: 'Bastien éteint le réchaud et reste un moment à regarder la casserole.\n\n« Le Mercredi, à onze heures, on a reçu les premiers mordus du marché : une vieille dame, un fromager, un policier. À midi, on en avait quarante. À quatorze heures, le premier s’est relevé dans le box six, et il a mordu le brancardier qui lui prenait la tension. »\n\nIl parle doucement, sans te regarder.\n\n« Le soir, on attachait les patients avant qu’ils meurent. On savait que ça arriverait, alors on les attachait, et ils nous regardaient faire. Personne ne nous avait appris à faire ça. »',
+    texte: 'Bastien éteint le réchaud et reste un moment à regarder la casserole.\n\n« Le Mercredi, à onze heures, on a reçu les premiers mordus du marché : une vieille dame, un fromager, un policier. À midi, on en avait quarante. À quatorze heures, le premier s’est relevé dans le box six, et il a mordu le brancardier qui lui prenait la tension. »\n\nIl parle doucement.\n\n« Le soir, on attachait les patients avant qu’ils meurent. On savait que ça arriverait, alors on les attachait, et ils nous regardaient faire. Personne ne nous avait appris à faire ça. »',
     choix: [retour('bastien_parler')],
   },
   bastien_radio: {
@@ -149,7 +149,7 @@ export const SCENES_PNJ = {
   // ─────────── KARINE ───────────
   karine_parler: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Karine',
-    texte: 'Karine est devant le four à pain de la salle commune, de la farine jusqu’aux coudes. Entre deux fournées, elle court à l’infirmerie voir Noa, puis elle revient pétrir. Elle te regarde à peine.\n\n« Quoi ? »',
+    texte: 'Karine est devant le four à pain de la salle commune, de la farine jusqu’aux coudes. Entre deux fournées, elle court à l’infirmerie voir Noa et revient pétrir. Elle te regarde à peine.\n\n« Quoi ? »',
     choix: [
       { label: 'Demander comment va Noa', suivant: 'karine_noa' },
       { label: 'Lui demander ce qu’elle faisait avant', suivant: 'karine_avant' },
@@ -160,17 +160,17 @@ export const SCENES_PNJ = {
   },
   karine_noa: {
     illu: 'refuge_place', musique: 'sombre', orateur: 'Karine',
-    texte: '« Mal. Tu as des antibiotiques ? »\n\nTu secoues la tête.\n\n« Alors tu ne peux rien. » Elle retourne la pâte sur la table et la frappe du plat de la main, très fort, comme si elle voulait faire mal à quelqu’un.',
+    texte: '« Mal. Tu as des antibiotiques ? »\n\nTu secoues la tête.\n\n« Alors tu peux rien. » Elle retourne la pâte sur la table et la frappe du plat de la main, si fort que la table en tremble.',
     choix: [retour('karine_parler')],
   },
   karine_avant: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Karine',
-    texte: '« Boulangère, avenue de Verdun, à Miramas. Pendant douze ans, je me suis levée à trois heures du matin. » Elle regarde ses mains. « La farine venait d’un vieux meunier de Grans, Édouard, qui livrait encore lui-même à quatre-vingts ans, dans une camionnette qui sentait le moulin. Il disait que le jour où il arrêterait de livrer, il mourrait. »\n\nElle hausse les épaules.\n\n« Il a dû arrêter de livrer. »',
+    texte: '« Boulangère, avenue de Verdun, à Miramas. Pendant douze ans, je me suis levée à trois heures du matin. » Elle regarde ses mains. « La farine venait d’un vieux meunier de Grans, Édouard, qui livrait encore lui-même à quatre-vingts ans, dans une camionnette qui sentait le moulin. Il disait que le jour où il arrêterait de livrer, il mourrait. »\n\nElle referme la porte du four.\n\n« Il a dû arrêter de livrer. »',
     choix: [retour('karine_parler')],
   },
   karine_noa_parle: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Karine',
-    texte: 'Karine s’arrête de pétrir. Pendant une seconde, son visage change complètement, et sa voix devient douce et basse, une voix que tu ne lui connaissais pas.\n\n« Les moutons. Fernand lui a raconté qu’il en reste encore, des vrais, dans la Crau, et depuis, elle ne parle que de ça. Elle veut en caresser un, et elle veut savoir si ça sent mauvais. » Elle a un petit sourire. « Je lui ai promis qu’on irait en voir quand elle ne tousserait plus. »\n\nPuis elle se remet à pétrir, et sa voix redevient sèche.\n\n« Si tu passes à l’infirmerie, ne la fatigue pas. »',
+    texte: 'Karine s’arrête de pétrir. Pendant une seconde, son visage change complètement, et sa voix devient douce et basse, une voix que tu ne lui connaissais pas.\n\n« Les moutons. Fernand lui a raconté qu’il en reste encore, des vrais, dans la Crau, et depuis, elle ne parle que de ça. Elle veut en caresser un, et elle veut savoir si ça sent mauvais. » Elle a un petit sourire. « Je lui ai promis qu’on irait en voir quand elle ne tousserait plus. »\n\nElle se remet à pétrir, et sa voix redevient sèche.\n\n« Si tu passes à l’infirmerie, ne la fatigue pas. »',
     choix: [retour('karine_parler')],
   },
   karine_radio: {
@@ -182,7 +182,7 @@ export const SCENES_PNJ = {
   // ─────────── RUDY ───────────
   rudy_parler: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Rudy',
-    texte: 'Rudy est assis sur les planches neuves de la brèche, à tailler un bout de bois au couteau pour passer le temps. Il ne lève pas les yeux.\n\n« Quoi ? Tu viens vérifier si ça tient ? Ça tient. »',
+    texte: 'Rudy est assis sur les planches neuves de la brèche, à tailler un bout de bois au couteau pour passer le temps. Il ne s’arrête pas pour toi.\n\n« Tu viens vérifier si ça tient ? Ça tient. »',
     choix: [
       { label: 'Lui parler de son camion', suivant: 'rudy_camion' },
       { label: 'Lui demander d’où il vient', suivant: 'rudy_origine' },
@@ -197,19 +197,19 @@ export const SCENES_PNJ = {
   },
   rudy_origine: {
     illu: 'refuge_place', musique: 'calme', orateur: 'Rudy',
-    texte: '« Rognac. Mon ex et mon fils vivent à Lyon, de l’autre côté de tout ça. Il a onze ans. » Il te regarde, comme pour vérifier que tu as compris. « Onze ans, et je ne sais pas s’il est vivant. »\n\n« Yohan, je l’ai ramassé sur la nationale. Il faisait du stop avec une truelle dans la main. Il est con comme un balai, mais il ne lâche jamais rien. » Il renifle. « Je l’aime bien, ce gamin. Ne lui dis pas. »',
+    texte: '« Rognac. Mon ex et mon fils vivent à Lyon, de l’autre côté de tout ça. Il a onze ans. » Il plante son couteau dans la planche. « Onze ans, et je sais pas s’il est vivant. »\n\n« Yohan, je l’ai ramassé sur la nationale. Il faisait du stop avec une truelle dans la main. Il est con comme un balai, mais il lâche jamais rien. » Il renifle. « Je l’aime bien, ce gamin. Va pas lui dire. »',
     choix: [retour('rudy_parler')],
   },
   rudy_radio: {
     illu: 'refuge_place', musique: 'sombre', orateur: 'Rudy',
-    texte: '« Si elle parle à l’armée, l’armée sait qu’on est là. Et si l’armée sait qu’on est là et qu’elle ne vient pas nous chercher, c’est qu’elle a autre chose à faire. » Il crache dans la poussière. « Je n’aime pas les gens qui ont autre chose à faire. Encore moins quand ils ont des avions. »',
+    texte: '« Si elle parle à l’armée, l’armée sait qu’on est là. Et si l’armée sait qu’on est là et qu’elle vient pas nous chercher, c’est qu’elle a autre chose à faire. » Il fait sauter un copeau d’un coup de lame. « J’aime pas les gens qui ont autre chose à faire. Encore moins quand ils ont des avions. »',
     choix: [retour('rudy_parler')],
   },
 
   // ═══════════════════════════ ACTE II — LA BERGERIE ═══════════════════════════
   fernand_crau_parler: {
     illu: 'bergerie_crau', musique: 'calme', orateur: 'Fernand',
-    texte: 'Fernand est assis sur la margelle du puits à balancier, son bâton sur les genoux, et il regarde la porte de la bergerie.\n\n« Quoi ? »',
+    texte: 'Fernand est assis sur la margelle du puits à balancier, son bâton sur les genoux, et il regarde la porte de la bergerie.\n\n« Dis toujours. »',
     choix: [
       { label: 'Lui parler de Gérard', suivant: 'fernand_gerard' },
       { label: 'Lui demander comment il trouve son chemin', suivant: 'fernand_drailles' },
@@ -226,12 +226,12 @@ export const SCENES_PNJ = {
   },
   fernand_drailles: {
     illu: 'bergerie_crau', musique: 'calme', orateur: 'Fernand',
-    texte: '« Les drailles, ce sont les chemins des moutons. Ils étaient déjà là avant les Romains, larges, droits, avec des murets de chaque côté, et des tas de pierres aux croisements pour qui sait les lire. »\n\nIl montre la plaine du bout de son bâton.\n\n« Dans la Crau, il y a un puits à chaque bergerie, et une bergerie tous les trois kilomètres. L’eau y est bonne, mais fais-la bouillir quand même. Et ne marche jamais la nuit avec une lampe : ici, on la voit à dix kilomètres. »',
+    texte: '« Les drailles, c’est les chemins des moutons. Ils étaient déjà là avant les Romains, larges, droits, avec des murets de chaque côté, et des tas de pierres aux croisements pour qui sait les lire. »\n\nIl montre la plaine du bout de son bâton.\n\n« Dans la Crau, il y a un puits à chaque bergerie, et une bergerie tous les trois kilomètres. L’eau y est bonne, mais fais-la bouillir quand même. Et ne marche jamais la nuit avec une lampe : ici, on la voit à dix kilomètres. »',
     choix: [retour('fernand_crau_parler')],
   },
   fernand_crau_helene: {
     illu: 'bergerie_crau', musique: 'calme', orateur: 'Fernand',
-    texte: '« Hélène ? » Il sourit sans que ses yeux sourient. « Elle a été adjointe aux écoles de Miramas pendant vingt ans. Elle connaissait le prénom de tous les enfants de la ville, le nom de leurs parents, et ce qu’ils devaient à la cantine. »\n\nIl regarde vers l’est, vers le rocher qu’on ne voit pas d’ici.\n\n« Elle fait ce qu’il faut. Ça ne veut pas dire que ça ne lui coûte rien. »',
+    texte: '« Hélène ? Elle a été adjointe aux écoles de Miramas pendant vingt ans. Elle connaissait le prénom de tous les enfants de la ville, le nom de leurs parents, et ce qu’ils devaient à la cantine. »\n\nIl regarde vers l’est, vers le rocher qu’on ne voit pas d’ici.\n\n« Elle fait ce qu’il faut. Ça veut pas dire que ça lui coûte rien. »',
     choix: [retour('fernand_crau_parler')],
   },
   fernand_dose: {
@@ -241,7 +241,7 @@ export const SCENES_PNJ = {
   },
   fernand_crau_radio: {
     illu: 'bergerie_crau', musique: 'sombre', orateur: 'Fernand',
-    texte: 'Fernand fait semblant de ne pas avoir entendu. Il ramasse un galet, le tourne dans ses doigts et le jette loin dans la plaine.\n\n« Demain, on rentre à l’aube, dit-il enfin. Le plus tôt possible. » Il te regarde. « Le plus tôt possible, tu m’entends ? Pas une minute de plus ici. »',
+    texte: 'Fernand fait semblant de ne pas avoir entendu. Il ramasse un galet et le jette loin dans la plaine.\n\n« Demain, on rentre à l’aube, dit-il. Le plus tôt possible. » Il se tourne enfin vers toi. « Le plus tôt possible, tu m’entends ? Pas une minute de plus ici. »',
     choix: [retour('fernand_crau_parler')],
   },
 
@@ -259,22 +259,22 @@ export const SCENES_PNJ = {
   },
   ines_antenne: {
     illu: 'poudrerie_parc', musique: 'calme', orateur: 'Inès',
-    texte: '« Une antenne. Avec un bon fil, tendu haut et droit, je peux capter Avignon, Marseille, et l’armée, si elle veut bien parler. » Elle tire sur le fil pour vérifier qu’il tient. « Mon père en aurait fait une meilleure en dix minutes, avec un cintre et une boîte de sardines. »\n\nElle lève les yeux vers le toit.\n\n« Il faudrait la monter plus haut. Ici, on est au ras de l’eau. Je n’aime pas être au ras de l’eau. »',
+    texte: '« Une antenne. Avec un bon fil, tendu haut et droit, je peux capter Avignon, Marseille, et l’armée, si elle veut bien parler. » Elle tire sur le fil pour vérifier qu’il tient. « Mon père en aurait fait une meilleure en dix minutes, avec un cintre et une boîte de sardines. »\n\nElle lève les yeux vers le toit.\n\n« Il faudrait la monter plus haut. Ici, on est au ras de l’eau. J’aime pas être au ras de l’eau. »',
     choix: [retour('ines_pou_parler')],
   },
   ines_pere: {
     illu: 'poudrerie_parc', musique: 'sombre', orateur: 'Inès',
-    texte: '« Il s’appelait Karim. Il réparait des machines à laver, et le soir, il parlait avec des Japonais et des Brésiliens en morse, depuis le garage. » Elle sourit à peine. « Il disait que la radio, c’est la seule façon de parler à quelqu’un sans savoir s’il t’écoute, et de continuer quand même. »\n\n« C’est ce que j’ai fait pendant deux semaines, au Refuge. Parler sans savoir. » Elle hausse les épaules. « Il aurait été content, je crois. Ou il m’aurait dit de mieux articuler. »',
+    texte: '« Il s’appelait Karim. Il réparait des machines à laver, et le soir, il parlait avec des Japonais et des Brésiliens en morse, depuis le garage. » Elle sourit à peine. « Il disait que la radio, c’est la seule façon de parler à quelqu’un sans savoir s’il t’écoute, et de continuer quand même. »\n\n« C’est ce que j’ai fait pendant deux semaines, au Refuge. Parler sans savoir. Il aurait été content, je crois. Ou il m’aurait dit de mieux articuler. »',
     choix: [retour('ines_pou_parler')],
   },
   ines_pou_helene: {
     illu: 'poudrerie_parc', musique: 'sombre', orateur: 'Inès',
-    texte: 'Inès ne répond pas tout de suite. Elle enroule le fil de cuivre autour de son doigt, si serré que le bout devient blanc.\n\n« Je lui en veux, dit-elle enfin. Je lui en veux à un point que tu n’imagines pas. » Elle déroule le fil. « Et si elle était là, je lui demanderais quoi faire, et je ferais exactement ce qu’elle dirait. C’est ça le pire. »',
+    texte: 'Inès enroule le fil de cuivre autour de son doigt, si serré que le bout devient blanc.\n\n« Je lui en veux, dit-elle enfin. Je lui en veux à un point, tu n’imagines pas. » Elle déroule le fil. « Et si elle était là, je lui demanderais quoi faire, et je ferais exactement ce qu’elle dirait. C’est ça le pire. »',
     choix: [retour('ines_pou_parler')],
   },
   ines_boucle: {
     illu: 'poudrerie_parc', musique: 'sombre', orateur: 'Inès',
-    texte: '« Je l’entends dans ma tête même quand le poste est éteint. » Elle fixe l’étang. « Ici le Refuge de Miramas-le-Vieux, nous accueillons les survivants. Toutes les heures, avec ma voix de fille sympa. »\n\nElle a un rire bref, sans joie.\n\n« Si quelqu’un monte là-haut à cause de moi… Je vais devenir la première animatrice radio de l’histoire à tuer ses auditeurs. » Elle se tait. « Il faudrait que quelqu’un retourne la couper. Pas moi. Je ne peux pas. »',
+    texte: '« Je l’entends dans ma tête même quand le poste est éteint. » Elle fixe l’étang. « Ici le Refuge de Miramas-le-Vieux, nous accueillons les survivants. Toutes les heures, avec ma voix de fille sympa. »\n\nElle a un rire bref.\n\n« Si quelqu’un monte là-haut à cause de moi… Je vais devenir la première animatrice radio de l’histoire à tuer ses auditeurs. » Elle repousse le poste au bout de la table. « Il faudrait que quelqu’un retourne la couper. Pas moi. Je peux pas. »',
     choix: [retour('ines_pou_parler')],
   },
 
@@ -301,7 +301,7 @@ export const SCENES_PNJ = {
   },
   ines_cor_plan: {
     illu: 'cornillon_belvedere', musique: 'calme', orateur: 'Inès',
-    texte: 'Inès te demande ta carte routière, la déplie sur la table et pose le doigt sur Cornillon, puis elle le fait remonter jusqu’à la Durance.\n\n« Mardi 6 octobre, huit heures du soir, on part d’ici. Par les routes hautes, on évite les creux où le jaune s’accumule. Une trentaine de kilomètres, une nuit entière de marche, et on arrive au pont avant l’aube. » Elle relève la tête. « Si tu n’es pas là mardi soir, on part sans toi. C’est la règle d’Hélène : on n’attend personne. Je déteste cette règle, mais elle est juste. »\n\n« Et si on le rate, il reste le mercredi 14. Après, c’est fini. »',
+    texte: 'Inès te demande ta carte routière et la déplie sur la table. Son doigt part de Cornillon et remonte jusqu’à la Durance.\n\n« Mardi 6 octobre, huit heures du soir, on part d’ici. Par les routes hautes, on évite les creux où le jaune s’accumule. Une trentaine de kilomètres, une nuit entière de marche, et on arrive au pont avant l’aube. » Elle relève la tête. « Si tu n’es pas là mardi soir, on part sans toi. C’est la règle d’Hélène : on n’attend personne. Je déteste cette règle, mais elle est juste. »\n\n« Et si on le rate, il reste le mercredi 14. Après, c’est fini. »',
     choix: [retour('ines_cor_parler')],
   },
   ines_cor_manque: {
@@ -311,22 +311,22 @@ export const SCENES_PNJ = {
   },
   ines_cor_boucle: {
     illu: 'cornillon_belvedere', musique: 'sombre', orateur: 'Inès',
-    texte: 'Inès tourne la molette de son poste, et ta gorge se serre : sa propre voix en sort, faible, au milieu des parasites. « … Ici le Refuge de Miramas-le-Vieux. Nous accueillons les survivants… »\n\nElle éteint.\n\n« Toutes les heures. Depuis le village mort. » Elle ne te regarde pas. « Si tu passes par là-bas, coupe-la. Le poste est dans la maison de la radio, à côté de l’infirmerie. Il y a un gros interrupteur rouge. Moi, je ne peux pas y retourner. »',
+    texte: 'Inès tourne la molette de son poste, et ta gorge se serre : sa propre voix en sort, faible, au milieu des parasites. « … Ici le Refuge de Miramas-le-Vieux. Nous accueillons les survivants… »\n\nElle éteint.\n\n« Toutes les heures. Depuis le village mort. » Elle garde la main sur le poste. « Si tu passes par là-bas, coupe-la. Le poste est dans la maison de la radio, à côté de l’infirmerie. Il y a un gros interrupteur rouge. Moi, je ne peux pas y retourner. »',
     choix: [retour('ines_cor_parler')],
   },
   ines_cor_coupee: {
     illu: 'cornillon_belvedere', musique: 'sombre', orateur: 'Inès',
-    texte: 'Inès reste immobile un long moment. Puis elle allume son poste, cherche la fréquence du Refuge, et elle n’entend plus qu’un grésillement.\n\n« Merci », dit-elle. Elle l’écoute encore quelques secondes, sans se décider à couper, puis elle éteint. « C’était ma voix, tu sais. Elle va me manquer, c’est débile. »',
+    texte: 'Inès ne bouge pas tout de suite. Elle finit par allumer son poste et chercher la fréquence du Refuge, où elle n’entend plus qu’un grésillement.\n\n« Merci », dit-elle. Elle l’écoute encore quelques secondes, sans se décider à couper, et elle éteint. « C’était ma voix, tu sais. Elle va me manquer, c’est débile. »',
     choix: [retour('ines_cor_parler')],
   },
   ines_cor_helene_vivante: {
     illu: 'cornillon_belvedere', musique: 'calme', orateur: 'Inès',
-    texte: '« Elle a dit qu’elle nous retrouverait au pont ? » Inès hoche la tête. « Alors elle y sera. Elle est toujours à l’heure, c’est insupportable. »\n\nElle regarde vers le nord, vers la Durance qu’on ne voit pas.\n\n« Je vais lui dire tout ce que je pense, là-bas. Tout. Et après, je la laisserai me corriger. »',
+    texte: '« Elle a dit qu’elle nous retrouverait au pont ? » Inès hoche la tête. « Alors elle y sera. Elle est toujours à l’heure, c’est insupportable. »\n\nElle tourne la tête vers le nord, du côté de la Durance.\n\n« Je vais lui dire tout ce que je pense, là-bas. Tout. Et après, je la laisserai me corriger. »',
     choix: [retour('ines_cor_parler')],
   },
   ines_cor_helene: {
     illu: 'cornillon_belvedere', musique: 'sombre', orateur: 'Inès',
-    texte: 'Inès ouvre son cahier à la première page. Elle y a recopié quelque chose, de sa plus belle écriture : les règles du tableau noir du Refuge, toutes, dans l’ordre, jusqu’à celle sur le café de Rudy.\n\n« Je ne veux pas les oublier, dit-elle. Elle les avait écrites pour qu’on tienne. Ça a marché trois semaines. C’est déjà pas mal, trois semaines. »',
+    texte: 'Inès ouvre son cahier à la première page. Elle y a recopié, de sa plus belle écriture, les règles du tableau noir du Refuge, toutes, dans l’ordre, jusqu’à celle sur le café de Rudy.\n\n« Je ne veux pas les oublier, dit-elle. Elle les avait écrites pour qu’on tienne. Ça a marché trois semaines. C’est déjà pas mal, trois semaines. »',
     choix: [retour('ines_cor_parler')],
   },
 
@@ -355,17 +355,17 @@ export const SCENES_PNJ = {
   },
   karine_cor_noa_mieux: {
     illu: 'cornillon_belvedere', musique: 'calme', orateur: 'Karine',
-    texte: '« Mieux. » Karine le dit sèchement, mais elle ne peut pas s’empêcher de sourire. « La fièvre est tombée. Elle tousse encore, mais elle a mangé deux tartines ce matin et elle m’a demandé quand on irait voir les moutons. »\n\nPar la porte de la chambre, tu vois Noa assise dans son lit, en train de dessiner sur le mur avec un morceau de charbon.\n\n« Je la laisse faire, dit Karine. Ce n’est pas notre mur. »',
+    texte: '« Mieux. » Karine le dit sèchement, mais elle ne peut pas s’empêcher de sourire. « La fièvre est tombée. Elle tousse encore, mais elle a mangé deux tartines ce matin et elle m’a demandé quand on irait voir les moutons. »\n\nPar la porte de la chambre, tu vois Noa assise dans son lit, en train de dessiner sur le mur avec un morceau de charbon.\n\n« Je la laisse faire, dit Karine. C’est pas notre mur. »',
     choix: [retour('karine_cor_parler')],
   },
   karine_cor_noa_mal: {
     illu: 'cornillon_belvedere', musique: 'sombre', orateur: 'Karine',
-    texte: '« Pas bien. » Karine regarde la porte de la chambre, d’où sort une toux sèche qui ne s’arrête pas. « La fièvre monte le soir et retombe le matin, et chaque soir elle monte un peu plus haut. Ici, au moins, l’air est propre. »\n\nElle se tourne vers toi.\n\n« Il lui faut des antibiotiques. Si tu en trouves, n’importe où, dans une pharmacie, une voiture, une maison, rapporte-les-moi avant tout le reste. Je ne te demanderai rien d’autre. »',
+    texte: '« Pas bien. » Karine regarde la porte de la chambre, d’où sort une toux sèche qui ne s’arrête pas. « La fièvre monte le soir et retombe le matin, et chaque soir elle monte un peu plus haut. Ici, au moins, l’air est propre. »\n\nElle se tourne vers toi.\n\n« Il lui faut des antibiotiques. Si tu en trouves, dans une pharmacie ou n’importe où, rapporte-les-moi avant tout le reste. Je ne te demanderai rien d’autre. »',
     choix: [retour('karine_cor_parler')],
   },
   karine_cor_soin: {
     illu: 'cornillon_belvedere', musique: 'calme', orateur: 'Karine',
-    texte: 'Karine prend le médicament à deux mains, et elle reste un moment sans bouger, à le regarder. Puis elle va dans la chambre, et tu l’entends parler à Noa avec sa voix douce, celle qu’elle n’a que pour elle, en lui promettant qu’après ça, elle ira mieux.\n\nQuand elle revient, elle s’essuie les yeux d’un revers de manche, furieuse contre elle-même.\n\n« Merci. » Elle te met dans les mains un pain encore chaud. « Prends ça, et ne discute pas. »',
+    texte: 'Karine prend le médicament à deux mains et reste un moment à le regarder. Elle passe dans la chambre, et tu l’entends parler à Noa avec sa voix douce, celle qu’elle n’a que pour elle, en lui promettant qu’après ça, elle ira mieux.\n\nQuand elle revient, elle s’essuie les yeux d’un revers de manche, furieuse contre elle-même.\n\n« Merci. » Elle te met dans les mains un pain encore chaud. « Prends ça, et ne discute pas. »',
     choix: [{ label: 'Prendre le pain', effets: { objet: ['pain', 1] }, suivant: 'karine_cor_parler' }],
   },
   karine_cor_rudy: {
@@ -388,12 +388,12 @@ export const SCENES_PNJ = {
   },
   bastien_chlore: {
     illu: 'cornillon_belvedere', musique: 'calme', orateur: 'Bastien',
-    texte: '« Le chlore attaque tout ce qui est humide : les yeux, la gorge, les poumons. Ça brûle, ça fait tousser, et si on en respire beaucoup, les poumons se remplissent d’eau. » Il parle comme un infirmier, calmement, en détachant chaque conseil.\n\n« Ne cours jamais dedans : plus tu respires fort, plus il entre. Un linge mouillé sur le nez et la bouche, ça retient une partie. Monte, toujours : il reste en bas. Si tu y as été {exposé|exposée}, rince-toi les yeux à l’eau claire pendant dix minutes, et change de vêtements, parce qu’il reste dans le tissu. Et ne dors jamais dans un creux, même si l’air te paraît propre au coucher du soleil. »',
+    texte: '« Le chlore attaque tout ce qui est humide : les yeux, la gorge, les poumons. Ça brûle, ça fait tousser, et si on en respire beaucoup, les poumons se remplissent d’eau. » Il parle calmement, en détachant chaque conseil.\n\n« Ne cours jamais dedans : plus tu respires fort, plus il entre. Un linge mouillé sur le nez et la bouche, ça retient une partie. Monte, toujours : il reste en bas. Si tu y as été {exposé|exposée}, rince-toi les yeux à l’eau claire pendant dix minutes, et change de vêtements, parce qu’il reste dans le tissu. Et ne dors jamais dans un creux, même si l’air te paraît propre au coucher du soleil. »',
     choix: [retour('bastien_cor_parler')],
   },
   bastien_cor_sante: {
     illu: 'cornillon_belvedere', musique: 'sombre', orateur: 'Bastien',
-    texte: '« Je respire avec un poumon et demi. » Il tousse, et il attend que ça passe. « Je ne pourrai plus jamais courir, et je crois que je tousserai tous les hivers. Mais je ne suis pas mort, et j’ai vu des gens mourir de beaucoup moins. »\n\nIl regarde la plaine, où la brume se retire lentement vers l’étang.\n\n« Le jour, je vais bien. C’est le soir que c’est dur, quand l’odeur remonte. »',
+    texte: '« Je respire avec un poumon et demi. » Il tousse, et il attend que ça passe. « Je ne pourrai plus jamais courir, et je crois que je tousserai tous les hivers. Mais je ne suis pas mort, et j’ai vu des gens mourir de beaucoup moins. »\n\nIl regarde la plaine, où la brume se retire vers l’étang.\n\n« Le jour, je vais bien. C’est le soir que c’est dur, quand l’odeur remonte. »',
     choix: [retour('bastien_cor_parler')],
   },
   bastien_cor_porte: {
@@ -426,17 +426,17 @@ export const SCENES_PNJ = {
   },
   rudy_cor_porte: {
     illu: 'cornillon_belvedere', musique: 'sombre', orateur: 'Rudy',
-    texte: '« J’ai ouvert pour sortir. Je comptais refermer derrière moi. » Il le dit d’une voix plate, comme quelque chose qu’il s’est répété des centaines de fois. « Je le dirai jusqu’à ma mort, et ça ne changera rien. »\n\n« Tu sais ce qui est drôle ? J’avais raison. C’était une souricière. Et c’est moi qui ai ouvert la trappe. »',
+    texte: '« J’ai ouvert pour sortir. Je comptais refermer derrière moi. » Il le dit d’une voix plate, à force de se l’être répété. « Je le dirai jusqu’à ma mort, et ça ne changera rien. »\n\n« Tu sais ce qui est drôle ? J’avais raison. C’était une souricière. Et c’est moi qui ai ouvert la trappe. »',
     choix: [retour('rudy_cor_parler')],
   },
   rudy_cor_camion: {
     illu: 'cornillon_belvedere', musique: 'calme', orateur: 'Rudy',
-    texte: '« Vingt litres, c’est quatre-vingts bornes à vide. Avec du monde à l’arrière, disons soixante. Mallemort, par les routes hautes, c’est une trentaine. » Il regarde le camion, garé sur la place. « Pour une fois, on a de la marge. »\n\n« Mardi soir, je mets tout le monde sous la bâche, je roule sans phares, et je ne m’arrête pas. Si quelque chose se met devant, tant pis pour lui. »',
+    texte: '« Vingt litres, c’est quatre-vingts bornes à vide. Avec du monde à l’arrière, disons soixante. Mallemort, par les routes hautes, c’est une trentaine. » Il regarde le camion, garé sur la place. « Pour une fois, on a de la marge. »\n\n« Mardi soir, je mets tout le monde sous la bâche, je roule sans phares, et je m’arrête pas. Si quelque chose se met devant, tant pis pour lui. »',
     choix: [retour('rudy_cor_parler')],
   },
   rudy_cor_karine: {
     illu: 'cornillon_belvedere', musique: 'sombre', orateur: 'Rudy',
-    texte: '« Elle ne me parle pas. Elle passe à côté de moi comme si j’étais un poteau. » Il hausse les épaules. « Elle a raison. Si quelqu’un m’avait fait ça, je l’attendrais dans un coin sombre, avec un couteau. »\n\n« Mais elle a pris le pain que j’ai rapporté de Lançon. Pour la petite. C’est déjà ça. »',
+    texte: '« Elle me parle pas. Elle passe à côté de moi comme si j’étais un poteau. » Il hausse les épaules. « Elle a raison. Si quelqu’un m’avait fait ça, je l’attendrais dans un coin sombre, avec un couteau. »\n\n« Mais elle a pris le pain que j’ai rapporté de Lançon. Pour la petite. C’est déjà ça. »',
     choix: [retour('rudy_cor_parler')],
   },
 
@@ -455,7 +455,7 @@ export const SCENES_PNJ = {
   },
   emp_grille_ok: {
     illu: null, musique: 'calme', orateur: 'Vidal',
-    texte: 'La lampe passe lentement sur tes avant-bras, tes poignets, tes mains. Le garçon au casque de vélo hoche la tête vers le professeur.\n\n« Bien. » Une chaîne cliquette derrière la grille, qui s’entrouvre juste assez. « Tu peux dormir dans la cour, et prendre de l’eau à la citerne, à condition de la faire bouillir. Tu ne touches pas aux rations des enfants, tu ne montes pas dans la tour, et tu ressors par où tu es {entré|entrée}. » Il remonte ses lunettes. « Et si tu as des nouvelles de quelque part, n’importe où, raconte-les aux élèves. Ils n’en ont plus. »',
+    texte: 'La lampe passe lentement sur tes bras, des épaules aux mains. Le garçon au casque de vélo hoche la tête vers le professeur.\n\n« Bien. » Une chaîne cliquette derrière la grille, qui s’entrouvre juste assez. « Tu peux dormir dans la cour, et prendre de l’eau à la citerne, à condition de la faire bouillir. Tu ne touches pas aux rations des enfants, tu ne montes pas dans la tour, et tu ressors par où tu es {entré|entrée}. » Il remonte ses lunettes. « Et si tu as des nouvelles de quelque part, n’importe où, raconte-les aux élèves. Ils n’en ont plus. »',
     choix: [
       {
         label: 'Entrer dans le château',
@@ -466,7 +466,7 @@ export const SCENES_PNJ = {
   },
   emp_grille_refus: {
     illu: null, musique: 'sombre', orateur: 'Vidal',
-    texte: 'La lampe s’arrête sur ta morsure, et elle ne bouge plus.\n\nLe garçon recule d’un pas sur le rempart. Le professeur, lui, ne recule pas. Il te regarde un long moment, et sa voix, quand il parle, est très douce.\n\n« Je suis désolé. Pas ici. Il y a vingt enfants derrière ce mur. » Il hésite. « Si tu as faim, je peux te lancer quelque chose. C’est tout ce que je peux faire. »',
+    texte: 'La lampe s’arrête sur ta morsure, et elle ne bouge plus.\n\nLe garçon recule d’un pas sur le rempart. Le professeur, lui, ne recule pas. Quand il parle enfin, sa voix est très douce.\n\n« Je suis désolé. Pas ici. Il y a vingt enfants derrière ce mur. » Il hésite. « Si tu as faim, je peux te lancer quelque chose. C’est tout ce que je peux faire. »',
     choix: [
       { label: 'Repartir', effets: { journal: 'Au château de l’Empéri, on a vu ma morsure sous la lampe. Le professeur Vidal m’a refusé l’entrée : il y a vingt enfants derrière son mur.' }, suivant: '#fin' },
     ],

@@ -1,6 +1,7 @@
 # One More Day — Retours du propriétaire (carnet permanent)
 
 > **À lire avant de concevoir ou de modifier un niveau, un système ou un texte.**
+> **C'est un jeu pour téléphone, d'abord** (P0) : Android, tenu en paysage, joué au doigt. Le PC vient ensuite.
 > Ce carnet garde la trace de ce que le propriétaire du jeu dit après avoir joué. On n'y efface rien : on ajoute.
 > - §1 **Principes durables** : les règles tirées de ses remarques. Elles valent pour TOUT le jeu, y compris ce qui n'existe pas encore.
 > - §2 **Journal des retours** : chaque retour, daté, avec sa cause probable et son statut.
@@ -14,6 +15,18 @@
 ---
 
 ## 1. Principes durables
+
+### P0. Un jeu pour téléphone, d'abord
+*Le propriétaire, 1er déc. 2026 : « C'est fait pour mobile, à la base. »*
+- One More Day se joue d'abord sur un téléphone Android, tenu en paysage, au doigt. Le PC (clavier et souris) vient
+  ensuite : on adapte au PC ce qui a été pensé pour le téléphone.
+- Chaque écran se conçoit pour un téléphone couché (environ 740 × 360 px, et jusqu'à 667 × 375). Les cibles font au moins
+  44 px, les textes se lisent à bout de bras, et rien d'important ne se cache sous les pouces.
+- Toute action se fait au doigt. Un raccourci clavier n'est qu'un raccourci.
+- Les textes nomment le bouton sur téléphone et la touche sur PC (P9). Un bouton qui n'a qu'une icône se désigne par sa
+  place : « la petite icône à gauche de la loupe ».
+- On teste d'abord en tactile (émulation 844 × 390 et 667 × 375, ou un vrai téléphone avec `Jouer sur Android.bat`),
+  puis sur PC.
 
 ### P1. La taille d'un lieu se justifie par sa fonction
 - **En ville**, le vaste est normal : rues, places, quartiers, on n'a aucune raison d'y être bloqué. Les abords générés
@@ -344,6 +357,14 @@ prend du temps (fabriquer, construire, fouiller, manger) se fait sur le terrain,
 | 73 | Au début, le couteau ne doit pas être en main : il l'a juste sur lui. Le sac d'écolier reste à 12 L. | Le couteau de poche était équipé d'office. | Il part dans les poches ; les mains sont vides au départ. | Fait |
 | 74 | En pleine forêt, on entend des gouttes et de la tôle. Les sons d'environnement doivent aller avec le lieu, les gouttes c'est pour une grotte ou une cave. | Le fond de l'écran titre continuait pendant l'introduction, avec ses gouttes de cave ; la scène « region » contenait de la ferraille, dont le fichier est la tôle lointaine. | Nouvelles scènes `foret`, `friche`, `grotte` ; les cinématiques n'ont plus de bruits de décor ; les gouttes ne tombent que sous terre (scène grotte, ou nom d'étage/pièce : cave, sous-sol, crypte…) ; la gouttière seulement sous la pluie ; tôle et ferraille seulement là où il y a du métal. | Fait |
 | 75 | Déposer dans le tas de bois est très mal fichu : trop galère pour scroller, on ne voit rien. Il veut une page à part, qui prend tout l'écran, avec un tri (par exemple seulement la nourriture) pour transférer beaucoup plus facilement. | Deux listes empilées dans une petite fenêtre latérale. | Page de rangement plein écran (`js/explore/rangement.js`) : sur soi à gauche, le rangement à droite, tri par catégorie commun, ligne = toute la pile, « 1 » = un seul objet, bas de colonne = tout ce que le tri affiche. Le tas de bois passe à 400 L. | Fait |
+
+### 1er décembre 2026 — un début plus court, une aide « ? », l'interface et les textes
+
+| # | Ce qu'il dit | Cause probable | Décision | Statut |
+|---|---|---|---|---|
+| 76 | Le début est trop long. Garder l'abri de bâche et le lit de feuilles du premier soir ; ensuite, au réveil, un enfant est parti et il faut aller le chercher dans les bois, sur une autre carte. Garder l'esprit « les gens partent ». | Quatre jours avant la porte du Refuge : remplir la caisse du camp (`m_vivres`), bâtir le camp (`m_camp`), la vigie le jour 3, la route le jour 4. | Le début tient en deux jours (`docs/HISTOIRE_DEBUT_V3.md` §3). Jour 2, 7 h : Mathis a disparu (`bb_reveil`). Ses traces mènent au pare-feu, puis à la vigie, où un mort frappe à la porte : le premier combat (`m_vigie`, une pelle contre la citerne, aucun autre mort). Mathis est dans la cabine, il voulait appeler son père ; le câble de l'antenne est coupé. Il te suit jusqu'au camp : le fourgon et la moitié du groupe ont disparu. Le transistor de René capte le Refuge ; on part avant midi, on arrive à la porte à 19 h. Une ancienne partie est ramenée au point équivalent (`migrerDebut`). | Fait |
+| 77 | Un petit point d'interrogation à côté de l'objectif, qui dit quoi faire pour chaque mission, et qui explique au début comment le jeu marche. | L'objectif disait le but, jamais les gestes (P, G, construire, se battre). | Le « ? » à côté du petit panneau d'objectif (`js/explore/aide_carte.js`) : trois à cinq phrases par étape (`js/data/histoire/aides.js`), une étape jouée sur deux cartes peut en avoir une par lieu, et, repliées, les bases du jeu. Sur PC, une carte à gauche qui laisse jouer ; sur téléphone, une fenêtre devant le jeu, qui attend en solo. Elle s'ouvre seule la première fois ; ensuite, le « ? » s'éclaire quand l'objectif change. Le journal reprend les mêmes textes (« Comment faire », « Comment on joue »). | Fait |
+| 78 | Revoir l'interface et ce qui bloque ; humaniser les textes. | Des clics perdus (les panneaux se redessinaient toutes les 500 ms) ; Martine passait devant le fourgon sur E ; la construction refusait « trop loin » à portée de main ; les onglets du panneau se chevauchaient vers 560 px ; sous l'abri, le toit passait devant le lit sur E ; sur téléphone, les boutons ronds recouvraient la carte d'aide ; des textes au ton de machine. | Panneaux redessinés seulement quand quelque chose change ; le meuble que demande l'objectif passe devant sur E ; visée de construction ramenée à portée ; onglets réduits à leur icône quand la place manque ; un toit ou un mur ne prend plus E ; la carte d'aide passe au-dessus de tout sur téléphone ; messages de construction et d'empoignade en phrases complètes (P9) ; relecture de tous les textes vus par le joueur (interface, dialogues, histoire, objets, documents). | Fait |
 
 ---
 

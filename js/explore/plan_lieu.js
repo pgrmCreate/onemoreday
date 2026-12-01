@@ -51,7 +51,7 @@ export function ouvrirPlan({ surFermeture } = {}) {
   const zone = el('div', { class: 'ex-plan-zone' }, cv, el('div', { class: 'ex-plan-zooms' }, bZoomP, bZoomM, bCentre));
   const racine = el('div', { class: 'ex-plan', role: 'dialog', 'aria-label': 'Plan du lieu' },
     el('div', { class: 'ex-plan-tete' },
-      el('div', { class: 'ex-plan-titre' }, el('strong', {}, V.niveau.nom || 'Plan du lieu'), el('small', {}, 'Ce que tu as déjà exploré — fais glisser pour te déplacer')),
+      el('div', { class: 'ex-plan-titre' }, el('strong', {}, V.niveau.nom || 'Plan du lieu'), el('small', {}, 'Ce que tu as déjà exploré. Fais glisser pour te déplacer.')),
       tabs,
       el('button', { class: 'ex-plan-fermer', type: 'button', 'aria-label': 'Fermer le plan', onclick: () => fermerPlan() }, 'Fermer')),
     zone,

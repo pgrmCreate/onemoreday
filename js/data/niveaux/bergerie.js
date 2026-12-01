@@ -102,7 +102,7 @@ export default plan({
   // au fond (ouest), l'enclos des trois brebis vivantes, derrière un muret bas ; l'ouverture de la claie reste un passage
   // (pas une porte : l'enclos ferait une pièce à part, avec son propre toit, et on ne verrait plus les brebis de la nef)
   e.murRect('muret', 15, 5, 1, 4); e.murRect('muret', 15, 10, 1, 3);
-  const BREBIS = { nom: 'une brebis vivante', message: 'Trois brebis maigres, serrées dans le coin de l’enclos. Elles n’ont pas bu depuis des jours.' };
+  const BREBIS = { nom: 'une brebis vivante', message: 'Trois brebis maigres se serrent dans le coin de l’enclos. Elles n’ont pas bu depuis des jours.' };
   e.objet('brebis', 11, 5, BREBIS); e.objet('brebis', 12, 5, BREBIS); e.objet('brebis', 11, 6, BREBIS);
   e.objet('fut', 14, 12, { nom: 'l’auge vide' });
   e.semer('herbes', 11, 5, 4, 8, 6);
@@ -154,7 +154,7 @@ export default plan({
   e.objet('amandier', 43, 15);
   e.objet('gravats', 44, 16, { nom: 'la tombe du chien', message: 'Des galets entassés sur de la terre retournée. Un collier de chien est posé dessus.' });
   e.decal('fleurs', 44.5, 17.2, { r: 0.3 });
-  e.objet('feu_camp', 29, 19, { nom: 'le foyer de pierres', lumiere: false, message: 'Un cercle de pierres noircies. Les cendres sont froides depuis longtemps.' });
+  e.objet('feu_camp', 29, 19, { nom: 'le foyer de pierres', lumiere: false, message: 'Les pierres du cercle sont noircies, et les cendres froides depuis longtemps.' });
   e.decal('cendres', 29.5, 19.5, { r: 0.45 });
   e.objet('banc', 46, 13, { w: 2, h: 1, nom: 'le banc de Gérard' });
   e.objet('pickup', 49, 16, { nom: 'le pick-up de Gérard' });

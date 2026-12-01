@@ -34,9 +34,13 @@ export function escapeHtml(s) {
 }
 export function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
 export const attendre = (ms) => new Promise(r => setTimeout(r, ms));
+// Typographie française à l'affichage : l'espace qui précède : ; ! ? » (et celle qui suit «) ne se coupe pas, sinon un
+// signe se retrouve seul en début de ligne. Les textes du jeu gardent leurs espaces ordinaires (docs/CHARTE_ECRITURE.md) :
+// on ne les lie qu'au moment de les montrer.
+export const insecables = (s) => String(s ?? '').replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 // Texte narratif → HTML : paragraphes (\n\n), retours (\n), *italique*.
 export function texteHtml(s) {
-  return escapeHtml(s).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<em>$1</em>')}</p>`).join('');
+  return escapeHtml(insecables(s)).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>').replace(/\*([^*]+)\*/g, '<em>$1</em>')}</p>`).join('');
 }
 export const estTactile = () => matchMedia('(pointer: coarse)').matches;
 export function vibrer(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }

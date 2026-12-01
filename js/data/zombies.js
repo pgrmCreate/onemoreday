@@ -81,13 +81,13 @@ export const ZOMBIES = {
     etats: { erre: 0.6, immobile: 0.3, dort: 0.1 },
     special: null, png: 'zombies/coureur.png',
     allure: { taille: 0.96, carrure: 0.88, peau: ['#8a8676', '#918b78'], vetements: ['#2a3b52', '#5a2a2a', '#2e2e2e', '#3c4a2e', '#6a5a3a'] },
-    desc: 'Récent. Trop récent. Ça court presque comme un vivant, la bouche grande ouverte sur un hurlement muet.',
+    desc: 'C’est récent, trop récent : ça court presque comme un vivant, la bouche grande ouverte sur un hurlement muet.',
     gore: 'Le corps s\'écroule en pleine course et glisse jusqu\'à tes pieds.',
     attaques: [
       { type: 'coup', desc: 'Un choc de plein fouet ; ton flanc heurte le sol.', zones: ['au flanc', 'au torse'] },
       { type: 'griffure', desc: 'Lancé à pleine vitesse, il happe ton bras au passage. La peau part avec.', zones: ['au bras', 'à l\'avant-bras'] },
       { type: 'griffure', desc: 'Des ongles te labourent le dos pendant que tu te dégages.', zones: ['dans le dos', 'au flanc'] },
-      { type: 'morsure', desc: 'Une mâchoire claque vers ta gorge — tu te dégages d\'un sursaut, pas tout à fait assez vite.', zones: ['au cou', 'à l\'épaule'] },
+      { type: 'morsure', desc: 'Une mâchoire claque vers ta gorge. Tu te dégages d’un sursaut, pas tout à fait assez vite.', zones: ['au cou', 'à l\'épaule'] },
     ],
   },
 
@@ -104,7 +104,7 @@ export const ZOMBIES = {
     png: 'zombies/rampant.png',
     allure: { taille: 1, carrure: 0.95, peau: ['#6f6a5a', '#77705e'], vetements: ['#2e2a26', '#3a3330', '#2a2e33'] },
     desc: 'Sectionné à la taille, ça se tracte sur les coudes en laissant une traînée noire. Des doigts rongés jusqu\'à l\'os griffent le sol vers tes chevilles.',
-    gore: 'Tu écrases ce qui reste de la tête. Le silence revient, épais.',
+    gore: 'Tu écrases ce qui reste de la tête, et le silence revient.',
     attaques: [
       { type: 'griffure', desc: 'Des doigts rongés se referment sur ton mollet et serrent jusqu\'au sang.', zones: ['au mollet'] },
       { type: 'griffure', desc: 'Des phalanges nues raclent ta cheville. Le tissu part, la peau suit.', zones: ['à la cheville', 'au pied'] },
@@ -129,7 +129,7 @@ export const ZOMBIES = {
     },
     png: 'zombies/hurleur.png',
     allure: { taille: 0.98, carrure: 0.85, peau: ['#8c8478', '#958c80'], vetements: ['#4a2e3a', '#2f3a45', '#5a4a3a', '#3a2a2a'], bouche: true },
-    desc: 'Une gorge déchiquetée qui vibre. Quand ça te repère, ça pousse un cri strident qui porte loin — trop loin.',
+    desc: 'Une gorge déchiquetée qui vibre. Quand ça te repère, ça pousse un cri strident qui porte loin, bien trop loin.',
     gore: 'Le cri s\'éteint dans un gargouillis. Mais qui l\'a entendu ?',
     attaques: [
       { type: 'griffure', desc: 'Des ongles fendent l\'air et déchirent l\'avant-bras que tu lèves en protection.', zones: ['à l\'avant-bras', 'à la main'] },
@@ -159,9 +159,9 @@ export const ZOMBIES = {
       { id: 'bandage', q: [1, 2], p: 0.2 },
     ],
     desc: 'Deux mètres de muscles morts, encore sanglés dans des coques anti-émeute. Les coups l\'agacent à peine.',
-    gore: 'La montagne s\'écroule. Le sol tremble. Tu restes immobile un long moment, à reprendre ton souffle.',
+    gore: 'La montagne s’écroule et le sol tremble. Tu restes immobile, le temps de reprendre ton souffle.',
     attaques: [
-      { type: 'coup', desc: 'Un poing s\'abat sur toi comme une enclume. Quelque chose a craqué dans ton dos en tombant.', zones: ['dans le dos', 'au flanc'] },
+      { type: 'coup', desc: 'Un poing s’abat sur toi comme une enclume. Tu tombes, et ça craque dans ton dos.', zones: ['dans le dos', 'au flanc'] },
       { type: 'coup', desc: 'Une seule main te soulève et te jette contre le mur. Le monde clignote.', zones: ['à la tête', 'à l\'épaule'] },
       { type: 'coup', desc: 'Un revers te cueille en pleine poitrine et t\'envoie au tapis, le souffle coupé.', zones: ['au torse'] },
       { type: 'morsure', desc: 'Il te ceinture, te plaque contre lui, et mord. Tes côtes plient.', zones: ['à l\'épaule', 'au cou'] },

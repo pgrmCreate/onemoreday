@@ -12,7 +12,7 @@ export const SCENES_PONT = {
   // Marqueur 'bastien_ist' : l'arrière-boutique d'une pharmacie.
   ist_bastien: {
     illu: 'istres_pharmacie', musique: 'sombre', orateur: 'Bastien',
-    texte: 'La pharmacie est au coin d’une rue du centre d’Istres, avec sa croix verte éteinte et sa vitrine étoilée. Derrière le comptoir, la porte de l’arrière-boutique est barricadée de l’intérieur, et tu dois dire ton nom à travers le bois avant qu’on te réponde.\n\n« C’est toi ? » La voix est rauque, cassée, et elle part dans une quinte de toux qui n’en finit pas. « Attends. J’arrive. »\n\nBastien a maigri. Il est assis par terre entre deux étagères de boîtes vides, une couverture de survie sur les épaules, et il respire avec un bruit de soufflet percé. Ses lèvres sont bleues. À côté de lui, il y a un masque à gaz noir de pompier, et deux cartouches filtrantes encore sous plastique.\n\n« La nuit de l’attaque, je suis sorti par la brèche en cherchant Karine et Noa, et je suis descendu vers l’étang. Le lendemain soir, le jaune m’a rattrapé dans les marais. J’ai couru dedans, en respirant à fond, comme un idiot. » Il rit, et la toux le reprend. « C’est du chlore. Au contact de l’eau des poumons, ça fait de l’acide. Les miens ne s’en remettront pas complètement. »\n\nIl reprend son souffle, longtemps. « Ma sœur n’était plus là. Son appartement était ouvert. » Il pousse le masque vers toi du bout du pied. « Je l’ai pris à la caserne des pompiers d’Istres, avec les cartouches. Une cartouche tient à peu près huit heures dans le jaune, et après, l’odeur revient : c’est qu’il faut la changer. Moi, je ne peux plus le porter, je n’ai plus assez de souffle pour respirer à travers. Prends-le. »',
+    texte: 'La pharmacie est au coin d’une rue du centre d’Istres, avec sa croix verte éteinte et sa vitrine étoilée. Derrière le comptoir, la porte de l’arrière-boutique est barricadée de l’intérieur, et tu dois dire ton nom à travers le bois avant qu’on te réponde.\n\n« C’est toi ? » La voix est rauque, cassée, et elle part dans une quinte de toux qui n’en finit pas. « Attends. J’arrive. »\n\nBastien a maigri. Il est assis par terre entre deux étagères de boîtes vides, une couverture de survie sur les épaules, et il respire avec un bruit de soufflet percé. Ses lèvres sont bleues. À côté de lui, il y a un masque à gaz noir de pompier, et deux cartouches filtrantes encore sous plastique.\n\n« La nuit de l’attaque, je suis sorti par la brèche en cherchant Karine et Noa, et je suis descendu vers l’étang. Le lendemain soir, le jaune m’a rattrapé dans les marais. J’ai couru dedans, en respirant à fond, comme un idiot. » Il rit, et la toux le reprend. « C’est du chlore. Au contact de l’eau des poumons, ça fait de l’acide. Les miens ne s’en remettront pas complètement. »\n\nIl met du temps à reprendre son souffle. « Ma sœur n’était plus là. Son appartement était ouvert. » Il pousse le masque vers toi du bout du pied. « Je l’ai pris à la caserne des pompiers d’Istres, avec les cartouches. Une cartouche tient à peu près huit heures dans le jaune, et après, l’odeur revient : c’est qu’il faut la changer. Moi, je ne peux plus le porter, je n’ai plus assez de souffle pour respirer à travers. Prends-le. »',
     choix: [
       {
         label: 'Le ramener à Cornillon par les collines',
@@ -39,7 +39,7 @@ export const SCENES_PONT = {
 
   ist_bastien_2: {
     illu: 'istres_pharmacie', musique: 'calme', orateur: 'Bastien',
-    texte: 'Bastien se relève en s’appuyant à l’étagère, et il reste un moment plié en deux, le temps de reprendre son souffle.\n\n« Par les collines, alors. Le jaune reste en bas, et moi, je marcherai de jour, lentement, comme un vieux. » Il essaie de sourire. « Deux jours, peut-être trois. Pars devant, je ne veux pas que tu m’attendes à chaque virage. »\n\nIl ramasse son sac, puis il s’arrête.\n\n« Noa, elle est… ? » Il ne finit pas sa question. Il a peur de la réponse, et tu le vois.',
+    texte: 'Bastien se relève en s’appuyant à l’étagère, et il reste un moment plié en deux, le temps de reprendre son souffle.\n\n« Par les collines, alors. Le jaune reste en bas, et moi, je marcherai de jour, doucement, comme un vieux. » Il essaie de sourire. « Deux jours, peut-être trois. Pars devant, je ne veux pas que tu m’attendes à chaque virage. »\n\nIl ramasse son sac, puis il s’arrête.\n\n« Noa, elle est… ? » Il ne finit pas sa question, et tu vois qu’il a peur de la réponse.',
     choix: [{ label: 'Lui donner rendez-vous à Cornillon', suivant: '#fin' }],
   },
 
@@ -53,7 +53,7 @@ export const SCENES_PONT = {
   // Marqueur 'karine_gra' : le vieux moulin de Grans, au bord de la Touloubre.
   gra_karine: {
     illu: 'grans_moulin', musique: 'sombre', orateur: 'Karine',
-    texte: 'Le vieux moulin de Grans est au bord de la Touloubre, à la sortie du village. C’est une grande bâtisse de pierre dont la roue tourne toute seule dans le courant, avec un grincement de bois mouillé. Sur la berge, une dizaine de morts sont alignés et immobiles ; ils regardent tourner la roue, et ils ne te regardent pas.\n\nTu frappes à la petite porte, côté rivière. Un œil apparaît au judas, puis des verrous claquent.\n\nC’est Karine qui ouvre, un couteau à pain à la main. Derrière elle se tient un vieil homme en tablier de meunier, blanc de farine jusqu’aux sourcils, qui serre une fourche.\n\n« C’est bon, Édouard. Je {le|la} connais. » Karine te fait entrer sans un mot de plus.\n\nDans la pièce du fond, Noa est couchée dans le lit du meunier, sous trois couvertures, à la lueur d’une bougie. Elle a les joues rouges et les yeux trop brillants, et elle respire en sifflant.\n\n« La nuit de l’attaque, on est sorties par la brèche du nord, dit Karine. J’ai couru jusqu’au matin avec elle sur le dos, et Édouard nous a ouvert. Il me livrait la farine, avant. » Elle s’assoit à côté de sa fille. « La fièvre est revenue avant-hier. Il lui faut des antibiotiques, ou Bastien. Ici, elle ne guérira pas toute seule. »',
+    texte: 'Le vieux moulin de Grans est au bord de la Touloubre, à la sortie du village. C’est une grande bâtisse de pierre dont la roue tourne toute seule dans le courant, avec un grincement de bois mouillé. Sur la berge, une dizaine de morts sont alignés et immobiles ; ils regardent tourner la roue, et ils ne te regardent pas.\n\nTu frappes à la petite porte, côté rivière. Un œil apparaît au judas, puis des verrous claquent.\n\nC’est Karine qui ouvre, un couteau à pain à la main. Derrière elle se tient un vieil homme en tablier de meunier, blanc de farine jusqu’aux sourcils, qui serre une fourche.\n\n« C’est bon, Édouard. Je {le|la} connais. » Karine s’écarte pour te laisser entrer.\n\nDans la pièce du fond, Noa est couchée dans le lit du meunier, sous trois couvertures, à la lueur d’une bougie. Elle a les joues rouges et les yeux trop brillants, et elle respire en sifflant.\n\n« La nuit de l’attaque, on est sorties par la brèche du nord, dit Karine. J’ai couru jusqu’au matin avec elle sur le dos, et Édouard nous a ouvert. Il me livrait la farine, avant. » Elle s’assoit à côté de sa fille. « La fièvre est revenue avant-hier. Il lui faut des antibiotiques, ou Bastien. Ici, elle ne guérira pas toute seule. »',
     choix: [
       {
         label: 'Donner les antibiotiques de Gérard',
@@ -76,7 +76,7 @@ export const SCENES_PONT = {
           quete: ['q_karine', 'fin'],
           journal: 'J’ai retrouvé Karine et Noa au vieux moulin de Grans, chez Édouard, le meunier. J’ai donné à Noa une boîte d’antibiotiques. Dès qu’elle tiendra debout, elles monteront à Cornillon.',
         },
-        texte: 'Karine lit la notice deux fois, à voix basse, en suivant les lignes du doigt. Puis elle écrase un comprimé dans une cuillère de confiture et le fait avaler à sa fille, en lui promettant qu’il n’y en aura plus que onze.',
+        texte: 'Karine lit la notice deux fois, à voix basse, en suivant les lignes du doigt. Elle écrase un comprimé dans une cuillère de confiture et le fait avaler à sa fille, en lui promettant qu’il n’y en aura plus que onze.',
         suivant: 'gra_karine_2',
       },
       {
@@ -110,7 +110,7 @@ export const SCENES_PONT = {
 
   gra_karine_2: {
     illu: 'grans_moulin', musique: 'calme', orateur: 'Karine',
-    texte: 'Plus tard, quand Noa dort enfin sans que sa respiration siffle, Karine vient s’asseoir à côté de toi, près du poêle. Édouard vous a servi une tisane de tilleul dans des bols ébréchés.\n\n« On montera à Cornillon dès qu’elle tiendra debout, dit-elle. Édouard connaît le chemin des collines, il nous accompagnera. Il dit qu’il a quatre-vingts ans et qu’il n’a jamais vu la Durance, alors il viendra jusqu’au pont. »\n\nElle boit une gorgée, et elle te regarde par-dessus le bol.\n\n« Merci. » Elle le dit sèchement, comme on paie une dette, et puis elle détourne les yeux.',
+    texte: 'Plus tard, quand Noa dort enfin sans que sa respiration siffle, Karine vient s’asseoir à côté de toi, près du poêle. Édouard vous a servi une tisane de tilleul dans des bols ébréchés.\n\n« On montera à Cornillon dès qu’elle tiendra debout, dit-elle. Édouard connaît le chemin des collines, il nous accompagnera. Il dit qu’il a quatre-vingts ans et qu’il n’a jamais vu la Durance, alors il viendra jusqu’au pont. »\n\nElle boit une gorgée, et elle te regarde par-dessus le bol.\n\n« Merci. » Elle le dit sèchement, comme on paie une dette.',
     choix: [{ label: 'Finir ta tisane', suivant: '#fin' }],
   },
 
@@ -118,7 +118,7 @@ export const SCENES_PONT = {
   // Marqueur 'rudy_lan' : la cabine du camion, devant la barrière.
   lan_rudy: {
     illu: 'peage_lancon', musique: 'sombre', orateur: 'Rudy',
-    texte: 'La barrière de péage de Lançon s’étend sur toute la largeur de l’autoroute, avec ses cabines de verre et ses voies bouchées par des voitures abandonnées, portières ouvertes, depuis le premier jour. Le camion de Rudy est là, dans la voie 4, juste devant la seule barrière que quelqu’un a arrachée : il a calé à dix mètres du passage. La bâche est déchirée, et le pare-brise est fendu en étoile et couvert de sang séché.\n\nRudy est assis sur le marchepied, à côté de la cabine, un fusil de chasse en travers des genoux. Il te voit venir de loin, et il ne lève pas le fusil.\n\nSur le siège passager, attaché par la ceinture de sécurité et par une sangle de chargement serrée autour de la poitrine, il y a Yohan. Il est mort. Il tourne la tête vers toi en claquant des dents, et la sangle le retient.\n\n« Mordu à la porte, en sortant, dit Rudy sans le regarder. Il ne l’a dit à personne, et il s’est transformé ici, à côté de moi, pendant que je dormais. » Il a les yeux rouges. « Je n’arrive pas à le faire. C’est un gamin. Alors je l’ai attaché. »\n\nIl tend le bras dans la cabine et tapote la jauge du tableau de bord, collée sous la réserve.\n\n« Plus une goutte. J’ai roulé jusqu’ici avec ce qui restait au fond du réservoir. Avec vingt litres de gasoil, je pourrais emmener tout le monde jusqu’au pont. »\n\nIl te regarde enfin.\n\n« J’ai ouvert pour sortir. Je comptais refermer derrière moi, je te le jure. Mais avec les morts devant le camion… » Il hausse les épaules. « Vas-y. Dis-le. »',
+    texte: 'La barrière de péage de Lançon s’étend sur toute la largeur de l’autoroute, avec ses cabines de verre et ses voies bouchées par des voitures abandonnées, portières ouvertes, depuis le premier jour. Le camion de Rudy est là, dans la voie 4, juste devant la seule barrière que quelqu’un a arrachée : il a calé à dix mètres du passage. La bâche est déchirée, et le pare-brise est fendu en étoile et couvert de sang séché.\n\nRudy est assis sur le marchepied, à côté de la cabine, un fusil de chasse en travers des genoux. Il te voit venir de loin, et il ne lève pas le fusil.\n\nSur le siège passager, attaché par la ceinture de sécurité et par une sangle de chargement serrée autour de la poitrine, il y a Yohan. Il est mort. Il tourne la tête vers toi en claquant des dents, et la sangle le retient.\n\n« Mordu à la porte, en sortant, dit Rudy sans le regarder. Il l’a dit à personne, et il s’est transformé ici, à côté de moi, pendant que je dormais. » Il a les yeux rouges. « J’arrive pas à le faire. C’est un gamin. Alors je l’ai attaché. »\n\nIl tend le bras dans la cabine et tapote la jauge du tableau de bord, collée sous la réserve.\n\n« Plus une goutte. J’ai roulé jusqu’ici avec ce qui restait au fond du réservoir. Avec vingt litres de gasoil, je pourrais emmener tout le monde jusqu’au pont. »\n\nIl te regarde enfin.\n\n« J’ai ouvert pour sortir. Je comptais refermer derrière moi, je te le jure. Mais avec les morts devant le camion… Vas-y. Dis-le. »',
     choix: [
       {
         label: 'Lui promettre du gasoil',
@@ -166,13 +166,13 @@ export const SCENES_PONT = {
 
   lan_rudy_promesse: {
     illu: 'peage_lancon', musique: 'sombre', orateur: 'Rudy',
-    texte: 'Rudy te regarde comme s’il ne te croyait pas, puis comme s’il avait envie de te croire.\n\n« Du gasoil, pas de l’essence. Les voitures du péage roulent presque toutes à l’essence, et les camions de la file ont été siphonnés le premier jour. » Il se gratte la barbe. « Essaie la station de l’aire de Lançon, de l’autre côté, ou les engins d’un chantier, ou un tracteur dans une ferme. Il te faut un tuyau et un bidon. Deux jerricans de dix litres, ça pèse lourd, alors prends un bon sac. »\n\nIl se tourne vers Yohan, qui claque des dents dans le vide.\n\n« On t’attend. On n’a pas grand-chose d’autre à faire. »',
+    texte: 'Rudy ne te croit pas tout de suite, mais tu vois qu’il en a envie.\n\n« Du gasoil, pas de l’essence. Les voitures du péage roulent presque toutes à l’essence, et les camions de la file ont été siphonnés le premier jour. » Il se gratte la barbe. « Essaie la station de l’aire de Lançon, de l’autre côté, ou les engins d’un chantier, ou un tracteur dans une ferme. Il te faut un tuyau et un bidon. Deux jerricans de dix litres, ça pèse lourd, alors prends un bon sac. »\n\nIl se tourne vers Yohan, qui claque des dents dans le vide.\n\n« On t’attend. On n’a pas grand-chose d’autre à faire. »',
     choix: [{ label: 'Repartir', suivant: '#fin' }],
   },
 
   lan_rudy_plein: {
     illu: 'peage_lancon', musique: 'calme', orateur: 'Rudy',
-    texte: 'Rudy vide les jerricans dans le réservoir sans en perdre une goutte, en tenant l’entonnoir comme un objet sacré. Il met le contact. Le moteur tousse deux fois, cale, et repart dans un nuage de fumée noire qui fait se retourner tous les morts du péage.\n\nIl coupe le moteur aussitôt, et il reste un moment les mains sur le volant.\n\nPuis il descend, fait le tour de la cabine et ouvre la portière passager. Yohan se tend vers lui contre la sangle.\n\n« Retourne-toi », te dit Rudy.\n\nTu te retournes. Tu entends un seul coup sourd, et puis Rudy qui pleure, longtemps, sans bruit, comme un homme qui n’a pas l’habitude.\n\nQuand il remonte dans la cabine, il a les yeux secs.\n\n« Je monte à Cornillon par la route de Lançon. Mardi soir, je prends tout le monde à l’arrière, sous la bâche. » Il te regarde. « Après, Karine pourra me cracher dessus autant qu’elle voudra. »',
+    texte: 'Rudy vide les jerricans dans le réservoir sans en perdre une goutte, en tenant l’entonnoir à deux mains. Il met le contact. Le moteur tousse deux fois, cale, et repart dans un nuage de fumée noire qui fait se retourner tous les morts du péage.\n\nIl coupe le moteur aussitôt, et il reste un moment les mains sur le volant.\n\nIl finit par descendre, fait le tour de la cabine et ouvre la portière passager. Yohan se tend vers lui contre la sangle.\n\n« Retourne-toi », te dit Rudy.\n\nTu te retournes. Tu entends un seul coup sourd, et puis Rudy qui pleure longtemps, comme un homme qui n’a pas l’habitude.\n\nQuand il remonte dans la cabine, il a les yeux secs.\n\n« Je monte à Cornillon par la route de Lançon. Mardi soir, je prends tout le monde à l’arrière, sous la bâche. Après, Karine pourra me cracher dessus autant qu’elle voudra. »',
     choix: [{ label: 'Le laisser partir', suivant: '#fin' }],
   },
 
@@ -184,7 +184,7 @@ export const SCENES_PONT = {
 
   lan_rudy_mort: {
     illu: 'peage_lancon', musique: 'mort', orateur: null,
-    texte: 'Tu tends la main vers le fusil. Rudy te regarde faire, et il te le laisse prendre. Il ne dit plus rien.\n\nLe coup résonne contre les cabines de verre du péage et roule le long de l’autoroute, très loin. Tous les morts de la file lèvent la tête.\n\nAprès, il ne reste que Yohan, qui claque des dents contre la sangle, et qui ne comprend pas pourquoi plus personne ne bouge à côté de lui. Tu achèves Yohan aussi, parce qu’il n’y a personne d’autre pour le faire.\n\nDans la boîte à gants, tu trouves quelques cartouches, une photo d’un petit garçon sur un manège, et un ticket de péage du 2 septembre.',
+    texte: 'Tu tends la main vers le fusil. Rudy te le laisse prendre. Il ne dit plus rien.\n\nLe coup résonne contre les cabines de verre du péage et roule le long de l’autoroute, très loin. Tous les morts de la file lèvent la tête.\n\nAprès, il ne reste que Yohan, qui claque des dents contre la sangle, et qui ne comprend pas pourquoi plus personne ne bouge à côté de lui. Tu achèves Yohan aussi, parce qu’il n’y a personne d’autre pour le faire.\n\nDans la boîte à gants, tu trouves quelques cartouches, une photo d’un petit garçon sur un manège, et un ticket de péage du 2 septembre.',
     choix: [{ label: 'Partir avant que les morts n’arrivent', suivant: '#fin' }],
   },
 
@@ -239,7 +239,7 @@ export const SCENES_PONT = {
   // Déclencheur : entrée dans mallemort (une fois).
   pon_camp: {
     illu: 'mallemort_camp', musique: 'sombre', orateur: null,
-    texte: 'Mallemort est un gros village au bord de la Durance, et sa rive est devenue un camp. Des centaines de gens attendent entre les platanes du bord de l’eau et sur le parking du pont : des familles assises sur leurs valises, des vieux sur des chaises pliantes, des enfants qui dorment par terre dans des sacs de couchage, des chiens. Il y a des voitures aux vitres masquées par des couvertures, des tentes de plage et un camping-car. Personne ne fait de feu. Près de la route, un panneau de bois dit en lettres rouges : PAS DE FEU — PAS DE LUMIÈRE — ORDRE DE L’ARMÉE.\n\nDe l’autre côté de l’eau, sur la rive nord, les projecteurs de l’armée éclairent le vieux pont suspendu, ses câbles et ses deux pylônes de pierre. Devant le pont, une rangée de barrières et de sacs de sable coupe la route, et sur le bitume, une large bande de peinture rouge marque la ligne des deux cents mètres.\n\nLes gens parlent à voix basse, et partout, tu entends revenir les mêmes mots, comme une prière : mercredi, six heures.',
+    texte: 'Mallemort est un gros village au bord de la Durance, et sa rive est devenue un camp. Des centaines de gens attendent entre les platanes du bord de l’eau et sur le parking du pont : des familles assises sur leurs valises, des vieux sur des chaises pliantes, des enfants qui dorment par terre dans des sacs de couchage, des chiens. Il y a des voitures aux vitres masquées par des couvertures, des tentes de plage et un camping-car. Personne ne fait de feu. Près de la route, un panneau de bois dit en lettres rouges : PAS DE FEU — PAS DE LUMIÈRE — ORDRE DE L’ARMÉE.\n\nDe l’autre côté de l’eau, sur la rive nord, les projecteurs de l’armée éclairent le vieux pont suspendu, ses câbles et ses deux pylônes de pierre. Devant le pont, une rangée de barrières et de sacs de sable coupe la route, et sur le bitume, une large bande de peinture rouge marque la ligne des deux cents mètres.\n\nLes gens parlent à voix basse, et partout, tu entends revenir les mêmes mots : mercredi, six heures.',
     choix: [
       {
         label: 'Trouver une place pour attendre',
@@ -255,20 +255,20 @@ export const SCENES_PONT = {
   // Déclencheur : jour 15, entre 5 h et 7 h, à Mallemort.
   pon_aube: {
     illu: 'durance_pont', musique: 'tension', orateur: null,
-    texte: 'Il fait encore nuit quand la foule se lève. Personne n’a donné de signal : tout le monde s’est réveillé en même temps, et des centaines de gens plient leurs couvertures sans un mot, mettent les enfants sur leurs épaules et avancent vers le pont.\n\nSur l’autre rive, un haut-parleur grésille, et une voix de femme que tu reconnais, calme et un peu métallique, se met à parler : « Le franchissement est ouvert de six heures à sept heures. Avancez un par un jusqu’à la ligne rouge. Préparez le mot de votre refuge. Toute personne qui court sera considérée comme hostile. »',
+    texte: 'Il fait encore nuit quand la foule se lève. Personne n’a donné de signal : tout le monde s’est réveillé en même temps, et des centaines de gens plient leurs couvertures, mettent les enfants sur leurs épaules et avancent vers le pont.\n\nSur l’autre rive, un haut-parleur grésille, et une voix de femme que tu reconnais, calme et un peu métallique, se met à parler : « Le franchissement est ouvert de six heures à sept heures. Avancez un par un jusqu’à la ligne rouge. Préparez le mot de votre refuge. Toute personne qui court sera considérée comme hostile. »',
     choix: [{ label: 'Te lever', effets: { cinematique: 'pont' }, suivant: 'pon_controle' }],
   },
 
   // Déclencheur : jour 22, entre 5 h et 7 h, à Mallemort (le pont manqué une fois).
   pon_aube_dernier: {
     illu: 'durance_pont', musique: 'tension', orateur: null,
-    texte: 'Le mercredi 14 octobre, la rive sud est presque vide. Il ne reste que quelques dizaines de personnes, assises sous les platanes, qui n’osent pas se regarder. Ceux de Cornillon sont passés il y a une semaine, sans toi.\n\nC’est la dernière ouverture : la radio l’a répété tous les jours, après ce matin, il n’y en aura plus.\n\nSur l’autre rive, le haut-parleur grésille, et la même voix de femme répète que le franchissement est ouvert de six heures à sept heures, qu’il faut avancer un par un, et que toute personne qui court sera considérée comme hostile.',
+    texte: 'Le mercredi 14 octobre, la rive sud est presque vide. Il ne reste que quelques dizaines de personnes, assises sous les platanes, qui n’osent pas se regarder. Ceux de Cornillon sont passés il y a une semaine, sans toi.\n\nC’est la dernière ouverture. La radio l’a répété tous les jours : après ce matin, il n’y en aura plus.\n\nSur l’autre rive, le haut-parleur grésille, et la même voix de femme répète que le franchissement est ouvert de six heures à sept heures, qu’il faut avancer un par un, et que toute personne qui court sera considérée comme hostile.',
     choix: [{ label: 'Te lever', effets: { cinematique: 'pont' }, suivant: 'pon_controle' }],
   },
 
   pon_controle: {
     illu: 'durance_pont', musique: 'tension', orateur: 'La lieutenante Sabatier',
-    texte: 'La ligne des deux cents mètres est une bande de peinture rouge en travers de la route, devant les barrières. Des soldats masqués, le fusil à l’épaule, font avancer les gens un par un, et on t’arrête devant une table pliante, sous un projecteur.\n\nDerrière la table, il y a une femme d’une quarantaine d’années en treillis, les cheveux tirés, les yeux cernés, avec une liasse de feuilles devant elle. Sur sa poitrine, une bande velcro porte un nom : SABATIER.\n\n« Refuge ? »\n\nTu réponds : « Beauvezer. »\n\nElle lève les yeux, et elle te regarde un peu plus longtemps que les autres. Puis elle fait un signe à un soldat.\n\n« Contrôle. Tout le monde se déshabille. Je suis désolée, il n’y a pas d’exception. »\n\nOn te fait passer derrière une bâche. Un infirmier militaire, ganté jusqu’aux coudes, te fait tourner sous une lampe, puis il regarde tes mains, tes chevilles, ta nuque et l’intérieur de tes cuisses, sans rien dire. C’est la même lumière que celle de Yohan, le premier soir, et ce sont les mêmes gestes : tu lèves les mains, et tu tournes les bras, lentement.',
+    texte: 'La ligne des deux cents mètres est une bande de peinture rouge en travers de la route, devant les barrières. Des soldats masqués, le fusil à l’épaule, font avancer les gens un par un, et on t’arrête devant une table pliante, sous un projecteur.\n\nDerrière la table, il y a une femme d’une quarantaine d’années en treillis, les cheveux tirés, les yeux cernés, avec une liasse de feuilles devant elle. Sur sa poitrine, une bande velcro porte un nom : SABATIER.\n\n« Refuge ? »\n\nTu réponds : « Beauvezer. »\n\nElle lève la tête, et elle te regarde un peu plus longtemps que les autres, avant de faire signe à un soldat.\n\n« Contrôle. Tout le monde se déshabille. Je suis désolée, il n’y a pas d’exception. »\n\nOn te fait passer derrière une bâche. Un infirmier militaire, ganté jusqu’aux coudes, te fait tourner sous une lampe, puis il regarde tes mains, tes chevilles, ta nuque et l’intérieur de tes cuisses. C’est la même lumière que celle de Yohan, le premier soir, et ce sont les mêmes gestes : tu lèves les mains, et tu tournes les bras, lentement.',
     choix: [
       { label: 'Attendre le verdict', si: { mordu: true }, suivant: 'pon_mordu' },
       { label: 'Attendre le verdict', si: { mordu: false }, suivant: 'pon_liste' },
@@ -284,7 +284,7 @@ export const SCENES_PONT = {
 
   pon_mordu_fin: {
     illu: 'mains_feu', musique: 'sombre', orateur: null,
-    texte: 'Le soir, tu t’assois sous les platanes de la rive sud, quand le camp s’est vidé. De l’autre côté de l’eau, les projecteurs se rallument un à un.\n\nLa morsure te brûle sous le pansement, et tu sens la fièvre venir, lentement, de très loin. Tu as encore quelques jours, peut-être plus. Personne ne sait vraiment.\n\nTu ramasses du bois, et tu allumes un petit feu, parce qu’il n’y a plus personne pour te l’interdire. Un jour de plus, c’est encore un jour.',
+    texte: 'Le soir, tu t’assois sous les platanes de la rive sud, quand le camp s’est vidé. De l’autre côté de l’eau, les projecteurs se rallument un à un.\n\nLa morsure te brûle sous le pansement, et tu sens la fièvre venir de très loin. Tu as encore quelques jours, peut-être plus. Personne ne sait vraiment.\n\nTu ramasses du bois, et tu allumes un petit feu, parce qu’il n’y a plus personne pour te l’interdire. Un jour de plus, c’est encore un jour.',
     choix: [
       {
         label: 'Continuer',
@@ -309,7 +309,7 @@ export const SCENES_PONT = {
 
   pon_helene: {
     illu: 'durance_pont', musique: 'sombre', orateur: 'Hélène',
-    texte: 'Derrière toi, à la table, une voix basse et nette, une voix qui ne crie jamais, donne son nom.\n\n« Garcin, Hélène. Beauvezer. »\n\nElle est là, dans la file, en gilet sans manches, ses lunettes au bout de leur cordon, plus maigre que jamais, avec une écorchure sur la joue. Elle est descendue par les rochers, et elle a traversé le pays pour être là à l’heure.\n\nSabatier regarde sa liste, puis le trait tiré à la règle sur le nom, puis Hélène.\n\n« Madame Garcin. Vous vous êtes rayée vous-même. »\n\n« Je sais, répond Hélène. Je voulais seulement voir qui était passé. » Elle se retourne, et elle te voit. Quelque chose se détend dans son visage. « Ah. Bien. »\n\nSabatier tapote la table avec son stylo. Elle a l’air très fatiguée, tout d’un coup.\n\n« Une place par nom, dit-elle. C’est la règle. Si quelqu’un veut lui céder la sienne, c’est son affaire, pas la mienne. »',
+    texte: 'Derrière toi, à la table, une voix basse et nette, une voix qui ne crie jamais, donne son nom.\n\n« Garcin, Hélène. Beauvezer. »\n\nElle est là, dans la file, en gilet sans manches, ses lunettes au bout de leur cordon, plus maigre que jamais, avec une écorchure sur la joue. Elle est descendue par les rochers, et elle a traversé le pays pour être là à l’heure.\n\nSabatier regarde le trait tiré à la règle sur le nom, puis Hélène.\n\n« Madame Garcin. Vous vous êtes rayée vous-même. »\n\n« Je sais, répond Hélène. Je voulais seulement voir qui était passé. » Elle se retourne, et elle te voit. Son visage se détend. « Ah. Bien. »\n\nSabatier tapote la table avec son stylo. Elle a l’air très fatiguée, tout d’un coup.\n\n« Une place par nom, dit-elle. C’est la règle. Si quelqu’un veut lui céder la sienne, c’est son affaire, pas la mienne. »',
     choix: [
       { label: 'Lui donner ta place', effets: { cinematique: 'fin_place' }, suivant: 'pon_place_fin' },
       { label: 'Traverser', suivant: 'pon_traverser' },
@@ -318,7 +318,7 @@ export const SCENES_PONT = {
 
   pon_place_fin: {
     illu: 'mains_feu', musique: 'sombre', orateur: null,
-    texte: 'Quand tu as demandé à Sabatier de te rayer de la liste pour y remettre son nom, Hélène t’a {regardé|regardée} longtemps. Elle n’a pas discuté. Elle a enlevé ses lunettes, elle les a essuyées sur son gilet, et elle a seulement demandé : « Tu as compté ? » Tu as répondu oui.\n\nMaintenant, elle est de l’autre côté. Toi, tu es sur la rive sud, avec la Durance entre toi et le reste du monde, et tout un pays à traverser chaque jour pour rester {vivant|vivante}.\n\nLa nuit tombe. Tu allumes un petit feu sous les platanes, malgré l’ordre de l’armée, parce qu’il n’y a plus personne pour te le reprocher. Il faudra trouver de l’eau demain, et du bois, et un endroit où dormir.\n\nUn jour de plus.',
+    texte: 'Quand tu as demandé à Sabatier de te rayer de la liste pour y remettre son nom, Hélène t’a {regardé|regardée} longtemps, sans discuter. Elle a enlevé ses lunettes, les a essuyées sur son gilet, et elle a seulement demandé : « Tu as compté ? » Tu as répondu oui.\n\nMaintenant, elle est de l’autre côté. Toi, tu es sur la rive sud, avec la Durance entre toi et le reste du monde, et tout un pays à traverser chaque jour pour rester {vivant|vivante}.\n\nLa nuit tombe. Tu allumes un petit feu sous les platanes, malgré l’ordre de l’armée, parce qu’il n’y a plus personne pour te le reprocher. Il faudra trouver de l’eau demain, et du bois, et un endroit où dormir.\n\nUn jour de plus.',
     choix: [
       {
         label: 'Continuer',
@@ -350,7 +350,7 @@ export const SCENES_PONT = {
 
   pon_vu_ines: {
     illu: 'durance_pont', musique: 'calme', orateur: 'Inès',
-    texte: 'Inès est quelques places derrière toi dans la file, son poste sur le dos, l’antenne repliée qui dépasse au-dessus de sa tête. Elle a toujours dit qu’elle se fichait bien de traverser ou pas.\n\nQuand elle voit que tu la regardes, elle lève le pouce, puis elle fait semblant de se gratter l’œil.\n\n« Avance, crie-t-elle. Tu bouches le passage. »',
+    texte: 'Inès est quelques places derrière toi dans la file, son poste sur le dos, l’antenne repliée qui dépasse au-dessus de sa tête. Elle a toujours dit qu’elle se fichait bien de traverser ou pas.\n\nQuand tu te retournes, elle lève le pouce, puis elle fait semblant de se gratter l’œil.\n\n« Avance, crie-t-elle. Tu bouches le passage. »',
     choix: [
       { label: 'Regarder les autres', suivant: 'pon_traverser' },
       { label: 'Traverser le pont', effets: FIN_PONT, suivant: 'pon_traverser_2' },
@@ -359,7 +359,7 @@ export const SCENES_PONT = {
 
   pon_vu_noa: {
     illu: 'durance_pont', musique: 'calme', orateur: null,
-    texte: 'Karine avance dans la file en tenant Noa par la main. La petite ne tousse presque plus. Elle a les joues roses de froid, et elle compte à voix haute les planches du pont qu’elle voit au loin, en se trompant exprès pour faire rire sa mère.\n\nKarine ne rit pas, mais elle ne la fait pas taire non plus. Quand elle croise ton regard, elle hoche la tête une fois, sèchement, comme on signe un reçu.',
+    texte: 'Karine avance dans la file en tenant Noa par la main. La petite ne tousse presque plus. Elle a les joues roses de froid, et elle compte à voix haute les planches du pont qu’elle voit au loin, en se trompant exprès pour faire rire sa mère.\n\nKarine ne rit pas, mais elle ne la fait pas taire non plus. Quand elle croise ton regard, elle hoche la tête une fois, comme on signe un reçu.',
     choix: [
       { label: 'Regarder les autres', suivant: 'pon_traverser' },
       { label: 'Traverser le pont', effets: FIN_PONT, suivant: 'pon_traverser_2' },
@@ -377,7 +377,7 @@ export const SCENES_PONT = {
 
   pon_vu_bastien: {
     illu: 'durance_pont', musique: 'calme', orateur: 'Bastien',
-    texte: 'Bastien est dans la file, plié en deux par une quinte de toux. Un soldat s’approche, inquiet, la main sur son arme, et Bastien lui montre ses avant-bras intacts en reprenant son souffle.\n\n« C’est le chlore, pas une morsure, dit-il. J’étais infirmier. Je peux vous l’écrire, si vous voulez. »\n\nLe soldat le laisse avancer. Bastien te cherche des yeux, te trouve, et te fait un petit signe de la main, comme on dit au revoir sur un quai de gare.',
+    texte: 'Bastien est dans la file, plié en deux par une quinte de toux. Un soldat s’approche, inquiet, la main sur son arme, et Bastien lui montre ses avant-bras intacts en reprenant son souffle.\n\n« C’est le chlore, pas une morsure, dit-il. J’étais infirmier. Je peux vous l’écrire, si vous voulez. »\n\nLe soldat le laisse avancer. Bastien te cherche des yeux, te trouve, et te fait un petit signe de la main.',
     choix: [
       { label: 'Regarder les autres', suivant: 'pon_traverser' },
       { label: 'Traverser le pont', effets: FIN_PONT, suivant: 'pon_traverser_2' },
@@ -404,7 +404,7 @@ export const SCENES_PONT = {
 
   pon_traverser_2: {
     illu: 'camp_refugies', musique: 'calme', orateur: null,
-    texte: 'Sur la rive nord, au camp de Mérindol, on te fait prendre une douche froide sous une tente, puis on te donne des vêtements qui sentent le désinfectant, une couverture, un gobelet de café qui est du vrai café, et un numéro. Toute la journée, une femme avec un mégaphone lit des listes de noms, et de temps en temps, quelqu’un se lève en criant parce qu’il a entendu le sien.\n\nLe soir, quelque part entre les tentes, quelqu’un allume une radio. Une voix de jeune fille, un peu nasillarde, se met à parler, et toutes les têtes se tournent.\n\n« Ici Inès, au camp de Mérindol. Si quelqu’un du pays salonais m’entend encore, de l’autre côté de la Durance : restez en hauteur la nuit, ne dormez pas dans le jaune, et tenez bon. Je répète ce message tous les soirs à huit heures. »\n\nTu fermes les yeux. Un jour de plus, et puis un autre.',
+    texte: 'Sur la rive nord, au camp de Mérindol, on te fait prendre une douche froide sous une tente, puis on te donne des vêtements qui sentent le désinfectant, une couverture, un gobelet de café qui est du vrai café, et un numéro. Toute la journée, une femme avec un mégaphone lit des listes de noms, et de temps en temps, quelqu’un se lève en criant parce qu’il a entendu le sien.\n\nLe soir, entre les tentes, quelqu’un allume une radio. Une voix de jeune fille, un peu nasillarde, se met à parler, et toutes les têtes se tournent.\n\n« Ici Inès, au camp de Mérindol. Si quelqu’un du pays salonais m’entend encore, de l’autre côté de la Durance : restez en hauteur la nuit, ne dormez pas dans le jaune, et tenez bon. Je répète ce message tous les soirs à huit heures. »\n\nTu fermes les yeux. Un jour de plus, et puis un autre.',
     choix: [
       {
         label: 'Dormir',
@@ -445,7 +445,7 @@ export const SCENES_PONT = {
 
   pont_rate_2b: {
     illu: 'mains_feu', musique: 'sombre', orateur: null,
-    texte: 'La radio ne dit plus rien de la Durance. Les nuits sans vent, la brume monte encore des terres basses, mais elle est plus pâle chaque soir, et un jour de mistral, elle ne reviendra pas.\n\nIl reste le pays, avec ses villages vides, ses morts qui errent et ses vergers dont personne ne cueille les fruits. Il reste ce que tu sais faire : trouver de l’eau, du bois, un endroit où dormir, et te lever le lendemain.\n\nEncore un jour.',
+    texte: 'La radio ne dit plus rien de la Durance. Les nuits sans vent, la brume monte encore des terres basses, mais elle est plus pâle chaque soir, et un jour de mistral, elle ne reviendra pas.\n\nIl reste le pays, avec ses morts qui errent et ses vergers dont personne ne cueille les fruits. Il reste aussi ce que tu sais faire : trouver de l’eau, du bois, un endroit où dormir, et te lever le lendemain.\n\nEncore un jour.',
     choix: [
       {
         label: 'Continuer',

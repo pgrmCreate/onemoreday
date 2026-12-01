@@ -3,6 +3,7 @@ import { G, genrer } from '../../core/state.js';
 import { QUETES } from '../../data/histoire/quetes.js';
 import { MISSIONS } from '../../data/histoire/missions.js';
 import { avancee as avanceeMission } from '../../game/missions.js';
+import { aideMission, aideQuete, bases } from '../../game/aide.js';
 import { DOCUMENTS } from '../../data/histoire/documents.js';
 import { ZOMBIES } from '../../data/zombies.js';
 import { lieu as lieuDe } from '../../game/donnees.js';
@@ -10,6 +11,20 @@ import { dateTexte } from '../../core/clock.js';
 import { el, icoEl, onglets, avecScroll, vide, g } from './commun.js';
 
 let etat = { onglet: 'objectifs', doc: null };
+// L'aide « ? » dans le journal (docs/RETOURS_JOUEUR.md #77) : sous l'étape en cours, « Comment faire » se déplie ; en bas
+// de la page, « Comment on joue » redonne les bases. Ce qu'on a déplié le reste tant qu'on ne referme pas.
+const deplies = new Set();
+const tactile = () => typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+function blocAide(a, titre, numerote = true) {
+  if (!a || !a.lignes.length) return null;
+  const d = el('details', { class: 'jo-aide' });
+  if (deplies.has(a.cle)) d.open = true;
+  d.addEventListener('toggle', () => { if (d.open) deplies.add(a.cle); else deplies.delete(a.cle); });
+  const liste = el(numerote ? 'ol' : 'ul', { class: 'jo-aide-pas' });
+  for (const l of a.lignes) liste.append(el('li', {}, l));
+  d.append(el('summary', {}, el('span', { class: 'jo-aide-q', 'aria-hidden': 'true' }, '?'), el('span', {}, titre)), liste);
+  return d;
+}
 
 export function monter(racine, opts = {}) {
   if (opts.onglet) etat.onglet = opts.onglet;
@@ -37,8 +52,10 @@ function objectifs(zone) {
   const qs = Object.entries(QUETES).filter(([id]) => G.world.quetes && G.world.quetes[id])
     .sort(([, a], [, b]) => (b.principale - a.principale) || ((b.chapitre || 0) - (a.chapitre || 0)));
   const ms = missionsVues();
-  if (!qs.length && !ms.length) { zone.append(vide('Aucun objectif pour l\'instant. Survis.', 'objectif')); return; }
+  if (!qs.length && !ms.length) { zone.append(vide('Tu n’as aucun objectif pour l’instant. Survis.', 'objectif'), blocAide(bases(tactile()), 'Comment on joue', false)); return; }
   if (ms.length) { missions(zone, ms); if (qs.length) zone.append(el('h3', { class: 'pn-section' }, 'Histoire')); }
+  // l'étape de quête n'a son « Comment faire » que si aucune mission en cours ne le porte déjà
+  const missionActive = ms.some(([id]) => G.world.missions[id].etat === 'active');
   for (const [id, q] of qs) {
     const e = G.world.quetes[id]; const cles = Object.keys(q.etapes); const k = cles.indexOf(e.etape);
     const art = el('article', { class: `jo-quete${q.principale ? ' principale' : ''}${e.faite ? ' faite' : ''}` },
@@ -50,8 +67,11 @@ function objectifs(zone) {
       ul.append(el('li', { class: i < k || e.faite ? 'fait' : 'courant' }, icoEl(i < k || e.faite ? 'coche' : 'objectif'),
         el('span', {}, genrer(et.objectif)), l && i === k && !e.faite ? el('small', {}, icoEl('lieu'), l.court || l.nom) : null));
     });
-    art.append(ul); zone.append(art);
+    art.append(ul);
+    if (q.principale && !e.faite && !missionActive) { const a = blocAide(aideQuete(id, e.etape, tactile(), G.player.position && G.player.position.lieu), 'Comment faire'); if (a) art.append(a); }
+    zone.append(art);
   }
+  zone.append(blocAide(bases(tactile()), 'Comment on joue', false));
 }
 
 // ---------- Missions (js/data/histoire/missions.js) : en cours d'abord, puis réussies et échouées ----------
@@ -80,7 +100,9 @@ function missions(zone, ms) {
         l && !fait && !rate ? el('small', {}, icoEl('lieu'), l.court || l.nom) : null));
     });
     if (s.etat === 'proposee' && m.offre) { const l = lieuDe(m.offre.lieu); ul.append(el('li', { class: 'courant' }, icoEl('lieu'), el('span', {}, `Retourner voir : ${l ? l.court || l.nom : m.offre.lieu}`))); }
-    art.append(ul); zone.append(art);
+    art.append(ul);
+    if (s.etat === 'active') { const a = blocAide(aideMission(id, s.i, tactile()), 'Comment faire'); if (a && !a.generique) art.append(a); }
+    zone.append(art);
   }
 }
 

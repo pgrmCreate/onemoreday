@@ -1,5 +1,5 @@
 // ============ Service worker — jeu jouable hors-ligne (PWA) ============
-const CACHE = 'onemoreday-v84';
+const CACHE = 'onemoreday-v85';
 const FICHIERS = [
   './',
   './index.html',
@@ -75,6 +75,7 @@ const FICHIERS = [
   './js/data/cinematiques.js',
   './js/data/clothing.js',
   './js/data/construction.js',
+  './js/data/histoire/aides.js',
   './js/data/histoire/declencheurs.js',
   './js/data/histoire/documents.js',
   './js/data/histoire/fins.js',
@@ -165,8 +166,8 @@ const FICHIERS = [
   './js/data/voitures.js',
   './js/data/zombies.js',
   './js/data/zones.js',
+  './js/explore/aide_carte.js',
   './js/explore/butin.js',
-  './js/explore/rangement.js',
   './js/explore/canal_local.js',
   './js/explore/combat.js',
   './js/explore/combat_lieu.js',
@@ -183,10 +184,12 @@ const FICHIERS = [
   './js/explore/physique.js',
   './js/explore/plan_lieu.js',
   './js/explore/pnj_vie.js',
+  './js/explore/rangement.js',
   './js/explore/refuge.js',
   './js/explore/sim.js',
   './js/explore/vision.js',
   './js/explore/vue.js',
+  './js/game/aide.js',
   './js/game/autorite.js',
   './js/game/brume.js',
   './js/game/conditions.js',

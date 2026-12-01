@@ -139,7 +139,7 @@ export default {
     'K': { prop: 'bureau', nom: 'la console de permanence', conteneur: false },
     'L': { zombie: 'militaire', etat: 'immobile', dir: 1.57, nom: 'le lieutenant de permanence' },
     'X': { porte: true, verrou: { forcer: 'pied_de_biche', crocheter: true, meca: 2 }, nom: 'la porte de l’armoire forte',
-      message: 'Une porte blindée, fermée à clé, et la clé n’est plus là. Il faudrait un pied-de-biche, ou des crochets et de la patience.' },
+      message: 'La porte est blindée, fermée à clé, et la clé n’est plus là. Il faudrait un pied-de-biche, ou des crochets et de la patience.' },
     'C': { zombie: 'colosse', etat: 'dort' },
   },
   declencheurs: [

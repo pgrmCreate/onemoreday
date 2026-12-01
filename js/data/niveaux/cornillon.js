@@ -111,7 +111,7 @@ e.pnj('rudy_cor', 41, 14, { marqueur: 'rudy_cor' });   // dehors, devant la port
 // Noa, couchée dans le lit du coin, tant que sa mère et elle vivent ici
 e.pnj('cor_noa', 40, 17, { nom: 'Noa', si: { flag: 'famille_cornillon', pasFlag: 'colonne_partie' }, dir: Math.PI / 2,
   style: { manteau: '#c8a0b0', pantalon: '#3a3440', cheveux: '#3a2414', coiffure: 'long', taille: 0.7 },
-  repliques: ['Je ne dors pas. Je fais semblant, pour que maman se repose.', 'Inès m’a montré la radio. On entend des soldats, des fois.', 'Quand on passera le pont, je veux voir la mer de l’autre côté. Il y a une mer, de l’autre côté ?'] });
+  repliques: ['Je dors pas. Je fais semblant, pour que maman se repose.', 'Inès m’a montré la radio. On entend des soldats, des fois.', 'Quand on passera le pont, je veux voir la mer de l’autre côté. Il y a une mer, de l’autre côté ?'] });
 
 export default {
   id: 'cornillon', nom: ASCII.nom, exterieur: true, version: ASCII.version, typeButin: ASCII.typeButin, pool: ASCII.pool, morts: ASCII.morts,

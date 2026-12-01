@@ -169,9 +169,9 @@ export function combienTient(id, qty = 1, p) {
 export function raisonPlace(id, p) {
   p = joueur(p);
   if (combienTient(id, 1, p) >= 1) return null;
-  if (estEncombrant(id)) return 'Trop encombrant pour un sac : ça se porte à deux mains.';
-  if (!estPetit(id) && !capacites(p).sac) return estLong(id) ? 'Trop grand pour tes poches : à porter en main ou dans le dos.' : 'Trop gros pour tes poches : il te faut un sac.';
-  return 'Plus de place dans ton sac.';
+  if (estEncombrant(id)) return 'C’est trop encombrant pour un sac. Ça se porte à deux mains.';
+  if (!estPetit(id) && !capacites(p).sac) return estLong(id) ? 'C’est trop grand pour tes poches. Porte-le en main ou dans le dos.' : 'C’est trop gros pour tes poches : il te faut un sac.';
+  return 'Tu n’as plus de place dans ton sac.';
 }
 // Compatibilité (anciens appels en « emplacements ») : tout est désormais en litres.
 export const espaceDe = (id) => volumeDe(id);
@@ -245,7 +245,7 @@ export function addItem(id, qty = 1, inst = {}, p, opts = {}) {
     const item = { id, qty: reste, ...inst };
     if (d.dur && item.dur == null && d.type === 'arme') { item.dur = d.dur; item.durMax = d.dur; }
     try { sol.deposer(item); } catch (e2) { console.warn('[inventaire] dépôt au sol impossible', e2); }
-    emit('toast', { texte: `${raisonPlace(id, p) || 'Plus de place.'} Laissé par terre : ${d.nom}${reste > 1 ? ' ×' + reste : ''}.`, type: 'alerte' });
+    emit('toast', { texte: `${raisonPlace(id, p) || 'Plus de place.'} Tu laisses par terre : ${d.nom}${reste > 1 ? ' ×' + reste : ''}.`, type: 'alerte' });
   }
   emit('inventaire', { ajout: id, qty: ajoute });
   return { ajoute, auSol: reste };
@@ -324,7 +324,7 @@ export function prendreATrier(i, p) {
   p = joueur(p); const it = aTrier[i]; if (!it) return { ok: false };
   const { id, qty, ...inst } = it;
   const n = Math.min(qty, combienTient(id, qty, p));
-  if (n < 1) return { ok: false, raison: raisonPlace(id, p) || 'Plus de place.' };
+  if (n < 1) return { ok: false, raison: raisonPlace(id, p) || 'Tu n’as plus de place.' };
   addItem(id, n, inst, p);
   it.qty -= n; if (it.qty <= 0) aTrier.splice(i, 1);
   emit('inventaire', { tri: true });
@@ -464,7 +464,7 @@ function libererGauche(p) {
 }
 // Tenir l'objet d'index `index` du sac : main 'droite' | 'gauche' | 'deux'. → { ok, raison? }
 export function tenir(index, main = 'droite', p) {
-  p = joueur(p); const it = p.inventaire[index]; if (!it) return { ok: false, raison: 'Objet introuvable.' };
+  p = joueur(p); const it = p.inventaire[index]; if (!it) return { ok: false, raison: 'Tu n’as plus cet objet.' };
   if (CLOTHES[it.id]) return { ok: false, raison: 'Ça se porte, ça ne se tient pas.' };
   const sorti = removeIndex(index, 1, p);
   return tenirInstance(sorti, main, p);
@@ -492,7 +492,7 @@ export function tenirInstance(inst, main = 'droite', p) {
 }
 // Passer l'objet de la main droite à deux mains / une main.
 export function basculerDeuxMains(p) {
-  p = joueur(p); if (!p.equip.arme) return { ok: false, raison: 'Rien en main droite.' };
+  p = joueur(p); if (!p.equip.arme) return { ok: false, raison: 'Tu n’as rien dans la main droite.' };
   if (p.deuxMains) { p.deuxMains = false; emit('inventaire', { equip: 'arme' }); return { ok: true, deux: false }; }
   libererGauche(p); p.deuxMains = true;
   emit('inventaire', { equip: 'arme' });
@@ -511,8 +511,8 @@ export function echangerMains(p) {
 }
 // Dos : sangler l'objet du sac / d'une main ; reprendre en main.
 export function mettreDos(index, p) {
-  p = joueur(p); const it = p.inventaire[index]; if (!it) return { ok: false, raison: 'Objet introuvable.' };
-  if (!peutDos(it.id)) return { ok: false, raison: 'Trop petit pour se sangler dans le dos.' };
+  p = joueur(p); const it = p.inventaire[index]; if (!it) return { ok: false, raison: 'Tu n’as plus cet objet.' };
+  if (!peutDos(it.id)) return { ok: false, raison: 'C’est trop petit pour se sangler dans le dos.' };
   const sorti = removeIndex(index, 1, p);
   if (p.equip.dos) ranger(viderTenue('dos', p), p);
   poserTenue('dos', sorti, p);
@@ -520,8 +520,8 @@ export function mettreDos(index, p) {
   return { ok: true, slot: 'dos' };
 }
 export function mainVersDos(slot = 'arme', p) {
-  p = joueur(p); const id = p.equip[slot]; if (!id) return { ok: false, raison: 'Main vide.' };
-  if (!peutDos(id)) return { ok: false, raison: 'Trop petit pour le dos : range-le au sac.' };
+  p = joueur(p); const id = p.equip[slot]; if (!id) return { ok: false, raison: 'Ta main est vide.' };
+  if (!peutDos(id)) return { ok: false, raison: 'C’est trop petit pour le dos. Range-le dans ton sac.' };
   const inst = viderTenue(slot, p);
   if (slot === 'arme' && p.equipOrigine) p.equipOrigine.arme = null;
   if (p.equip.dos) { const ancien = viderTenue('dos', p); poserTenue(slot, ancien, p); if (slot === 'arme') { p.deuxMains = deuxMainsDef(ancien.id) && mainGaucheLibre(p); origine(p, 'arme', 'dos'); } }
@@ -530,7 +530,7 @@ export function mainVersDos(slot = 'arme', p) {
   return { ok: true };
 }
 export function dosVersMain(p) {
-  p = joueur(p); if (!p.equip.dos) return { ok: false, raison: 'Rien dans le dos.' };
+  p = joueur(p); if (!p.equip.dos) return { ok: false, raison: 'Tu n’as rien dans le dos.' };
   const inst = viderTenue('dos', p);
   if (p.equip.arme) { const ancien = viderTenue('arme', p); if (p.equipOrigine) p.equipOrigine.arme = null; if (peutDos(ancien.id)) poserTenue('dos', ancien, p); else ranger(ancien, p); }
   poserTenue('arme', inst, p);
@@ -542,7 +542,7 @@ export function dosVersMain(p) {
 
 // Enfiler / prendre en main / sangler un objet SANS passer par le sac (marche même sac plein). → { ok, raison?, slot? }
 export function porterObjet(item, p, ou = null, choixSac = null) {
-  p = joueur(p); if (!item) return { ok: false, raison: 'Rien à porter.' };
+  p = joueur(p); if (!item) return { ok: false, raison: 'Il n’y a rien à porter.' };
   ou = ou || ouPorter(item.id, p);
   if (!ou) return { ok: false, raison: 'Ça ne se porte pas.' };
   const { id, qty, ...inst } = item;
@@ -555,7 +555,7 @@ export function porterObjet(item, p, ou = null, choixSac = null) {
   }
   if (ou === 'main' || ou === 'droite' || ou === 'gauche' || ou === 'deux') r = tenirInstance({ id, qty: 1, ...inst }, ou === 'main' ? 'droite' : ou, p);
   else if (ou === 'dos') {
-    if (!peutDos(id)) return { ok: false, raison: 'Trop petit pour le dos.' };
+    if (!peutDos(id)) return { ok: false, raison: 'C’est trop petit pour le dos.' };
     if (p.equip.dos) ranger(viderTenue('dos', p), p);
     poserTenue('dos', { id, qty: 1, ...inst }, p); emit('inventaire', { equip: 'dos' }); r = { ok: true, slot: 'dos' };
   } else {
@@ -571,7 +571,7 @@ export function porterObjet(item, p, ou = null, choixSac = null) {
 }
 // Porter directement un objet posé au sol (depuis le panneau « Au sol »).
 export async function equiperDepuisSol(indexSol, p, ou = null, choixSac = null) {
-  p = joueur(p); const item = await sol.prendre(indexSol, 1); if (!item) return { ok: false, raison: 'Plus rien ici.' };
+  p = joueur(p); const item = await sol.prendre(indexSol, 1); if (!item) return { ok: false, raison: 'Il n’y a plus rien ici.' };
   const r = porterObjet(item, p, ou, choixSac);
   if (!r.ok) { try { sol.deposer(item); } catch (e) {} }
   return r;
@@ -587,12 +587,12 @@ export function slotDe(id) {
 }
 // Équiper l'objet d'index `index` du sac (vêtement → son emplacement, arme → en main, lampe → lampe).
 export function equiper(index, p, choixSac = null) {
-  p = joueur(p); const it = p.inventaire[index]; if (!it) return { ok: false, raison: 'Objet introuvable.' };
+  p = joueur(p); const it = p.inventaire[index]; if (!it) return { ok: false, raison: 'Tu n’as plus cet objet.' };
   const slot = slotDe(it.id); if (!slot) return { ok: false, raison: 'Ça ne se porte pas.' };
   if (estSac(it.id) && p.equip[slot]) return changerSac(it.id, p, index, choixSac);
   if (slot === 'arme') return tenir(index, 'droite', p);
   if (slot === 'lampe' && lampeTenue(it.id)) {
-    if (p.deuxMains) return { ok: false, raison: 'Tes deux mains tiennent déjà l\'arme. Prends une frontale, ou passe l\'arme à une main.' };
+    if (p.deuxMains) return { ok: false, raison: 'Tes deux mains tiennent déjà l’arme. Prends une frontale, ou passe l’arme à une main.' };
     if (p.equip.mainG) return { ok: false, raison: `Ta main gauche tient déjà : ${nomObjet(p.equip.mainG)}.` };
   }
   const sorti = removeIndex(index, 1, p);
@@ -607,7 +607,7 @@ export function equiper(index, p, choixSac = null) {
   // un sac plus petit (ou un vêtement sans poches) : ce qui ne tient plus tombe par terre
   const tombes = deborder(p);
   if (ancien) addItem(ancien.id, 1, ancien.inst, p);
-  avertirDebordement(tombes, SLOTS_SACS.includes(slot) ? 'Ton nouveau sac est plus petit' : 'Moins de poches');
+  avertirDebordement(tombes, SLOTS_SACS.includes(slot) ? 'Ton nouveau sac est plus petit' : 'Tu as moins de poches');
   nettoyerAccesRapide(p);
   emit('inventaire', { equip: slot });
   return { ok: true, slot };
@@ -643,7 +643,7 @@ export function deborder(p) {
 function avertirDebordement(tombes, pourquoi) {
   if (!tombes || !tombes.length) return;
   const liste = tombes.map(t => `${nomObjet(t.id)}${(t.qty || 1) > 1 ? ' ×' + t.qty : ''}`).join(', ');
-  emit('toast', { texte: `${pourquoi} : tout ne tient plus. Posé par terre : ${liste}.`, type: 'alerte' });
+  emit('toast', { texte: `${pourquoi} : tout ne tient plus. Tu poses par terre : ${liste}.`, type: 'alerte' });
 }
 // Retirer (vers le sac ; ce qui ne tient pas va au sol).
 export function desequiper(slot, p, silencieux = false) {
@@ -657,7 +657,7 @@ export function desequiper(slot, p, silencieux = false) {
     // sans ce sac (ou ce vêtement à poches), le surplus tombe d'abord ; puis on range ce qu'on vient d'ôter
     const tombes = deborder(p);
     addItem(id, 1, inst, p);
-    avertirDebordement(tombes, slot === 'sac' ? 'Sans sac' : slot === 'sacoche' ? 'Sans sacoche' : 'Moins de poches');
+    avertirDebordement(tombes, slot === 'sac' ? 'Tu n’as plus de sac' : slot === 'sacoche' ? 'Tu n’as plus de sacoche' : 'Tu as moins de poches');
   }
   nettoyerAccesRapide(p);
   if (!silencieux) emit('inventaire', { desequip: slot });
@@ -708,7 +708,7 @@ export function sortirTenue(slot, p) {
   return inst;
 }
 export function rangerMain(p) {
-  p = joueur(p); if (!p.equip.arme) return { ok: false, raison: 'Main vide.' };
+  p = joueur(p); if (!p.equip.arme) return { ok: false, raison: 'Ta main est vide.' };
   const id = p.equip.arme, o = (p.equipOrigine || {}).arme;
   const inst = viderTenue('arme', p);
   let ou = 'sac';
@@ -720,7 +720,7 @@ export function rangerMain(p) {
 }
 // Touche d'accès rapide i (1-4) : sortir l'objet de la ceinture en main droite, ou l'y remettre s'il y est déjà.
 export function basculerRapide(i, p) {
-  p = joueur(p); const id = p.accesRapide[i]; if (!id) return { ok: false, raison: 'Rien à cet emplacement.' };
+  p = joueur(p); const id = p.accesRapide[i]; if (!id) return { ok: false, raison: 'Il n’y a rien à cet emplacement.' };
   if (p.equip.arme === id) return rangerMain(p);
   if (p.equip.mainG === id) { ranger(viderTenue('mainG', p), p); emit('inventaire', { equip: 'mainG' }); return { ok: true, ou: 'ceinture' }; }
   const k = p.inventaire.findIndex(x => x.id === id); if (k < 0) return { ok: false, raison: 'Tu ne l’as plus sur toi.' };
@@ -732,11 +732,11 @@ export function basculerRapide(i, p) {
 export function estAccesRapide(id, p) { return joueur(p).accesRapide.includes(id); }
 export function mettreAccesRapide(id, p) {
   p = joueur(p);
-  if (!p.inventaire.some(it => it.id === id)) return { ok: false, raison: 'Tu ne l\'as pas sur toi.' };
+  if (!p.inventaire.some(it => it.id === id)) return { ok: false, raison: 'Tu ne l’as pas sur toi.' };
   if (p.accesRapide.includes(id)) return { ok: true };
   const max = accesRapideMax(p);
-  if (max === 0) return { ok: false, raison: 'Sans ceinture ni holster, rien ne s\'accroche.' };
-  if (p.accesRapide.length >= max) return { ok: false, raison: `Accès rapide plein (${max}).` };
+  if (max === 0) return { ok: false, raison: 'Sans ceinture ni holster, tu ne peux rien accrocher.' };
+  if (p.accesRapide.length >= max) return { ok: false, raison: `L’accès rapide est plein (${max}).` };
   p.accesRapide.push(id); emit('inventaire', { accesRapide: true }); return { ok: true };
 }
 export function retirerAccesRapide(id, p) {
@@ -795,7 +795,7 @@ export function lampe(p) {
 }
 export function lampeAllumee(p) { const l = lampe(p); return !!(l && l.allumee && l.charge > 0); }
 export function allumerLampe(on, p) {
-  p = joueur(p); const l = lampe(p); if (!l) return { ok: false, raison: 'Aucune lampe équipée.' };
+  p = joueur(p); const l = lampe(p); if (!l) return { ok: false, raison: 'Tu ne portes pas de lampe.' };
   if (on && l.charge <= 0) {
     const r = rechargerLampe(p); if (!r.ok) return { ok: false, raison: r.raison };
   }
@@ -805,7 +805,7 @@ export function allumerLampe(on, p) {
 }
 // Remettre des piles / de l'huile. La torche ne se recharge pas (charge initiale = autonomie complète).
 export function rechargerLampe(p) {
-  p = joueur(p); const id = p.equip.lampe; if (!id) return { ok: false, raison: 'Aucune lampe équipée.' };
+  p = joueur(p); const id = p.equip.lampe; if (!id) return { ok: false, raison: 'Tu ne portes pas de lampe.' };
   const src = REGLAGES.lumiere.SOURCES[id]; const e = p.equipEtat.lampe;
   if (!src.charge) {
     if ((e.charge || 0) <= 0 && id === 'torche' && !e.entamee) { e.charge = src.minParCharge; e.entamee = true; return { ok: true }; }
@@ -823,7 +823,7 @@ export function consommerLumiere(delta, p) {
   const e = p.equipEtat.lampe; e.charge = Math.max(0, (e.charge || 0) - delta);
   if (e.charge <= 0) {
     e.allumee = false;
-    if (l.id === 'torche') { p.equip.lampe = null; delete p.equipEtat.lampe; emit('toast', { texte: 'La torche s\'éteint, consumée.', type: 'alerte' }); }
+    if (l.id === 'torche') { p.equip.lampe = null; delete p.equipEtat.lampe; emit('toast', { texte: 'La torche est consumée. Elle s’éteint.', type: 'alerte' }); }
     else emit('toast', { texte: `${l.nom} : ${l.recharge === 'piles' ? 'piles mortes. Remplace-les (il te faut des piles).' : 'plus d\'huile.'}`, type: 'alerte' });
     emit('inventaire', { lampe: false });
   }
@@ -834,11 +834,11 @@ export function contenance(id) { const d = def(id); return (d && d.contenance) |
 // Remplir le contenant d'index `index` à une source ('propre' | 'croupie'). Mélanger rend croupie.
 export function remplir(index, qualite = 'croupie', L, p) {
   p = joueur(p); let it = p.inventaire[index]; if (!it) return { ok: false };
-  const cap = contenance(it.id); if (!cap) return { ok: false, raison: 'Ce n\'est pas un contenant.' };
+  const cap = contenance(it.id); if (!cap) return { ok: false, raison: 'Ce n’est pas un contenant.' };
   if (it.qty > 1) { it.qty--; it = { id: it.id, qty: 1 }; p.inventaire.push(it); }
   const avant = it.eau ? it.eau.L : 0;
   const ajout = Math.min(cap - avant, L ?? cap);
-  if (ajout <= 0) return { ok: false, raison: 'Déjà plein.' };
+  if (ajout <= 0) return { ok: false, raison: 'C’est déjà plein.' };
   const q = (!it.eau || it.eau.L <= 0) ? qualite : (it.eau.q === 'propre' && qualite === 'propre' ? 'propre' : 'croupie');
   it.eau = { q, L: Math.round((avant + ajout) * 100) / 100 };
   emit('inventaire', { eau: it.id });
@@ -872,10 +872,10 @@ function fusionnerPiles(p) {
 // ---------- Déchirer un vêtement (chiffons) ----------
 export function dechirer(index, p) {
   p = joueur(p); const it = p.inventaire[index]; const c = it && CLOTHES[it.id];
-  if (!c || !c.tissu) return { ok: false, raison: 'Rien à en tirer.' };
+  if (!c || !c.tissu) return { ok: false, raison: 'Tu ne peux rien en tirer.' };
   removeIndex(index, 1, p);
   addItem('chiffon', c.tissu, {}, p);
-  emit('toast', { texte: `${c.nom} déchiré : ${c.tissu} chiffon${c.tissu > 1 ? 's' : ''}.`, type: 'info' });
+  emit('toast', { texte: `${c.nom} : tu en tires ${c.tissu} chiffon${c.tissu > 1 ? 's' : ''}.`, type: 'info' });
   return { ok: true, chiffons: c.tissu };
 }
 

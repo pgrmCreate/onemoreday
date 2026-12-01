@@ -48,7 +48,7 @@ export const RADIO_RUEE = {
   ],
   villages: [
     '« … rabattage de la plaine : Pélissanne, Lamanon, Eyguières, Grans, les axes de la nationale. {quand}. Les drones remonteront vers le nord. » Puis un sifflement, et plus rien.',
-    'Sur la fréquence de l’armée, la voix calme d’une femme : « Phase deux du rabattage {quand}. Les villages de la plaine. Restez à l’écart des bourgs et des routes. » Elle répète deux fois, comme pour quelqu’un qui note.',
+    'Sur la fréquence de l’armée, la voix calme d’une femme : « Phase deux du rabattage {quand}. Les villages de la plaine. Restez à l’écart des bourgs et des routes. » Elle répète deux fois, le temps qu’on note.',
   ],
 };
 
@@ -62,7 +62,7 @@ export const DEBUT_RUEE = {
   villages: 'Les sirènes hurlent sur la plaine. De village en village, c’est la même note longue, et sur les routes, les morts courent vers le bruit.',
 };
 export const FIN_RUEE = {
-  salon: 'Les sirènes se sont tues sur Salon. Le silence qui suit est presque pire : les morts ralentissent et s’arrêtent là où ils sont.',
+  salon: 'Les sirènes se sont tues sur Salon. Dans le silence revenu, les morts ralentissent et s’arrêtent là où ils sont.',
   villages: 'Les sirènes se sont tues sur la plaine. Les morts restent hagards, là où le bruit les a laissés.',
 };
 // Journal (première personne, sans accord).
@@ -77,9 +77,9 @@ export const JOURNAL_RUEE = {
 export const RADIO_HORDE = [
   '« Ici les grottes de Calès. Nos guetteurs, sur la falaise, ont vu une colonne de morts, deux cents peut-être, ou plus. Ils vont vers {lieu}, et ils y seront {quand}. Si vous êtes là-bas, partez. »',
   'Une voix militaire, monocorde : « Contact. Groupe d’éléments, effectif estimé deux cents, axe {lieu}. Arrivée estimée {quand}. Pas d’engagement. » Un bip, puis des grésillements.',
-  '« … quelqu’un m’entend ? Je suis sur la route. Il y en a plein la route, ils descendent tous vers {lieu}. Ils y seront {quand}, je pense. Je me cache. Je me cache. »',
+  '« … quelqu’un m’entend ? Je suis sur la route. Y en a plein la route, ils descendent tous vers {lieu}. Ils y seront {quand}, je pense. Je me cache. Je me cache. »',
 ];
-export const SIGNES_HORDE = 'Au loin, un grondement de voix monte, de plus en plus près. Il n’y a pas qu’un mort : ils sont des centaines.';
+export const SIGNES_HORDE = 'Au loin, un grondement de voix monte et se rapproche. Ce sont des morts, et ils sont des centaines.';
 export const DEBUT_HORDE = 'La horde arrive sur {lieu}. Les rues se remplissent de morts qui marchent tous dans le même sens.';
 export const FIN_HORDE = 'La horde a quitté {lieu}. Il en reste derrière elle, accrochés aux portes.';
 export const JOURNAL_HORDE = {

@@ -125,7 +125,7 @@ export const CLOTHES = {
   },
   gilet_laine: {
     nom: 'Gilet de laine', slot: 'torse', poids: 0.4, espace: 1, protection: 0, chaleur: 2, tissu: 2, couvre: MANCHES,
-    desc: 'Boutonné devant, deux poches, des coudes élimés. Le gilet d\'une grand-mère, qui tient chaud comme elle.',
+    desc: 'Boutonné devant, deux poches, des coudes élimés. C’est le gilet d’une grand-mère, et il tient chaud.',
   },
   sweat_capuche: {
     nom: 'Sweat à capuche', slot: 'torse', poids: 0.5, espace: 1, protection: 0, chaleur: 2, tissu: 2, couvre: MANCHES,
@@ -150,7 +150,7 @@ export const CLOTHES = {
   },
   doudoune: {
     nom: 'Doudoune', slot: 'veste', poids: 0.8, espace: 2, protection: 0, chaleur: 4, tissu: 2, couvre: MANCHES,
-    desc: 'Gonflée comme un pneu. Une griffure et les plumes s\'envolent, mais elle tient chaud comme rien d\'autre.',
+    desc: 'Gonflée comme un pneu. Une griffure et les plumes s’envolent, mais rien d’autre ne tient aussi chaud.',
   },
   blouse_medicale: {
     nom: 'Blouse d\'hôpital', slot: 'veste', poids: 0.3, espace: 1, protection: 0, chaleur: 0, tissu: 2, couvre: MANCHES,
@@ -162,7 +162,7 @@ export const CLOTHES = {
   },
   blouson_moto: {
     nom: 'Blouson de moto', slot: 'veste', poids: 2.4, espace: 1, protection: 3, chaleur: 2, couvre: MANCHES,
-    desc: 'Cuir épais, coques aux coudes et aux épaules. Il a déjà frotté le bitume de la nationale. Il frottera des dents.',
+    desc: 'Cuir épais, coques aux coudes et aux épaules. Il a déjà frotté le bitume de la nationale, il tiendra contre des dents.',
   },
   manteau_hiver: {
     nom: 'Manteau d\'hiver', slot: 'veste', poids: 2.6, espace: 2, protection: 1, chaleur: 4, tissu: 3, agilite: -1, couvre: MANCHES,
@@ -170,16 +170,16 @@ export const CLOTHES = {
   },
   veste_pompier: {
     nom: 'Veste de feu', slot: 'veste', poids: 2.5, espace: 2, protection: 2, chaleur: 3, impermeable: true, couvre: MANCHES,
-    desc: 'La veste d\'intervention d\'un sapeur-pompier, bandes réfléchissantes et tissu ignifugé. Ça ne brûle pas, ça ne se déchire pas, ça ne sèche jamais.',
+    desc: 'La veste d’intervention d’un sapeur-pompier, bandes réfléchissantes et tissu ignifugé. Ça ne brûle pas et ça ne se déchire pas, mais ça ne sèche jamais.',
   },
   gilet_tactique: {
     nom: 'Gilet tactique', slot: 'veste', poids: 3.2, espace: 3, protection: 3, chaleur: 0, accesRapide: 2, portage: 2, agilite: -1,
     couvre: ['au torse', 'au flanc', 'au ventre', 'dans le dos'],
-    desc: 'Plaques et sangles. Trouvé sur quelqu\'un qui n\'en a plus besoin. Les bras restent nus, mais deux objets restent à portée de main.',
+    desc: 'Plaques et sangles. Trouvé sur quelqu’un qui n’en a plus besoin. Il laisse les bras nus, mais il garde deux objets à portée de main.',
   },
   veste_renforcee: {
     nom: 'Veste renforcée', slot: 'veste', poids: 2.8, espace: 1, protection: 3, chaleur: 1, agilite: -1, couvre: MANCHES,
-    desc: 'Une veste en cuir cousue de fil de fer et de plaques de fortune. Lourde, raide, rassurante.',
+    desc: 'Une veste en cuir cousue de fil de fer et de plaques de fortune. Lourde et raide, mais rassurante.',
   },
   poncho_pluie: {
     nom: 'Poncho de pluie', slot: 'veste', poids: 0.5, espace: 0, protection: 0, chaleur: 1, impermeable: true,
@@ -242,7 +242,7 @@ export const CLOTHES = {
   bottes_caoutchouc: {
     nom: 'Bottes en caoutchouc', slot: 'pieds', poids: 1.3, espace: 0, protection: 1, chaleur: 1, impermeable: true, bruitPas: 1.1,
     couvre: ['au pied', 'à la cheville', 'au mollet'],
-    desc: 'Les bottes vertes du jardinier, montantes. Elles couinent à chaque pas et ne laissent rien passer — ni l\'eau, ni les incisives.',
+    desc: 'Les bottes vertes du jardinier, montantes. Elles couinent à chaque pas, mais elles ne laissent passer ni l’eau ni les incisives.',
   },
 
   // ---------- CEINTURES ----------
@@ -258,7 +258,7 @@ export const CLOTHES = {
   },
   ceinture_outils: {
     nom: 'Ceinture porte-outils', slot: 'ceinture', poids: 0.9, espace: 1, protection: 0, chaleur: 0, accesRapide: 3, portage: 1,
-    desc: 'Boucles, étuis, mousquetons. Le harnais d\'un artisan — ou d\'un survivant organisé.',
+    desc: 'Boucles, étuis, mousquetons. Le harnais d’un artisan, ou d’un survivant organisé.',
   },
   ceinture_renforcee: {
     nom: 'Ceinture renforcée', slot: 'ceinture', poids: 0.6, espace: 0, protection: 0, chaleur: 0, accesRapide: 3,
@@ -300,11 +300,11 @@ export const CLOTHES = {
   },
   sac_randonnee: {
     nom: 'Sac de randonnée', slot: 'sac', poids: 2.0, espace: 10, contenance: 45, protection: 0, chaleur: 0, portage: 8, agilite: -1,
-    desc: '45 litres, armatures et sangle ventrale. Tout ce que tu possèdes tiendra dedans — et tout ça te tirera en arrière quand il faudra courir.',
+    desc: '45 litres, armatures et sangle ventrale. Tout ce que tu possèdes tiendra dedans, et tout ça te tirera en arrière quand il faudra courir.',
   },
   sac_militaire: {
     nom: 'Sac militaire', slot: 'sac', poids: 2.6, espace: 12, contenance: 55, protection: 0, chaleur: 0, portage: 10, accesRapide: 1, agilite: -1,
-    desc: 'Un sac de paquetage de la base aérienne 701. Sanglé serré, il porte une maison — et garde un objet à portée de main.',
+    desc: 'Un sac de paquetage de la base aérienne 701. Sanglé serré, il porte une maison, et il garde un objet à portée de main.',
   },
   sac_banane: {
     nom: 'Sac banane', slot: 'sacoche', poids: 0.2, espace: 1, contenance: 2, protection: 0, chaleur: 0, portage: 0.5, accesRapide: 1,
@@ -381,7 +381,7 @@ export const CLOTHES = {
   },
   sac_livreur: {
     nom: 'Sac cube de livreur', slot: 'sac', poids: 1.3, espace: 9, contenance: 45, protection: 0, chaleur: 0, portage: 6, agilite: -1,
-    desc: 'Une grande boîte isotherme à bretelles, au logo d\'une appli de livraison. Énorme, carrée, voyante.',
+    desc: 'Une grande boîte isotherme à bretelles, au logo d’une appli de livraison. Elle est énorme, et voyante.',
   },
   sac_police: {
     nom: 'Sac d\'intervention de la police', slot: 'sac', poids: 1.8, espace: 9, contenance: 40, protection: 0, chaleur: 0, portage: 8, accesRapide: 1,
@@ -397,7 +397,7 @@ export const CLOTHES = {
   },
   sac_expedition: {
     nom: 'Sac d\'expédition', slot: 'sac', poids: 2.9, espace: 14, contenance: 70, protection: 0, chaleur: 0, portage: 12, agilite: -2,
-    desc: '70 litres. Le sac de quelqu\'un qui partait pour un mois dans les Alpes. Une maison sur le dos — et lourde.',
+    desc: '70 litres. Le sac de quelqu’un qui partait pour un mois dans les Alpes. Tout y tient, et il pèse lourd.',
   },
 
   // ---------- POIGNET (montres : l'heure, et la date pour la digitale) ----------

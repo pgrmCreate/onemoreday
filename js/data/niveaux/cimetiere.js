@@ -90,7 +90,7 @@ export default plan({
   // ---------- L'esplanade NRBC ----------
   const ca = e.piece(32, 14, 8, 4, { nom: 'Conteneur frigorifique A', sol: 'metal', mur: 'tole', sombre: 2, toit: 'tole',
     portes: [{ cote: 'o', a: 0, verrou: { forcer: 'pied_de_biche' }, nom: 'la porte du conteneur A', style: 'metal',
-      message: 'Le conteneur est fermé par une barre et un cadenas, et quelque chose cogne à l’intérieur. Un pied-de-biche ferait sauter le cadenas.' }] });
+      message: 'Le conteneur est fermé par une barre et un cadenas, et ça cogne à l’intérieur. Un pied-de-biche ferait sauter le cadenas.' }] });
   e.zombie('errant', ca.x0 + 2, ca.y0, { etat: 'cogne' }); e.zombie('errant', ca.x0 + 4, ca.y0 + 1, { etat: 'cogne' });
   e.objet('housse', ca.x0 + 3, ca.y0 + 1, { rot: 1, w: 1, h: 1 });
   e.decal('trainee_sang', 30, 15.6, { l: 2, a: 0 });

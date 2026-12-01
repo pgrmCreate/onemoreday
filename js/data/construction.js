@@ -47,7 +47,7 @@ export const CONSTRUCTIONS = {
   palissade: {
     nom: 'Palissade', cat: 'murs', t: [1, 1], bloque: 1, opaque: 0, pv: 110, dessin: 'palissade',
     ingredients: [{ id: 'planche', qty: 2 }, { id: 'clous', qty: 4 }], outils: ['marteler'], skill: null, tempsMin: 20, xp: { construction: 4 },
-    desc: 'Des piquets pointus plantés serrés. On voit à travers, on ne passe pas.',
+    desc: 'Des piquets pointus plantés serrés. On voit à travers, mais on ne passe pas.',
   },
   porte_planches: {
     nom: 'Porte en planches', cat: 'murs', t: [1, 1], bloque: 1, opaque: 1, pv: 140, porte: true, dessin: 'porte_planches',
@@ -58,7 +58,7 @@ export const CONSTRUCTIONS = {
   barricade_fenetre: {
     nom: 'Barricader une fenêtre', cat: 'defense', t: [1, 1], pose: 'fenetre', bloque: 1, opaque: 1, pv: 160, dessin: 'barricade_fenetre',
     ingredients: [{ id: 'planche', qty: 2 }, { id: 'clous', qty: 4 }], outils: ['marteler'], skill: null, tempsMin: 15, xp: { construction: 5 },
-    desc: 'Deux planches en croix sur le cadre. Plus personne ne voit dedans, plus rien n\'entre par là.',
+    desc: 'Deux planches en croix sur le cadre. Plus personne ne voit dedans, plus rien n’entre par là.',
   },
   pieux: {
     nom: 'Pieux', cat: 'defense', t: [1, 1], bloque: 0, opaque: 0, pv: 6, piege: { degats: 14 }, dessin: 'pieux',
@@ -68,12 +68,12 @@ export const CONSTRUCTIONS = {
   mur_rondins: {
     nom: 'Mur de rondins', cat: 'murs', t: [1, 1], bloque: 1, opaque: 1, pv: 300, dessin: 'mur_rondins',
     ingredients: [{ id: 'buche', qty: 2 }, { id: 'clous', qty: 4 }], outils: ['marteler'], skill: { construction: 1 }, tempsMin: 45, xp: { construction: 9 },
-    desc: 'Deux bûches couchées l\'une sur l\'autre, calées et clouées à des pieux. Lourd à monter, presque impossible à défoncer.',
+    desc: 'Deux bûches couchées l’une sur l’autre, calées et clouées à des pieux. Lourd à monter, presque impossible à défoncer.',
   },
   cloture_branches: {
     nom: 'Clôture de branches', cat: 'murs', t: [1, 1], bloque: 1, opaque: 0, pv: 55, dessin: 'cloture_branches',
     ingredients: [{ id: 'branche', qty: 4 }, { id: 'fibres', qty: 2 }], outils: [], skill: null, tempsMin: 20, xp: { construction: 3 },
-    desc: 'Des branches entrecroisées et liées de fibres, comme une haie morte. Ça ralentit plus que ça n\'arrête.',
+    desc: 'Des branches entrecroisées en haie morte et liées de fibres. Ça ralentit plus que ça n’arrête.',
   },
   palissade_cannes: {
     nom: 'Palissade de cannes', cat: 'murs', t: [1, 1], bloque: 1, opaque: 1, pv: 70, dessin: 'palissade_cannes',
@@ -94,55 +94,55 @@ export const CONSTRUCTIONS = {
     nom: 'Portail en bois', cat: 'murs', t: [2, 1], bloque: 1, opaque: 1, pv: 180, porte: true, dessin: 'portail_bois',
     ingredients: [{ id: 'planche', qty: 6 }, { id: 'clous', qty: 10 }, { id: 'visserie', qty: 2 }], outils: ['marteler'],
     skill: { construction: 2 }, tempsMin: 60, xp: { construction: 12 },
-    desc: 'Deux battants larges et un loquet. Assez grand pour passer à deux — ou avec un caddie plein.',
+    desc: 'Deux battants larges et un loquet. Assez grand pour passer à deux, ou avec un caddie plein.',
   },
   // ─────────── Défense et pièges ───────────
   barbeles: {
     nom: 'Barbelés', cat: 'defense', t: [1, 1], bloque: 0, opaque: 0, pv: 30, piege: { degats: 4, empetre: 1600, vacille: 400 }, dessin: 'barbeles',
     ingredients: [{ id: 'fil_de_fer', qty: 3 }, { id: 'branche', qty: 2 }], outils: [], skill: null, tempsMin: 25, xp: { construction: 5 },
-    desc: 'Du fil de fer tordu en boucles entre deux piquets. Les morts s\'y prennent les jambes et restent plantés là, à tirer.',
+    desc: 'Du fil de fer tordu en boucles entre deux piquets. Les morts s’y prennent les jambes et restent plantés là, à tirer.',
   },
   alarme_conserves: {
     nom: 'Alarme de boîtes', cat: 'defense', t: [1, 1], bloque: 0, opaque: 0, pv: 12, piege: { alarme: 14, usure: 0.5 }, dessin: 'alarme_conserves',
     ingredients: [{ id: 'canette_vide', qty: 4 }, { id: 'fil_de_fer', qty: 1 }], outils: [], skill: null, tempsMin: 10, xp: { construction: 2 },
-    desc: 'Un fil tendu à hauteur de cheville, des boîtes vides qui pendent. Si ça tinte la nuit, c\'est que quelqu\'un est passé.',
+    desc: 'Un fil tendu à hauteur de cheville, des boîtes vides qui pendent. Si ça tinte la nuit, c’est que quelqu’un est passé.',
   },
   fosse: {
     nom: 'Fosse', cat: 'defense', t: [1, 1], bloque: 0, opaque: 0, pv: 20, piege: { chute: 9000, degats: 6 }, dessin: 'fosse', plat: true,
     ingredients: [{ id: 'branche', qty: 2 }], outils: ['creuser'], skill: { construction: 1 }, tempsMin: 60, xp: { construction: 6, force: 4 },
-    desc: 'Un trou d\'un mètre, des branches en travers, de la terre dessus. Le mort qui tombe dedans y reste le temps qu\'on l\'achève.',
+    desc: 'Un trou d’un mètre, des branches en travers, de la terre dessus. Le mort qui tombe dedans y reste le temps qu’on l’achève.',
   },
   chevaux_frise: {
     nom: 'Cheval de frise', cat: 'defense', t: [2, 1], bloque: 1, opaque: 0, pv: 200, dessin: 'chevaux_frise',
     ingredients: [{ id: 'planche', qty: 3 }, { id: 'branche', qty: 4 }, { id: 'clous', qty: 6 }], outils: ['marteler', 'couper'],
     skill: { construction: 1 }, tempsMin: 40, xp: { construction: 8 },
-    desc: 'Une poutre hérissée de pieux croisés. Ça barre une rue — et ceux qui poussent dessus s\'y blessent.',
+    desc: 'Une poutre hérissée de pieux croisés. Ça barre une rue, et ceux qui poussent dessus s’y blessent.',
   },
   // ─────────── Mobilier ───────────
   caisse_bois: {
     nom: 'Caisse de rangement', cat: 'mobilier', t: [1, 1], bloque: 1, opaque: 0, pv: 80, contenance: 60, dessin: 'caisse_bois',
     ingredients: [{ id: 'planche', qty: 3 }, { id: 'clous', qty: 6 }], outils: ['marteler'], skill: null, tempsMin: 25, xp: { construction: 5 },
-    desc: 'Une caisse à couvercle. 60 litres pour mettre ses réserves à l\'abri, ici, dans ta base.',
+    desc: 'Une caisse à couvercle. 60 litres pour mettre tes réserves à l’abri, ici, dans ta base.',
   },
   etabli: {
     nom: 'Établi', cat: 'mobilier', t: [2, 1], bloque: 1, opaque: 0, pv: 120, poste: 'etabli', dessin: 'etabli',
     ingredients: [{ id: 'planche', qty: 4 }, { id: 'clous', qty: 8 }], outils: ['marteler'], skill: { construction: 1 }, tempsMin: 40, xp: { construction: 8 },
-    desc: 'Un plateau épais sur des tréteaux, un étau de fortune. Tout ce qui se fabrique « à l\'établi » se fait ici, et plus vite.',
+    desc: 'Un plateau épais sur des tréteaux, un étau de fortune. Tout ce qui se fabrique « à l’établi » se fait ici, et plus vite.',
   },
   lit_fortune: {
     nom: 'Lit de fortune', cat: 'mobilier', t: [1, 2], bloque: 1, opaque: 0, pv: 60, lit: true, dessin: 'lit_fortune',
     ingredients: [{ id: 'planche', qty: 2 }, { id: 'drap', qty: 2 }], outils: [], skill: null, tempsMin: 20, xp: { construction: 3 },
-    desc: 'Deux planches pour ne pas dormir par terre, deux draps roulés. On y dort mieux qu\'au sol.',
+    desc: 'Deux planches pour ne plus toucher le sol, deux draps roulés. On y dort mieux que par terre.',
   },
   coffre: {
     nom: 'Coffre', cat: 'mobilier', t: [2, 1], bloque: 1, opaque: 0, pv: 110, contenance: 140, dessin: 'coffre',
     ingredients: [{ id: 'planche', qty: 5 }, { id: 'clous', qty: 8 }, { id: 'visserie', qty: 1 }], outils: ['marteler'], skill: { construction: 1 }, tempsMin: 40, xp: { construction: 8 },
-    desc: 'Un grand coffre à charnières, de quoi mettre la moitié d\'une maison à l\'abri : 140 litres.',
+    desc: 'Un grand coffre à charnières, de quoi mettre la moitié d’une maison à l’abri : 140 litres.',
   },
   etagere_bois: {
     nom: 'Étagère', cat: 'mobilier', t: [2, 1], bloque: 1, opaque: 0, pv: 70, contenance: 80, dessin: 'etagere_bois',
     ingredients: [{ id: 'planche', qty: 4 }, { id: 'clous', qty: 8 }], outils: ['marteler'], skill: null, tempsMin: 30, xp: { construction: 5 },
-    desc: 'Trois rayons contre un mur, pour ranger les boîtes, les bocaux, les piles. On voit d\'un coup d\'œil ce qui reste.',
+    desc: 'Trois rayons contre un mur, pour ranger les boîtes et les bocaux. On voit d’un coup d’œil ce qui reste.',
   },
   table_bois: {
     nom: 'Table', cat: 'mobilier', t: [2, 1], bloque: 1, opaque: 0, pv: 60, poste: 'table', dessin: 'table_bois',
@@ -152,24 +152,24 @@ export const CONSTRUCTIONS = {
   chaise_bois: {
     nom: 'Chaise', cat: 'mobilier', t: [1, 1], bloque: 0, opaque: 0, pv: 30, dessin: 'chaise_bois',
     ingredients: [{ id: 'planche', qty: 1 }, { id: 'clous', qty: 4 }], outils: ['marteler'], skill: null, tempsMin: 15, xp: { construction: 2 },
-    desc: 'Une chaise bancale, mais une chaise. S\'asseoir, c\'est déjà un peu être chez soi.',
+    desc: 'Une chaise bancale, mais une chaise. S’asseoir, c’est déjà un peu être chez soi.',
   },
   torche_murale: {
     nom: 'Torche plantée', cat: 'mobilier', t: [1, 1], bloque: 1, opaque: 0, pv: 20, feu: { minutes: 180, bois: 90, petit: true }, dessin: 'torche_murale',
     ingredients: [{ id: 'branche', qty: 1 }, { id: 'chiffon', qty: 2 }], outils: ['allumer'], skill: null, tempsMin: 5, xp: { construction: 1 },
-    desc: 'Une branche plantée en terre, un chiffon gras au bout. De la lumière pour trois heures — et un phare pour les morts.',
+    desc: 'Une branche plantée en terre, un chiffon gras au bout. De la lumière pour trois heures, et un phare pour les morts.',
   },
   // ─────────── Survie ───────────
   feu_camp: {
     nom: 'Feu de camp', cat: 'survie', t: [1, 1], bloque: 1, opaque: 0, pv: 999, feu: { minutes: 120, bois: 60 }, poste: 'feu', dessin: 'feu_camp',
     ingredients: [{ id: 'planche', qty: 2 }, { id: 'journal_papier', qty: 1 }], outils: ['allumer'], skill: null, tempsMin: 10, xp: {},
-    desc: 'Un cercle de pierres, du bois cassé, du papier. Deux heures de chaleur, de cuisine — et une lumière qu\'on voit de loin. Une planche de plus : une heure de plus.',
+    desc: 'Un cercle de pierres, du bois cassé, du papier. Deux heures de chaleur et de cuisine, mais une lumière qu’on voit de loin. Chaque planche ajoutée donne une heure de plus.',
   },
   recuperateur: {
     nom: 'Récupérateur d\'eau de pluie', cat: 'survie', t: [1, 1], bloque: 1, opaque: 0, pv: 70, eau: { cap: 20, lParMin: 0.04 }, dessin: 'recuperateur',
     ingredients: [{ id: 'bache_plastique', qty: 1 }, { id: 'bidon_vide', qty: 1 }, { id: 'planche', qty: 2 }, { id: 'clous', qty: 4 }], outils: ['marteler'],
     skill: { construction: 1 }, tempsMin: 30, xp: { construction: 8 },
-    desc: 'Une bâche tendue en entonnoir au-dessus d\'un jerrican. Chaque averse le remplit : 2,4 litres par heure de pluie, jusqu\'à 20 litres. Eau de pluie : buvable.',
+    desc: 'Une bâche tendue en entonnoir au-dessus d’un jerrican. Chaque averse le remplit : 2,4 litres par heure de pluie, jusqu’à 20 litres. L’eau de pluie est buvable.',
   },
   feu_branches: {
     nom: 'Feu de branches', cat: 'survie', t: [1, 1], bloque: 1, opaque: 0, pv: 999, feu: { minutes: 60, bois: 40 }, poste: 'feu', dessin: 'feu_camp',
@@ -190,7 +190,7 @@ export const CONSTRUCTIONS = {
     nom: 'Tonneau de pluie', cat: 'survie', t: [1, 1], bloque: 1, opaque: 0, pv: 90, eau: { cap: 60, lParMin: 0.07 }, dessin: 'tonneau',
     ingredients: [{ id: 'planche', qty: 6 }, { id: 'fil_de_fer', qty: 2 }, { id: 'bache_plastique', qty: 1 }], outils: ['marteler'],
     skill: { construction: 2 }, tempsMin: 60, xp: { construction: 10 },
-    desc: 'Un tonneau cerclé de fil de fer et doublé d\'une bâche. 60 litres de pluie qui attendent la soif.',
+    desc: 'Un tonneau cerclé de fil de fer et doublé d’une bâche. 60 litres de pluie qui attendent la soif.',
   },
   lit_feuilles: {
     nom: 'Lit de feuilles', cat: 'survie', t: [1, 2], bloque: 0, opaque: 0, pv: 15, lit: true, dessin: 'lit_feuilles', plat: true,
@@ -205,7 +205,7 @@ export const CONSTRUCTIONS = {
   potager: {
     nom: 'Potager', cat: 'survie', t: [2, 2], bloque: 0, opaque: 0, pv: 999, potager: { jours: 3, recolte: 4 }, dessin: 'potager', plat: true,
     ingredients: [{ id: 'planche', qty: 4 }, { id: 'clous', qty: 4 }, { id: 'graines', qty: 1 }], outils: ['creuser'], skill: null, tempsMin: 40, xp: { construction: 4 },
-    desc: 'Un carré de terre retournée entre quatre planches. Trois jours plus tard, de quoi manger. On replante avec un sachet de graines.',
+    desc: 'Un carré de terre retournée entre quatre planches. Trois jours plus tard, il y a de quoi manger. On replante avec un sachet de graines.',
   },
 };
 export const CATS_CONSTRUCTION = { murs: 'Murs, toits et clôtures', defense: 'Défense et pièges', mobilier: 'Mobilier', survie: 'Survie' };

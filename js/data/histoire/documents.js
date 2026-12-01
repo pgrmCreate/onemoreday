@@ -54,11 +54,11 @@ export const DOCUMENTS = {
   },
   doc_consignes_ramassage: {
     titre: 'Fiche réflexe — équipes de ramassage', style: 'imprime', lieu: 'cimetiere', marqueur: 'soldat_nrbc',
-    texte: 'FICHE RÉFLEXE N° 4 — RAMASSAGE DES CORPS EN ZONE D’EXCLUSION\n\n1. Tenue de protection complète (combinaison, masque, gants). Aucune exception.\n2. Travailler à deux. Le second tient l’arme.\n3. CORPS PRÉSENTANT UNE ACTIVITÉ (mouvement, son, ouverture des yeux) : TIR DANS LA TÊTE, puis mise en housse.\n4. CORPS INERTES : TIR DANS LA TÊTE QUAND MÊME, puis mise en housse. Un corps inerte peut se relever dans l’heure.\n5. Effets personnels : dans un sachet scellé, agrafé à la housse.\n6. Ne pas parler aux corps.\n\n(Quelqu’un a ajouté au feutre, en dessous : « Même quand c’est ta mère. Surtout quand c’est ta mère. »)',
+    texte: 'FICHE RÉFLEXE N° 4 — RAMASSAGE DES CORPS EN ZONE D’EXCLUSION\n\n1. Tenue de protection complète (combinaison, masque, gants). Aucune exception.\n2. Travailler à deux. Le second tient l’arme.\n3. CORPS PRÉSENTANT UNE ACTIVITÉ (mouvement, son, ouverture des yeux) : TIR DANS LA TÊTE, puis mise en housse.\n4. CORPS INERTES : TIR DANS LA TÊTE QUAND MÊME, puis mise en housse. Un corps inerte peut se relever dans l’heure.\n5. Effets personnels : dans un sachet scellé, agrafé à la housse.\n6. Ne pas parler aux corps.\n\n(Ajouté au feutre, en dessous : « Même quand c’est ta mère. Surtout quand c’est ta mère. »)',
   },
   doc_cahier_gardien: {
     titre: 'Le cahier du gardien', style: 'manuscrit', lieu: 'cimetiere', marqueur: 'loge_gardien',
-    texte: '3 septembre. Les enterrements de la semaine sont reportés « jusqu’à nouvel ordre », d’après la mairie. Mme Isnard est quand même venue fleurir la tombe de son mari, et je l’ai laissée faire.\n\n10 septembre. Les militaires sont arrivés avec deux camions frigorifiques et m’ont annoncé que le cimetière était « réquisitionné ». Quand j’ai demandé pour combien de temps, ils ont ri.\n\n13 septembre. Il n’y a plus de place dans les camions, alors ils ont ouvert les chapelles des familles : les Roux-Bérenger, les Estève, les Isnard, les Castellan. Je leur ai donné les clés. Qu’est-ce que je pouvais faire d’autre ?\n\n14 septembre. C’est maintenant le sergent qui garde la clé de la grille : il ferme lui-même le soir et rouvre le matin. Il m’a demandé s’il existait un double, et je lui ai répondu que non. Je ne sais pas pourquoi j’ai menti. Je n’aime pas qu’on m’enferme, voilà tout.\n\n16 septembre. Ils ne sont pas revenus. La grille est fermée, et je suis enfermé dedans, avec eux. Heureusement que j’ai gardé le double. Le groupe électrogène s’est arrêté, les frigos ne tournent plus, et ça commence à sentir. Cette nuit, les sirènes ont hurlé du côté de Miramas, et tous les morts du quartier sont passés devant la grille en courant vers l’ouest.\n\n19 septembre. J’ai soif, mais je ne bois plus l’eau du robinet : elle a un drôle de goût.\n\n22 septembre. Sur mon petit poste, une jeune fille appelle les survivants à Miramas-le-Vieux. Je pourrais prendre le double et y aller. Mais pour quoi faire ? Il n’y a plus personne chez nous.\n\n23 septembre. Ça bouge dans la chapelle des Roux-Bérenger. Je n’ouvre pas.',
+    texte: '3 septembre. La mairie reporte les enterrements de la semaine « jusqu’à nouvel ordre ». Mme Isnard est quand même venue fleurir la tombe de son mari. Je l’ai laissée faire.\n\n10 septembre. Les militaires sont arrivés avec deux camions frigorifiques et m’ont annoncé que le cimetière était « réquisitionné ». Quand j’ai demandé pour combien de temps, ils ont ri.\n\n13 septembre. Il n’y a plus de place dans les camions, alors ils ont ouvert les chapelles des familles : les Roux-Bérenger, les Estève, les Isnard, les Castellan. Je leur ai donné les clés. Qu’est-ce que je pouvais faire d’autre ?\n\n14 septembre. C’est maintenant le sergent qui garde la clé de la grille : il ferme lui-même le soir et rouvre le matin. Il m’a demandé s’il existait un double. J’ai dit non. Je ne sais pas pourquoi j’ai menti. Je n’aime pas qu’on m’enferme, voilà tout.\n\n16 septembre. Ils ne sont pas revenus. La grille est fermée, et je suis enfermé dedans, avec eux. Heureusement que j’ai gardé le double. Le groupe électrogène s’est arrêté, les frigos ne tournent plus, et ça commence à sentir. Cette nuit, les sirènes ont hurlé du côté de Miramas, et tous les morts du quartier sont passés devant la grille en courant vers l’ouest.\n\n19 septembre. J’ai soif, mais je ne bois plus l’eau du robinet : elle a un drôle de goût.\n\n22 septembre. Sur mon petit poste, une gamine appelle les survivants à Miramas-le-Vieux. Je pourrais prendre le double et y aller. Mais pour quoi faire ? Il n’y a plus personne chez nous.\n\n23 septembre. Ça bouge dans la chapelle des Roux-Bérenger. Je n’ouvre pas.',
   },
   doc_cimetiere_manieres: {
     titre: 'Plan des chapelles réquisitionnées', style: 'imprime', lieu: 'cimetiere',
@@ -76,7 +76,7 @@ export const DOCUMENTS = {
   },
   doc_cartel_peste: {
     titre: 'Cartel du musée — « Nostradamus et la peste »', style: 'imprime', lieu: 'nostradamus', marqueur: 'cartel_peste',
-    texte: 'NOSTRADAMUS ET LA PESTE\n\nEn 1546, la peste ravage Aix-en-Provence. Michel de Nostredame, médecin, y est appelé. Il fait assainir les rues, brûler le linge des malades et distribue des « pilules de roses » — pétales de roses rouges cueillis avant l’aube, sciure de cyprès, girofle, ambre gris — que l’on garde sous la langue.\n\nL’efficacité de ces pilules est douteuse. Sa présence, elle, ne l’est pas : quand les notables fuyaient la ville, il est resté.\n\nL’année suivante, il s’installe à Salon, dans cette maison, où il écrira les Prophéties.\n\n(Au crayon, dans la marge, quelqu’un a écrit : « Il est resté. C’est tout ce qu’on retient de lui. »)',
+    texte: 'NOSTRADAMUS ET LA PESTE\n\nEn 1546, la peste ravage Aix-en-Provence. Michel de Nostredame, médecin, y est appelé. Il fait assainir les rues, brûler le linge des malades et distribue des « pilules de roses » (pétales de roses rouges cueillis avant l’aube, sciure de cyprès, girofle, ambre gris) que l’on garde sous la langue.\n\nL’efficacité de ces pilules est douteuse. Sa présence, elle, ne l’est pas : quand les notables fuyaient la ville, il est resté.\n\nL’année suivante, il s’installe à Salon, dans cette maison, où il écrira les Prophéties.\n\n(Au crayon, dans la marge : « Il est resté. C’est tout ce qu’on retient de lui. »)',
   },
   doc_fiche_p5: {
     titre: 'Feuille scotchée au pilier', style: 'manuscrit', lieu: 'nostradamus', marqueur: 'cave_patiente',
@@ -90,7 +90,7 @@ export const DOCUMENTS = {
   // ═══════════════ SALON — l’Empéri (le camp du professeur Vidal), Saint-Laurent ═══════════════
   doc_journal_vidal: {
     titre: 'Registre du château — J. Vidal', style: 'manuscrit', lieu: 'emperi', marqueur: 'journal_vidal',
-    texte: 'Mercredi 2. Le proviseur a ordonné l’évacuation du lycée à 11 h 20, mais les bus ne sont jamais venus. J’ai fait monter ma classe au château, pour les murs, la hauteur et la porte unique. Nous sommes 27 élèves et 4 collègues.\n\nJeudi 3. Les parents ne viennent pas, et les appels ne passent plus. Mehdi a trouvé de l’eau dans les citernes du musée.\n\nSamedi 5. Deux élèves sont partis rejoindre leurs familles. Ils ne sont pas revenus.\n\nDimanche 6. La foule est arrivée par la montée du Puech. J’ai fait entrer tous ceux que je pouvais, puis j’ai fermé la grille.\n\nSamedi 12. Samir est tombé du rempart. Nous l’avons enterré dans la cour, sous le micocoulier.\n\nMercredi 16. Les sirènes, toute la nuit, vers Miramas. Les morts du Puech sont partis en courant. Au matin, la montée était vide pour la première fois depuis dix jours.\n\nMardi 22. Les grands ont capté à la radio une jeune fille de Miramas-le-Vieux qui appelle les survivants. Ils voulaient y aller. J’ai dit non : nous avons des murs, et je ne les échangerai pas contre trente kilomètres de route.\n\nJe fais cours tous les matins : tant qu’il y a un cours, il y a un lendemain.',
+    texte: 'Mercredi 2. Le proviseur a ordonné l’évacuation du lycée à 11 h 20, mais les bus ne sont jamais venus. J’ai fait monter ma classe au château, pour les murs, la hauteur et la porte unique. Nous sommes 27 élèves et 4 collègues.\n\nJeudi 3. Les parents ne viennent pas, et les appels ne passent plus. Mehdi a trouvé de l’eau dans les citernes du musée.\n\nSamedi 5. Deux élèves sont partis rejoindre leurs familles. Ils ne sont pas revenus.\n\nDimanche 6. La foule est arrivée par la montée du Puech. J’ai fait entrer tous ceux que je pouvais, puis j’ai fermé la grille.\n\nSamedi 12. Samir est tombé du rempart. Nous l’avons enterré dans la cour, sous le micocoulier.\n\nMercredi 16. Toute la nuit, nous avons entendu les sirènes vers Miramas. Les morts du Puech sont partis en courant. Au matin, la montée était vide pour la première fois depuis dix jours.\n\nMardi 22. Les grands ont capté à la radio une jeune fille de Miramas-le-Vieux qui appelle les survivants. Ils voulaient y aller. J’ai dit non : nous avons des murs, et je ne les échangerai pas contre trente kilomètres de route.\n\nJe fais cours tous les matins : tant qu’il y a un cours, il y a un lendemain.',
   },
   doc_regles_emperi: {
     titre: 'Règles du château', style: 'manuscrit', lieu: 'emperi', marqueur: 'panneau_regles',
@@ -98,7 +98,7 @@ export const DOCUMENTS = {
   },
   doc_cartel_sabre: {
     titre: 'Cartel — sabre de cavalerie légère', style: 'imprime', lieu: 'emperi', marqueur: 'vitrine_sabres',
-    texte: 'SABRE DE CAVALERIE LÉGÈRE, MODÈLE AN XI\nManufacture de Klingenthal, vers 1810. Lame courbe à un tranchant, garde à trois branches.\nArme des hussards et chasseurs à cheval de la Grande Armée, conçue pour frapper du tranchant au galop, pendant les charges.\n\nMusée de l’Empéri — collection Raoul et Jean Brunon.\n\n(Il manque cinq sabres dans la vitrine, et le dernier a la lame ébréchée. Quelqu’un a scotché un mot sur la vitre : « EMPRUNTÉS. RENDUS QUAND CE SERA FINI. — M. VIDAL »)',
+    texte: 'SABRE DE CAVALERIE LÉGÈRE, MODÈLE AN XI\nManufacture de Klingenthal, vers 1810. Lame courbe à un tranchant, garde à trois branches.\nArme des hussards et chasseurs à cheval de la Grande Armée, conçue pour frapper du tranchant au galop, pendant les charges.\n\nMusée de l’Empéri — collection Raoul et Jean Brunon.\n\n(Il manque cinq sabres dans la vitrine, et le dernier a la lame ébréchée. Un mot est scotché sur la vitre : « EMPRUNTÉS. RENDUS QUAND CE SERA FINI. — M. VIDAL »)',
   },
   doc_tombeau: {
     titre: 'Plaque de la chapelle de la Vierge', style: 'imprime', lieu: 'saint_laurent', marqueur: 'tombeau_nostradamus',
@@ -166,11 +166,11 @@ export const DOCUMENTS = {
   },
   doc_carnet_pompier: {
     titre: 'Carnet d’interventions — ambulance des pompiers n° 2', style: 'carnet', lieu: 'pompiers',
-    texte: '02/09, 10:58, cours Carnot : « morsure humaine ». Victime de 60 ans, mordue à l’avant-bras, transportée à l’hôpital.\n02/09, 11:20, cours Carnot : quatre victimes. L’une d’elles devient agressive dans le véhicule, et on doit l’attacher.\n02/09, 11:45 : la victime attachée n’a plus de pouls. À 11:52, elle bouge, mais les sangles tiennent.\n02/09, 13:10 : Jeannot s’est fait mordre la main en déchargeant. Il dit que ce n’est rien.\n03/09 : Jeannot n’est pas venu à la relève.\n04/09 : ordre de faire partir tous les engins vers la Durance pour tenir les ponts. On s’en va.\n04/09 : on laisse les haches ici. Le lieutenant a dit : « Ils en auront plus besoin que nous. »',
+    texte: '02/09, 10:58, cours Carnot : « morsure humaine ». Victime de 60 ans, mordue à l’avant-bras. Transport hôpital.\n02/09, 11:20, cours Carnot : quatre victimes. Une devient agressive dans le véhicule, on l’attache.\n02/09, 11:45 : la victime attachée n’a plus de pouls. 11:52 : elle bouge. Les sangles tiennent.\n02/09, 13:10 : Jeannot s’est fait mordre la main en déchargeant. Il dit que ce n’est rien.\n03/09 : Jeannot n’est pas venu à la relève.\n04/09 : ordre de faire partir tous les engins vers la Durance pour tenir les ponts. On s’en va.\n04/09 : on laisse les haches ici. Le lieutenant a dit : « Ils en auront plus besoin que nous. »',
   },
   doc_repli_gendarmerie: {
     titre: 'Message — ordre de repli', style: 'tape', lieu: 'gendarmerie',
-    texte: 'MESSAGE — URGENT — GROUPEMENT 13\nDESTINATAIRES : toutes brigades arrondissement d’Aix\n\n1. Repli immédiat de tous les personnels et familles sur la rive nord de la Durance (Mérindol, Cavaillon).\n2. Armement et munitions emportés ou détruits.\n3. Les personnels présentant une morsure ne sont PAS autorisés à franchir la Durance. Ils resteront en poste.\n4. Aucune exception.\n\n(Au bas du télex, quelqu’un a écrit au stylo : « Adjudant M., mordu le 3. Je reste en poste. J’ai fermé le portail, les familles sont parties. Tout va bien. Il fait beau. »)',
+    texte: 'MESSAGE — URGENT — GROUPEMENT 13\nDESTINATAIRES : toutes brigades arrondissement d’Aix\n\n1. Repli immédiat de tous les personnels et familles sur la rive nord de la Durance (Mérindol, Cavaillon).\n2. Armement et munitions emportés ou détruits.\n3. Les personnels présentant une morsure ne sont PAS autorisés à franchir la Durance. Ils resteront en poste.\n4. Aucune exception.\n\n(Au bas du télex, au stylo : « Adjudant M., mordu le 3. Je reste en poste. J’ai fermé le portail, les familles sont parties. Tout va bien. Il fait beau. »)',
   },
   doc_centuries: {
     titre: 'Les Prophéties — édition annotée', style: 'manuscrit', lieu: 'mediatheque',
@@ -194,7 +194,7 @@ export const DOCUMENTS = {
   },
   doc_leclerc: {
     titre: 'Note de service — direction', style: 'tape', lieu: 'leclerc',
-    texte: 'NOTE DE SERVICE — 02/09 — 14 H\nÀ l’attention de tous les collaborateurs\n\nSuite aux événements du centre-ville, le magasin est fermé au public à compter d’aujourd’hui, 14 h.\nLes collaborateurs qui le souhaitent peuvent rester dans l’enceinte du magasin. Les rideaux seront baissés.\nMerci de ne pas vous servir dans les rayons sans passer en caisse. Un relevé sera fait.\n\nLa Direction\n\n(En dessous, quelqu’un a répondu au feutre : « Relevé fait le 9/09 : on s’est servis de tout. Pardon. — Les 14 de la réserve »)',
+    texte: 'NOTE DE SERVICE — 02/09 — 14 H\nÀ l’attention de tous les collaborateurs\n\nSuite aux événements du centre-ville, le magasin est fermé au public à compter d’aujourd’hui, 14 h.\nLes collaborateurs qui le souhaitent peuvent rester dans l’enceinte du magasin. Les rideaux seront baissés.\nMerci de ne pas vous servir dans les rayons sans passer en caisse. Un relevé sera fait.\n\nLa Direction\n\n(En dessous, une réponse au feutre : « Relevé fait le 9/09 : on s’est servis de tout. Pardon. — Les 14 de la réserve »)',
   },
   doc_weldom: {
     titre: 'Inventaire de fortune', style: 'manuscrit', lieu: 'weldom',
@@ -202,7 +202,7 @@ export const DOCUMENTS = {
   },
   doc_intermarche: {
     titre: 'Ticket de caisse du 2 septembre', style: 'imprime', lieu: 'intermarche',
-    texte: 'INTERMARCHÉ SUPER — SALON BEL-AIR\n02/09/2026 — 10:47 — CAISSE 4\n\nPAIN DE MIE ........... 1,89\nJAMBON x4 ............. 3,45\nCOMPOTES x12 .......... 4,20\nBOUGIE ANNIVERSAIRE 8 . 1,99\nGÂTEAU CHOCOLAT ....... 6,90\n\nTOTAL ................ 18,43 €\n\n(Au dos, quelqu’un a écrit au stylo : « Bon anniversaire, Noé. Maman arrive. »)',
+    texte: 'INTERMARCHÉ SUPER — SALON BEL-AIR\n02/09/2026 — 10:47 — CAISSE 4\n\nPAIN DE MIE ........... 1,89\nJAMBON x4 ............. 3,45\nCOMPOTES x12 .......... 4,20\nBOUGIE ANNIVERSAIRE 8 . 1,99\nGÂTEAU CHOCOLAT ....... 6,90\n\nTOTAL ................ 18,43 €\n\n(Au dos, au stylo : « Bon anniversaire, Noé. Maman arrive. »)',
   },
   doc_saint_michel: {
     titre: 'Sur le portail de Saint-Michel', style: 'manuscrit', lieu: 'saint_michel',
@@ -212,11 +212,11 @@ export const DOCUMENTS = {
   // ═══════════════ PAYS SALONAIS — Calès, Vernègues, la BA 701, Mallemort, Sénas ═══════════════
   doc_registre_cales: {
     titre: 'Registre de Calès', style: 'manuscrit', lieu: 'cales', marqueur: 'registre_cales',
-    texte: 'GROTTES DE CALÈS — REGISTRE (tenu par Marcelle, ancienne secrétaire de mairie de Lamanon)\n\nHabitants : 43, dont 11 enfants.\nEau : citerne pleine aux deux tiers (on la remplit avec le canal de Craponne, en ouvrant la vanne).\nRations : un repas chaud et deux gobelets d’eau par jour.\n\n08/09 — Arrivée des Garcia, de Salon : 5 personnes.\n09/09 — On a refusé l’entrée à 7 personnes de Sénas, parce qu’il y avait deux mordus parmi eux. Ils sont repartis vers le nord. [Ajouté plus tard : Je n’aurais pas dû. Je ne sais pas. J’aurais dû.]\n16/09 — Les sirènes sur Miramas, toute la nuit. Les morts de la plaine sont partis vers le sud. On a respiré.\n22/09 — Une jeune fille, à la radio, appelle les survivants à Miramas-le-Vieux. Trois des nôtres veulent y aller. J’ai dit non : c’est à trente kilomètres. Ils sont partis quand même.\n26/09 — Une fumée noire au sud, toute la journée, et le soir, une odeur de piscine qui monte de la plaine. Plus personne ne descend.',
+    texte: 'GROTTES DE CALÈS — REGISTRE (tenu par Marcelle, ancienne secrétaire de mairie de Lamanon)\n\nHabitants : 43, dont 11 enfants.\nEau : citerne pleine aux deux tiers (on la remplit avec le canal de Craponne, en ouvrant la vanne).\nRations : un repas chaud et deux gobelets d’eau par jour.\n\n08/09 — Arrivée des Garcia, de Salon : 5 personnes.\n09/09 — Entrée refusée à 7 personnes de Sénas : deux mordus parmi eux. Ils sont repartis vers le nord. [Ajouté plus tard : Je n’aurais pas dû. Je ne sais pas. J’aurais dû.]\n16/09 — Sirènes sur Miramas toute la nuit. Les morts de la plaine sont partis vers le sud. On a respiré.\n22/09 — Une jeune fille, à la radio, appelle les survivants à Miramas-le-Vieux. Trois des nôtres veulent y aller. J’ai refusé : c’est à trente kilomètres. Ils sont partis quand même.\n26/09 — Une fumée noire au sud, toute la journée, et le soir, une odeur de piscine qui monte de la plaine. Plus personne ne descend.',
   },
   doc_bulletin_meteo: {
     titre: 'Bulletin — noté à la main', style: 'manuscrit', lieu: 'cales', marqueur: 'radio_cales',
-    texte: '(Noté au crayon en écoutant une radio d’Avignon, de l’autre côté de la Durance.)\n\nMÉTÉO — Provence, vallée du Rhône\nAnticyclone persistant, vent faible, nuits calmes et fraîches avec brouillards en plaine au lever du jour. Pas de mistral attendu avant le début du mois d’octobre.\n\nAprès, il y a eu les infos : un festival reporté, un match de foot, le prix de l’essence. Le mot « zone » n’a été prononcé qu’une fois, à la fin, entre la Bourse et la météo des plages.\n\nIls vivent, là-bas. Ils vivent comme si nous n’étions pas là.',
+    texte: '(Noté au crayon en écoutant une radio d’Avignon, de l’autre côté de la Durance.)\n\nMÉTÉO — Provence, vallée du Rhône\nAnticyclone persistant, vent faible, nuits calmes et fraîches avec brouillards en plaine au lever du jour. Pas de mistral attendu avant le début du mois d’octobre.\n\nAprès, il y a eu les infos : un festival reporté, le prix de l’essence. Le mot « zone » n’a été prononcé qu’une fois, à la fin, entre la Bourse et la météo des plages.\n\nLà-bas, ils vivent comme si nous n’étions pas là.',
   },
   doc_carnet_berger: {
     titre: 'Carnet de comptes d’un berger', style: 'carnet', lieu: 'vernegues', marqueur: 'berger',
@@ -232,7 +232,7 @@ export const DOCUMENTS = {
   },
   doc_lettre_pilote: {
     titre: 'Lettre d’Athos 6, pilote de la Patrouille', style: 'manuscrit', lieu: 'ba701', marqueur: 'hangar_paf',
-    texte: 'Ma Zoé,\n\nPapa est toujours à la base, et on n’a toujours pas le droit de décoller. Les neuf avions de la Patrouille sont au sol, en rang, comme pour le 14 Juillet. On les regarde, on les astique, on fait le plein, et tous les matins, on attend un ordre qui ne vient pas.\n\nHier, j’ai entendu des officiers parler de la gare de triage de Miramas, où l’armée pousse les morts avec les sirènes depuis des jours. Ils disent qu’ils la bombarderont quand il y en aura assez. Pas nous : d’autres avions, venus d’ailleurs. Quelqu’un a parlé des wagons de chlore garés là-bas, et un colonel a répondu que le vent s’en chargerait. Personne n’a demandé de quel côté il soufflerait.\n\nJe n’ai jamais été aussi fier de ne pas avoir le droit de voler.\n\nCe soir, je vais m’asseoir dans mon avion, juste pour m’asseoir. Tu te rappelles le meeting de Salon, et le cœur que j’avais dessiné en fumée rouge pour toi ? Je le redessinerai, promis.\n\nPapa (Athos 6)',
+    texte: 'Ma Zoé,\n\nPapa est toujours à la base, et on n’a toujours pas le droit de décoller. Les neuf avions de la Patrouille sont au sol, en rang, comme pour le 14 Juillet. On les astique, on fait le plein, et tous les matins, on attend un ordre qui ne vient pas.\n\nHier, j’ai entendu des officiers parler de la gare de triage de Miramas, où l’armée pousse les morts avec les sirènes depuis des jours. Ils disent qu’ils la bombarderont quand il y en aura assez. Pas nous : d’autres avions, venus d’ailleurs. Quelqu’un a parlé des wagons de chlore garés là-bas, et un colonel a répondu que le vent s’en chargerait. Personne n’a demandé de quel côté il soufflerait.\n\nJe n’ai jamais été aussi fier de ne pas avoir le droit de voler.\n\nCe soir, je vais m’asseoir dans mon avion, juste pour m’asseoir. Tu te rappelles le meeting de Salon, et le cœur que j’avais dessiné en fumée rouge pour toi ? Je le redessinerai, promis.\n\nPapa (Athos 6)',
   },
   doc_sms_mallemort: {
     titre: 'Un téléphone sur le pont', style: 'sms', lieu: 'mallemort', marqueur: 'voiture_refugies',
@@ -240,17 +240,17 @@ export const DOCUMENTS = {
   },
   doc_imbert: {
     titre: 'Sur la porte de la chambre froide', style: 'manuscrit', lieu: 'senas', marqueur: 'porte_chambre_froide',
-    texte: '(Écrit à la craie sur l’isolant de la porte de la chambre froide, à l’intérieur.)\n\nJour 1 — Nous sommes 11, avec 400 kg de pommes et 60 litres d’eau.\nJour 6 — Les morts sont passés. On a retenu notre souffle, et ils sont repartis.\nJour 14 — Ils sont repassés, et c’était pareil.\nJour 20 — Il ne reste plus que 12 litres d’eau, et on n’en peut plus des pommes.\nJour 21 — Lina a eu 5 ans. On lui a fait une compote avec une bougie dedans.\n\nLa règle : on ne sort pas, on n’ouvre pas, on ne fait pas de bruit, et on attend que ça passe.\n\nÇa va passer.',
+    texte: '(Écrit à la craie sur l’isolant de la porte de la chambre froide, à l’intérieur.)\n\nJour 1 — Nous sommes 11, avec 400 kg de pommes et 60 litres d’eau.\nJour 6 — Les morts sont passés. On a retenu notre souffle, et ils sont repartis.\nJour 14 — Ils sont repassés. Pareil.\nJour 20 — Plus que 12 litres d’eau. On n’en peut plus des pommes.\nJour 21 — Lina a eu 5 ans. On lui a fait une compote avec une bougie dedans.\n\nLa règle : on ne sort pas, on n’ouvre pas, on ne fait pas de bruit, et on attend que ça passe.\n\nÇa va passer.',
   },
 
   // ═══════════════ PAYS SALONAIS — lieux secondaires ═══════════════
   doc_soigneur_barben: {
     titre: 'Cahier de soins — secteur fauves', style: 'carnet', lieu: 'la_barben',
-    texte: 'PARC ANIMALIER — SECTEUR FAUVES — CAHIER DE SOINS\n\n03/09 — Nourrissage normal. Les lions sont nerveux à cause des sirènes.\n05/09 — Plus de livraison de viande. Je donne les poulets du stock.\n08/09 — Le stock est épuisé, et je suis seul : les autres sont partis.\n10/09 — J’ai ouvert les enclos des lions, des loups et des hyènes. Je ne pouvais pas les regarder mourir de faim derrière un grillage. Qu’ils aillent chasser : il y a de la viande partout, maintenant.\n10/09 — Les lions sont sortis en marchant, sans se presser. Le vieux mâle s’est retourné une fois, et je jure qu’il m’a remercié.\n11/09 — Un mort rôde autour de ma cabane. Je le reconnais : c’était un visiteur, il portait une casquette du parc.',
+    texte: 'PARC ANIMALIER — SECTEUR FAUVES — CAHIER DE SOINS\n\n03/09 — Nourrissage normal. Les lions sont nerveux à cause des sirènes.\n05/09 — Plus de livraison de viande. Je donne les poulets du stock.\n08/09 — Stock épuisé. Je suis seul, les autres sont partis.\n10/09 — J’ai ouvert les enclos des lions, des loups et des hyènes. Je ne pouvais pas les regarder mourir de faim derrière un grillage. Qu’ils aillent chasser : il y a de la viande partout, maintenant.\n10/09 — Les lions sont sortis en marchant, sans se presser. Le vieux mâle s’est retourné une fois, et je jure qu’il m’a remercié.\n11/09 — Un mort rôde autour de ma cabane. Je le reconnais : c’était un visiteur, il portait une casquette du parc.',
   },
   doc_aerodrome: {
     titre: 'Plan de vol déposé', style: 'tape', lieu: 'aerodrome',
-    texte: 'AÉRODROME SALON-EYGUIÈRES (LFNE) — PLAN DE VOL\nAppareil : DR400, F-G…\nDépart : LFNE, 04/09, 06:40 locale\nDestination : Ajaccio (LFKJ)\nPersonnes à bord : 4 (dont 2 enfants)\nAutonomie : 5 h\nRemarques : NON AUTORISÉ — ESPACE AÉRIEN FERMÉ\n\n(Quelqu’un a écrit en travers, au stylo : « On a décollé quand même. Si on nous abat, tant pis : c’est mieux que d’attendre. » L’avion n’est plus dans le hangar.)',
+    texte: 'AÉRODROME SALON-EYGUIÈRES (LFNE) — PLAN DE VOL\nAppareil : DR400, F-G…\nDépart : LFNE, 04/09, 06:40 locale\nDestination : Ajaccio (LFKJ)\nPersonnes à bord : 4 (dont 2 enfants)\nAutonomie : 5 h\nRemarques : NON AUTORISÉ — ESPACE AÉRIEN FERMÉ\n\n(En travers, au stylo : « On a décollé quand même. Si on nous abat, tant pis : c’est mieux que d’attendre. » L’avion n’est plus dans le hangar.)',
   },
   doc_istres: {
     titre: 'Dernier message de la BA 125', style: 'tape', lieu: 'istres',
@@ -262,7 +262,7 @@ export const DOCUMENTS = {
   },
   doc_berre: {
     titre: 'Alerte Seveso — consignes', style: 'imprime', lieu: 'berre',
-    texte: 'SITE CLASSÉ SEVESO SEUIL HAUT\nEN CAS D’ALERTE (sirène : son montant et descendant de 1 min 41 s) :\n- Mettez-vous à l’abri dans un bâtiment\n- Fermez portes et fenêtres\n- N’allez pas chercher vos enfants à l’école\n- Écoutez la radio\n\n(Alimentée par une batterie de secours, la sirène sonne sans arrêt depuis des jours, et tous les morts de l’étang tournent autour du site, le nez en l’air. Quelqu’un a écrit sur le panneau : « Merci pour la sirène. Elle nous a sauvé la vie en les attirant tous ici, loin de nos maisons. »)',
+    texte: 'SITE CLASSÉ SEVESO SEUIL HAUT\nEN CAS D’ALERTE (sirène : son montant et descendant de 1 min 41 s) :\n- Mettez-vous à l’abri dans un bâtiment\n- Fermez portes et fenêtres\n- N’allez pas chercher vos enfants à l’école\n- Écoutez la radio\n\n(Alimentée par une batterie de secours, la sirène sonne sans arrêt depuis des jours, et tous les morts de l’étang tournent autour du site, le nez en l’air. Quelqu’un a écrit sur le panneau : « Merci pour la sirène. Elle nous a sauvé la vie : ils sont tous ici, loin de nos maisons. »)',
   },
   doc_triage: {
     titre: 'Bulletin de composition — train 44721', style: 'tape', lieu: 'miramas',
@@ -274,7 +274,7 @@ export const DOCUMENTS = {
   },
   doc_pelissanne: {
     titre: 'Mot du boulanger', style: 'manuscrit', lieu: 'pelissanne',
-    texte: 'FERMÉ.\n\nJ’ai fait une dernière fournée le 3 au matin. Il reste du pain dans la réserve, mais il est devenu dur comme du bois : trempez-le.\n\nJe pars chez ma fille, à Pertuis. Si le pont est fermé, je traverserai à la nage.\n\nLe levain est dans le frigo. Il est vivant, et il a quarante ans. Si quelqu’un sait s’en occuper, qu’il le garde en vie : c’est tout ce que je demande.',
+    texte: 'FERMÉ.\n\nJ’ai fait une dernière fournée le 3 au matin. Il reste du pain dans la réserve, mais il est devenu dur comme du bois : trempez-le.\n\nJe pars chez ma fille, à Pertuis. Si le pont est fermé, je traverserai à la nage.\n\nLe levain est dans le frigo. Il est vivant, et il a quarante ans. Si quelqu’un sait s’en occuper, qu’il le garde en vie.',
   },
   doc_aurons: {
     titre: 'Registre de la mairie d’Aurons', style: 'manuscrit', lieu: 'aurons',
@@ -300,7 +300,7 @@ export const DOCUMENTS = {
   // ═══════════════ TRACES SUR LES MURS (marcher sans carte : js/data/troncons.js, TRACES) ═══════════════
   doc_trace_emperi: {
     titre: 'Une inscription au pied du Puech', style: 'manuscrit', lieu: 'emperi',
-    texte: 'Quelqu’un a écrit à la bombe rouge, sur le mur d’une maison, au pied de la montée du Puech : « CHÂTEAU → ON VOUS OUVRE SI VOUS N’ÊTES PAS MORDUS. MONTREZ VOS BRAS À LA PORTE. »\n\nEn dessous, une autre main a ajouté au marqueur : « Ils ont refusé ma sœur pour une griffure de chat. »\n\nEt plus bas encore, à la craie, en lettres qui penchent : « N’y montez pas après la tombée de la nuit, parce qu’ils lancent des pierres sur tout ce qui bouge. »',
+    texte: 'Quelqu’un a écrit à la bombe rouge, sur le mur d’une maison, au pied de la montée du Puech : « CHÂTEAU → ON VOUS OUVRE SI VOUS N’ÊTES PAS MORDUS. MONTREZ VOS BRAS À LA PORTE. »\n\nEn dessous, une autre main a ajouté au marqueur : « Ils ont refusé ma sœur pour une griffure de chat. »\n\nEt plus bas encore, à la craie, en lettres qui penchent : « N’y montez pas après la tombée de la nuit : ils lancent des pierres sur tout ce qui bouge. »',
   },
   doc_trace_horloge: {
     titre: 'Une inscription sur un rideau de fer', style: 'manuscrit', lieu: 'tour_horloge',
@@ -308,7 +308,7 @@ export const DOCUMENTS = {
   },
   doc_trace_gare: {
     titre: 'Un mot sur le panneau des horaires', style: 'manuscrit', lieu: 'gare',
-    texte: 'Sur le panneau des horaires de la gare, entre les trains annulés, quelqu’un a écrit au feutre noir :\n\n« Il n’y a plus de train depuis le 4. L’armée a coupé la voie à Lamanon. Ne suivez pas les rails vers le nord, parce qu’ils mènent tout droit à la Durance, et là-bas les soldats tirent sur tout ce qui approche du pont, vivant ou pas. — Kevin, cheminot »',
+    texte: 'Sur le panneau des horaires de la gare, entre les trains annulés, quelqu’un a écrit au feutre noir :\n\n« Il n’y a plus de train depuis le 4. L’armée a coupé la voie à Lamanon. Ne suivez pas les rails vers le nord : ils mènent tout droit à la Durance, et là-bas les soldats tirent sur tout ce qui approche du pont, vivant ou pas. — Kevin, cheminot »',
   },
   doc_trace_hopital: {
     titre: 'Un drap tendu devant les urgences', style: 'manuscrit', lieu: 'hopital',
@@ -316,6 +316,6 @@ export const DOCUMENTS = {
   },
   doc_trace_route: {
     titre: 'Un panneau routier repeint', style: 'manuscrit', lieu: 'pelissanne',
-    texte: 'Sous le panneau de Pélissanne, quelqu’un a cloué une planche et y a peint en blanc :\n\n« Le 16 au soir, les sirènes ont hurlé sur Miramas, et des drones sont passés très haut au-dessus de nous, avec des haut-parleurs. Tous les morts du village sont partis vers l’ouest en courant. Nous, nous partons vers l’est, vers Lambesc, tant que la route est vide. — La famille Roux »',
+    texte: 'Sous le panneau de Pélissanne, quelqu’un a cloué une planche et y a peint en blanc :\n\n« Le 16 au soir, les sirènes ont hurlé sur Miramas, et des drones sont passés très haut au-dessus de nous, avec des haut-parleurs. Tous les morts du village sont partis vers l’ouest en courant. Nous, on part vers l’est, vers Lambesc, tant que la route est vide. — La famille Roux »',
   },
 };

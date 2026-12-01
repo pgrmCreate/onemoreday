@@ -12,6 +12,7 @@ import { hasTagDispo } from '../game/inventory.js';
 import { pointsAliment } from '../game/survival.js';
 import { FIN, icase } from '../carte/catalogue.js';
 import * as M from '../game/missions.js';
+import { objectifCourant } from '../game/quetes.js';
 import { message, sfx, sfxA, vib, caseLibrePres } from './commun.js';
 import { lancerAction, jouerScene, couperAction } from './interactions.js';
 import { overlayOuvert } from '../game/flow.js';
@@ -232,6 +233,17 @@ export function depotIci(cle) {
   }
   return null;
 }
+// Ce meuble est-il celui que réclame une mission en cours ici (le fourgon à fouiller, la caisse, le tas de bois) ? Il passe
+// alors devant ce qui l'entoure sur E / Interagir : au fourgon, on fouille l'arrière avant de parler à Martine.
+export function meubleVoulu(cle) {
+  if (!V || !cle || !G) return false;
+  for (const { e } of M.ici(V.lieuId)) {
+    if (e.type !== 'deposer' && e.type !== 'prendre') continue;
+    const mk = V.niveau.marqueurs[e.marqueur];
+    if (mk && mk.meuble === cle) return true;
+  }
+  return false;
+}
 function deposer(id, s, e) {
   const mk = V.niveau.marqueurs[e.marqueur];
   if (!mk || !mk.meuble || lectureCaisse || !V.canal.contenu) return;
@@ -329,5 +341,12 @@ export function reperesMissions() {
 }
 
 // ---------- Le guide : un petit panneau sur le côté, quelques mots seulement ----------
-export function guideMission() { return V && !V.arene ? M.guideCourt(V.lieuId) : null; }
+// La mission qui se joue ici ; sinon l'étape de la quête principale, si elle a ses deux ou trois mots (court) : au début,
+// le panneau n'est jamais vide, et le « ? » à côté de lui a toujours quelque chose à expliquer.
+export function guideMission() {
+  if (!V || V.arene) return null;
+  const g = M.guideCourt(V.lieuId); if (g) return g;
+  const o = objectifCourant();
+  return o && o.court ? { titre: genrer(o.court), compteur: '' } : null;
+}
 export function objetsVoulus() { return V && !V.arene ? M.objetsVoulus(V.lieuId) : null; }

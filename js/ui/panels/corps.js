@@ -105,7 +105,7 @@ function listeBlessures(col, p, racine) {
     liste = liste.filter(x => x.b.zone === etat.zone);
     col.append(bouton({ label: 'Tout voir', icone: 'retour', cls: 'lien', onclick: () => { etat.zone = null; dessiner(racine); } }));
   }
-  if (!liste.length) { col.append(vide(p.blessures.length ? 'Rien à cet endroit.' : 'Aucune blessure. Pour l\'instant.', 'coche')); return; }
+  if (!liste.length) { col.append(vide(p.blessures.length ? 'Tu n’as rien à cet endroit.' : 'Tu n’as aucune blessure pour l’instant.', 'coche')); return; }
   liste.sort((a, b) => (b.b.saigne - a.b.saigne) || (b.b.infecte - a.b.infecte) || (b.b.gravite - a.b.gravite));
   for (const { b, i } of liste) {
     const T = B[b.type] || { nom: b.type };
@@ -127,7 +127,7 @@ function listeBlessures(col, p, racine) {
       el('div', {}, el('h4', {}, T.nom), el('small', {}, b.zone))), etats);
     const ref = surv.minuteurReflexe(b);
     if (ref) carte.append(el('div', { class: 'co-reflexe' }, icoEl('sablier'),
-      el('span', {}, ref.action === 'cauteriser' ? `Cautériser dans ${ref.reste} min : le mal ÷ 2` : `Désinfecter dans ${ref.reste} min : le mal ne passe pas`)));
+      el('span', {}, ref.action === 'cauteriser' ? `Cautérise dans les ${ref.reste} min : le mal sera divisé par deux` : `Désinfecte dans les ${ref.reste} min : le mal ne passe pas`)));
     carte.append(el('div', { class: 'co-guerison', title: `Guérison ${Math.round((b.guerison || 0) * 100)} %` }, el('i', { style: { width: `${(b.guerison || 0) * 100}%` } })));
     const acts = el('div', { class: 'co-soins' });
     for (const s of surv.soinsPossibles(p, i)) {
@@ -170,7 +170,7 @@ function jauges(p) {
   const mal = p.mal || 0, M = REGLAGES.survie.CONTAMINATION.SEUILS;
   if (mal > 0) r.push(el('div', { class: 'co-mal' },
     jauge({ label: 'Le mal', icone: 'mal', v: mal / 100, texte: `${Math.round(mal)} / 100`, cls: 'mal', repere: M.noirceur / 100 }),
-    el('p', {}, mal >= M.delire ? 'Délire. Tu entends des pas qui n\'existent pas.' : mal >= M.fievre_noire ? 'Fièvre noire : tu ne guéris plus.' : mal >= M.noirceur ? 'Des veines noires courent autour des plaies.' : 'Il reflue, lentement. Dormir aide.')));
+    el('p', {}, mal >= M.delire ? 'Tu délires. Tu entends des pas qui n’existent pas.' : mal >= M.fievre_noire ? 'Tu as la fièvre noire. Tu ne guéris plus.' : mal >= M.noirceur ? 'Des veines noires courent autour des plaies.' : 'Le mal reflue lentement. Dormir aide.')));
   const mx = [];
   if (p.maladies.intoxication) mx.push('Intoxication'); if (p.maladies.fievre) mx.push('Fièvre'); if (p.maladies.rhume) mx.push('Rhume');
   if (mx.length) r.push(el('p', { class: 'co-maladies' }, icoEl('malade'), mx.join(' · ')));

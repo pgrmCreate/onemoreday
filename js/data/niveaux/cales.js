@@ -258,13 +258,13 @@ fig(n1, 'cal_gisele', 28, 9, 'Gisèle', S.vieille, Math.PI / 2, [
   'Le feu ne s’éteint jamais. C’est la seule règle que je fais respecter moi-même.']);
 fig(n1, 'cal_remi', 24, 12, 'Rémi', S.pere, Math.PI / 2, [
   'On est montés le jeudi matin, avec les matelas sur les épaules. Le village, on le regarde d’en haut.',
-  'Le pont de Mallemort ? À pied, par la plaine, avec les petits et les anciens ? Non. On reste ici.']);
+  'Le pont de Mallemort ? À pied, par la plaine, avec les pitchouns et les anciens ? Non. On reste ici.']);
 fig(n1, 'cal_lucie', 26, 14, 'Lucie', S.enfant, -Math.PI / 2, [
   'Tu as vu le chien du boulanger ? Il est resté en bas. Papa dit qu’il se débrouille.',
   'Je sais monter l’échelle sans les mains. Presque.']);
 fig(n1, 'cal_arnaud', 19, 16, 'Arnaud', S.pere, Math.PI, [
   'La radio capte l’armée certains soirs. Un pont sur la Durance, une heure, à l’aube. Ça revient en boucle.',
-  'Les piles, c’est ce qui nous manque le plus. Plus que le pain.']);
+  'Les piles, c’est ce qui nous manque le plus, bien plus que le pain.']);
 fig(n1, 'cal_martine', 12, 17, 'Martine', S.infirmiere, -Math.PI / 2, [
   'J’étais infirmière à domicile, à Lamanon. Maintenant, je suis infirmière tout court.',
   'Si tu trouves des antibiotiques, même périmés, apporte-les ici. On en manque toujours.']);
@@ -274,9 +274,9 @@ fig(n1, 'cal_herve', 35, 15, 'Hervé', S.pere, Math.PI / 2, [
   'Je tiens les comptes : ce qui entre, ce qui sort, qui monte la garde. Ici, rien ne se perd.',
   'On n’a pas fermé la porte aux gens de passage. On leur demande seulement de montrer leurs bras.']);
 fig(n1, 'cal_yasmine', 45, 16, 'Yasmine', S.mere, -Math.PI / 2, [
-  'Le puits est au fond de la grotte, derrière la grille du jardin. L’eau est froide, et le puits ne tarit pas.']);
+  'Le puits est au fond de la grotte, derrière la grille de jardin. L’eau est froide, et il ne tarit pas.']);
 fig(n1, 'cal_aurelien', 30, 22, 'Aurélien', S.ado, 0, [
-  'Je monte le bois du cirque. Quarante fagots par jour, et l’hiver n’est pas encore là.']);
+  'Je monte le bois du cirque. Quarante fagots par jour, et c’est même pas encore l’hiver.']);
 
 // --- 2e corniche : les dortoirs, la niche du fond, le guetteur ---
 n2.lumiere('lanterne', 16 + DX, 16.5 + DY, { r: 4.5, i: 0.6 });
@@ -285,7 +285,7 @@ n2.lumiere('bougie', 36.5 + DX, 16.5 + DY);
 fig(n2, 'cal_odette', 16, 15, 'Odette', S.vieille, Math.PI / 2, [
   'Chut. Ceux de la garde de nuit dorment encore.']);
 fig(n2, 'cal_timeo', 15, 18, 'Timéo', S.enfant, -Math.PI / 2, [
-  'Mon lit, c’est celui du coin. Avant, cette pièce servait de cave à vin, il paraît.']);
+  'Mon lit, c’est celui du coin. Avant, ici, c’était une cave à vin, il paraît.']);
 fig(n2, 'cal_sandrine', 27, 15, 'Sandrine', S.mere, Math.PI / 2, [
   'Ici, on dort à quatre familles. On s’entend mieux qu’au village, finalement.',
   'Si tu restes pour la nuit, tu prends une couverture dans la caisse, et tu la rends le matin.']);
@@ -293,7 +293,7 @@ fig(n2, 'cal_jules', 36, 17, 'Jules', S.ado, Math.PI, [
   'Je lis les livres de la bibliothèque du village, dans l’ordre. J’en suis à la lettre D.']);
 fig(n2, 'cal_bruno', 46, 19, 'Bruno', S.guetteur, Math.PI / 2, [
   'D’ici, je vois toute la route de Lamanon. Quand ils montent, on remonte l’échelle.',
-  'Les sirènes, la nuit, viennent du côté de Salon. Les morts y vont tous. Tant mieux pour nous.']);
+  'Les sirènes, la nuit, ça vient du côté de Salon. Les morts y vont tous, et tant mieux pour nous.']);
 
 export default {
   id: 'cales', nom: ASCII.nom, exterieur: true, version: ASCII.version, typeButin: ASCII.typeButin, pool: ASCII.pool, morts: ASCII.morts,

@@ -169,7 +169,7 @@ body:has(.ex-guide:not(.cache)) .ui-toasts { top: 90px; }
 }
 .pn-tete { position: relative; z-index: 2; display: flex; align-items: stretch; height: 48px; flex: none; border-bottom: 1px solid var(--ui-bord); background: linear-gradient(#141215, #0e0d0f);
   padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-.pn-rail { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.pn-rail { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; container-type: inline-size; }
 .pn-rail-btn { display: flex; align-items: center; gap: 8px; padding: 0 16px; min-width: 48px; border: 0; background: none; color: var(--ui-texte-3) !important;
   font-size: calc(14px * var(--ui-echelle)); letter-spacing: .12em; text-transform: uppercase; position: relative; white-space: nowrap; }
 .pn-rail-btn .ico { width: 20px; height: 20px; }
@@ -181,7 +181,8 @@ body:has(.ex-guide:not(.cache)) .ui-toasts { top: 90px; }
 .pn-fermer .ico { width: 22px; height: 22px; }
 .pn-fermer:hover { color: var(--ui-rouge) !important; }
 .pn-corps { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; container-type: inline-size; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-@container (max-width: 520px) { .pn-rail-btn > span:not(.ico) { display: none; } }
+@container (max-width: 780px) { .pn-rail-btn:not(.actif) > span:not(.ico) { display: none; } .pn-rail-btn { padding: 0 13px; } }
+@container (max-width: 380px) { .pn-rail-btn > span:not(.ico) { display: none; } }
 @media (max-width: 620px) { .pn-rail-btn > span:not(.ico) { display: none; } .pn-rail-btn { padding: 0 14px; } }
 
 /* Barre d'onglets secondaires + compteurs */
@@ -529,6 +530,19 @@ body:has(.ex-guide:not(.cache)) .ui-toasts { top: 90px; }
 .jo-mission-resume { margin: 0 0 6px; font-family: var(--ui-f-recit); font-size: calc(14.5px * var(--ui-echelle)); line-height: 1.35; color: var(--ui-texte-2); }
 .jo-etapes li.rate { color: #ff7a85; } .jo-etapes li.rate > .ico { color: var(--ui-rouge); }
 .jo-avancee { font-style: italic; color: var(--ui-texte-2); }
+/* l'aide « ? » : « Comment faire » sous l'étape en cours, « Comment on joue » en bas de la page */
+.jo-aide { margin-top: 8px; border-top: 1px solid var(--ui-bord); }
+.jo-objectifs > .jo-aide { margin: 4px 0 12px; padding: 0 14px; border: 1px solid var(--ui-bord); border-radius: var(--ui-rayon); background: var(--ui-carte); }
+.jo-aide summary { min-height: 44px; display: flex; align-items: center; gap: 9px; cursor: pointer; list-style: none; font-size: var(--ui-t-s); letter-spacing: .1em; text-transform: uppercase; color: var(--ui-texte-2); }
+.jo-aide summary::-webkit-details-marker { display: none; }
+.jo-aide summary:hover, .jo-aide[open] summary { color: var(--ui-texte); }
+.jo-aide summary:focus-visible { outline: 2px solid var(--ui-ambre); outline-offset: 2px; }
+.jo-aide-q { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(201, 162, 39, .6); color: var(--ui-ambre-2); font-size: 12px; letter-spacing: 0; line-height: 1; }
+.jo-aide-pas { margin: 0 0 12px; padding: 0 0 0 4px; list-style: none; counter-reset: pas; max-width: 68ch; font-family: var(--ui-f-recit); font-size: calc(16px * var(--ui-echelle)); line-height: 1.38; color: #d7cfb9; }
+.jo-aide-pas li { position: relative; padding-left: 26px; counter-increment: pas; }
+.jo-aide-pas li + li { margin-top: 8px; }
+ol.jo-aide-pas li::before { content: counter(pas); position: absolute; left: 0; top: .14em; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(201, 162, 39, .6); color: var(--ui-ambre-2); font-family: var(--ui-f-ui); font-size: 11.5px; line-height: 1; }
+ul.jo-aide-pas li::before { content: ''; position: absolute; left: 6px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: rgba(201, 162, 39, .7); }
 .jo-jour { position: sticky; top: -8px; margin: 10px 0 4px; padding: 6px 0; background: var(--ui-fond); font-size: var(--ui-t-xs); font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--ui-ambre); z-index: 1; }
 .jo-entree { display: grid; grid-template-columns: 46px 1fr; gap: 8px; margin: 0 0 8px; font-family: var(--ui-f-recit); font-size: calc(17px * var(--ui-echelle)); line-height: 1.4; color: #d7cfb9; max-width: 68ch; }
 .jo-entree time { font-family: var(--ui-f-ui); font-size: var(--ui-t-xs); color: var(--ui-texte-3); padding-top: 4px; letter-spacing: .06em; font-variant-numeric: tabular-nums; }

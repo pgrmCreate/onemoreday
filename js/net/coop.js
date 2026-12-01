@@ -75,10 +75,10 @@ export function ecranCoop(callbacks) {
   const enLigne = !!SERVEUR_EN_LIGNE;
   const c = ctx.afficher(`
     <h2 class="gros-titre">Jouer à deux</h2>
-    <p class="recit" style="font-size:16px">Vous vous réveillez ensemble au cimetière. Chacun bouge librement ; dans le même lieu, on se bat côte à côte, on se relève l'un l'autre, et certains passages ne s'ouvrent qu'à deux.</p>
+    <p class="recit" style="font-size:16px">Vous vous réveillez ensemble au cimetière. Chacun bouge librement. Dans le même lieu, on se bat côte à côte et on se relève l’un l’autre. Certains passages ne s’ouvrent qu’à deux.</p>
     <div class="menu">
       ${enLigne ? btn('data-c="net"', 'En ligne', 'chacun chez soi, via le serveur', 'primaire') : ''}
-      ${btn('data-c="lan"', 'Même Wi-Fi', 'l\'un héberge depuis son appareil', enLigne ? '' : 'primaire')}
+      ${btn('data-c="lan"', 'Même Wi-Fi', 'l’un héberge depuis son appareil', enLigne ? '' : 'primaire')}
       ${btn('data-c="retour"', 'Retour')}
     </div>`, 'place_crousillat_nuit');
   c.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
@@ -90,7 +90,7 @@ export function ecranCoop(callbacks) {
 }
 function ecranMaj() {
   const c = ctx.afficher(`<h2 class="gros-titre">Mise à jour requise</h2>
-    <p class="recit" style="font-size:16px">Pour jouer en ligne, vos deux jeux doivent être à la même version. Ta sauvegarde n'est pas touchée.</p>
+    <p class="recit" style="font-size:16px">Pour jouer en ligne, vos deux jeux doivent être à la même version. Ta sauvegarde n’est pas touchée.</p>
     <div class="menu">${btn('data-a="maj"', 'Mettre à jour', '', 'primaire')}${btn('data-a="retour"', 'Retour')}</div>`);
   c.querySelector('[data-a="maj"]').onclick = () => appliquerMaj();
   c.querySelector('[data-a="retour"]').onclick = () => ecranCoop(ctx);
@@ -105,7 +105,7 @@ function ecranSalons(url) {
   const reprise = partieHebergee();
   const c = ctx.afficher(`
     <h2 class="gros-titre">Parties ${url ? 'en ligne' : 'sur ce Wi-Fi'}</h2>
-    <div class="menu">${reprise ? btn('data-s="reprendre"', 'Reprendre ma partie', `${escapeHtml(reprise.nom)} — jour ${reprise.jour}, l'autre te rejoint`, 'primaire') : ''}${btn('data-s="hote"', reprise ? 'Héberger une nouvelle partie' : 'Héberger une partie', reprise ? 'efface la partie hébergée' : 'tu crées le monde, l\'autre te rejoint', reprise ? '' : 'primaire')}</div>
+    <div class="menu">${reprise ? btn('data-s="reprendre"', 'Reprendre ma partie', `${escapeHtml(reprise.nom)} — jour ${reprise.jour}, l’autre te rejoint`, 'primaire') : ''}${btn('data-s="hote"', reprise ? 'Héberger une nouvelle partie' : 'Héberger une partie', reprise ? 'efface la partie hébergée' : 'tu crées le monde, l’autre te rejoint', reprise ? '' : 'primaire')}</div>
     <div class="champ">Parties ouvertes</div>
     <div class="menu" id="co-liste"><p class="aide">Recherche…</p></div>
     <p class="aide" id="co-statut"></p>
@@ -152,7 +152,7 @@ function ecranSalons(url) {
     if (doigt.pose) { doigt.attente = salons; return; }     // la liste change sous un doigt : après son clic
     const focus = liste.contains(document.activeElement) ? document.activeElement.dataset.code : null;
     codes = nouveaux;
-    if (!salons.length) { liste.innerHTML = '<p class="aide">Aucune partie ouverte. Héberge la tienne, ou demande à l\'autre joueur de le faire.</p>'; return; }
+    if (!salons.length) { liste.innerHTML = '<p class="aide">Aucune partie n’est ouverte. Héberge la tienne, ou demande à l’autre joueur de le faire.</p>'; return; }
     // retirer les parties fermées et les messages ; garder, mettre à jour et ranger les autres ; ajouter les nouvelles
     for (const e of [...liste.children]) if (!e.dataset.code || !salons.some(s => s.code === e.dataset.code)) e.remove();
     salons.forEach((s, k) => {
@@ -173,8 +173,8 @@ function ecranSalons(url) {
     try { salons = await net.listerSalons(url); } finally { enCours = false; }
     if (!actif()) { arreter(); return; }
     if (salons) { montrer(salons); if (statut.dataset.echec) { statut.textContent = ''; delete statut.dataset.echec; } }
-    else if (codes === null) liste.innerHTML = '<p class="aide">Impossible de charger les parties. Vérifie le réseau : la liste se remettra à jour d’elle-même.</p>';
-    else if (demande) { statut.textContent = 'Le serveur ne répond pas : la liste affichée n’est peut-être plus à jour.'; statut.dataset.echec = '1'; }
+    else if (codes === null) liste.innerHTML = '<p class="aide">Les parties ne se chargent pas. Vérifie le réseau. La liste se remettra à jour d’elle-même.</p>';
+    else if (demande) { statut.textContent = 'Le serveur ne répond pas. La liste affichée n’est peut-être plus à jour.'; statut.dataset.echec = '1'; }
     planifier();
   };
   document.addEventListener('visibilitychange', surVisibilite);
@@ -219,7 +219,7 @@ const crochetCoop = {
       const d = Math.hypot(p.x - V.j.x, p.y - V.j.y) * 0.8;
       return { texte: `${nom} · ${d < 3 ? 'à côté de toi' : Math.round(d) + ' m'}` };
     }
-    if (pairPos && pairPos.agonie) return { texte: `${nom} est à terre, loin d'ici !`, alerte: true };
+    if (pairPos && pairPos.agonie) return { texte: `${nom} est à terre, loin d’ici !`, alerte: true };
     const L = pairPos && pairPos.lieu ? lieuDe(pairPos.lieu) : null;
     return { texte: `${nom} · ${pairPos && pairPos.mode === 'voyage' ? 'en route vers ' : ''}${L ? (L.court || L.nom) : 'ailleurs'}` };
   },
@@ -234,7 +234,7 @@ async function heberger(url, opts, reprise = null) {
   const nom = reprise ? reprise.nom : opts.nom;
   const meta = reprise ? { jour: reprise.jour, heure: reprise.heure, minute: reprise.minute } : { jour: 1, heure: 8, minute: 0 };
   const r = await net.connecter({ url, code, role: 'host', nom, meta });
-  if (!r.ok) { emit('toast', { texte: 'Hébergement impossible : ' + (r.raison || 'serveur injoignable.') }); return; }
+  if (!r.ok) { emit('toast', { texte: 'L’hébergement a échoué. ' + (r.raison || 'Le serveur est injoignable.') }); return; }
   role = 'hote'; actif = true; finie = false;
   brancherHote();
   brancherCommun();
@@ -245,7 +245,7 @@ async function heberger(url, opts, reprise = null) {
     await ctx.nouvelleAventure({ ...opts, mode: 'hote', avant: () => { if (G) G.player.id = ID_HOTE; } });
   }
   if (G) G.player.id = ID_HOTE;
-  emit('toast', { texte: `Partie ${reprise ? 'rouverte' : 'ouverte'} (${code}). L'autre joueur n'a qu'à la rejoindre.` });
+  emit('toast', { texte: `Partie ${reprise ? 'rouverte' : 'ouverte'} (${code}). L’autre joueur peut la rejoindre.` });
 }
 
 function brancherHote() {
@@ -344,7 +344,7 @@ async function rejoindre(url, code) {
   if (statut) statut.textContent = 'Connexion…';
   let entre = false;
   const r = await net.connecter({ url, code, role: 'guest', nom: NOM_PROVISOIRE });
-  if (!r.ok) { if (statut) statut.textContent = 'Échec : ' + (r.raison || 'connexion impossible.'); return; }
+  if (!r.ok) { if (statut) statut.textContent = 'La connexion a échoué. ' + (r.raison || 'Vérifie le réseau.'); return; }
   net.on('message', (m) => {
     if (m.t === 'monde') { if (!entre) { entre = true; adopterMonde(m); } return; }
     try { recuInvite(m); } catch (e) { console.error('[coop] invité', m && m.t, e); }
@@ -353,17 +353,17 @@ async function rejoindre(url, code) {
     if (present || !actif || finie) return;
     finie = true;
     // une fin ou un écran de mort à l'écran : on ne l'arrache pas pour l'écran titre
-    if (G && (G._fin || G._mortTraitee)) { emit('toast', { texte: 'L\'hôte a quitté la partie.' }); return; }
+    if (G && (G._fin || G._mortTraitee)) { emit('toast', { texte: 'L’hôte a quitté la partie.' }); return; }
     sauverInvite();
-    emit('toast', { texte: 'L\'hôte a quitté la partie. Ton personnage est gardé : tu le retrouveras dans sa partie.' });
+    emit('toast', { texte: 'L’hôte a quitté la partie. Ton personnage est gardé. Tu le retrouveras dans sa partie.' });
     setTimeout(() => { if (actif) ctx.ecranTitre(); }, 2500);
   });
   role = 'invite'; actif = true; finie = false;
-  if (statut) statut.textContent = 'Connecté — en attente du monde de l\'hôte…';
+  if (statut) statut.textContent = 'La connexion est faite. En attente du monde de l’hôte…';
   envoyer({ t: 'bonjour', nom: NOM_PROVISOIRE });
 }
 function adopterMonde({ monde, hote }) {
-  majNomPair((hote && hote.nom) || 'l\'hôte');
+  majNomPair((hote && hote.nom) || 'l’hôte');
   let perso = null;
   // le personnage de l'invité dans CE monde (même graine) : { seed, player } (gardé toutes les 10 s) ou la partie entière
   // { world, player } (sauvée en quittant la page) — un personnage mort ne revient pas
@@ -624,7 +624,7 @@ function bandeauLiaison(on) {
   if (!on) { if (bandeauMuet) { bandeauMuet.remove(); bandeauMuet = null; } return; }
   if (bandeauMuet) return;
   bandeauMuet = el('div', { class: 'som-invite coop-liaison', role: 'status' },
-    el('span', {}, `Plus de nouvelles de ${nomPair || 'l’hôte'} : tout reste figé tant que la liaison ne revient pas.`),
+    el('span', {}, `Tu n’as plus de nouvelles de ${nomPair || 'l’hôte'}. Tout reste figé tant que la liaison ne revient pas.`),
     el('button', { class: 'btn', type: 'button', onclick: () => { sauverInvite(); ctx.ecranTitre(); } }, 'Quitter la partie'));
   document.body.append(bandeauMuet);
 }
@@ -634,13 +634,13 @@ function liaisonCoupee() {
   if (role === 'invite') {
     if (G && (G._fin || G._mortTraitee)) { emit('toast', { texte: 'La liaison avec l’hôte est coupée.' }); return; }
     sauverInvite();
-    emit('toast', { texte: `La liaison avec ${nomPair || 'l’hôte'} est coupée. Ton personnage est gardé : rejoins sa partie depuis « Jouer à deux ».`, type: 'alerte', duree: 6000 });
+    emit('toast', { texte: `La liaison avec ${nomPair || 'l’hôte'} est coupée. Ton personnage est gardé. Rejoins sa partie depuis « Jouer à deux ».`, type: 'alerte', duree: 6000 });
     setTimeout(() => { if (actif) ctx.ecranTitre(); }, 2500);
     return;
   }
   // l'hôte garde son monde : il continue seul, et sait comment faire revenir l'autre
   annulerInvitations(); fermerSpectateur(); quitterLieuInvite(); pairPos = null; majBadge();
-  emit('toast', { texte: 'La liaison est coupée : ton coéquipier ne te voit plus. Ta partie continue ; pour qu’il revienne, rouvre-la depuis « Jouer à deux ».', type: 'alerte', duree: 7000 });
+  emit('toast', { texte: 'La liaison est coupée et ton coéquipier ne te voit plus. Ta partie continue. Pour qu’il revienne, rouvre-la depuis « Jouer à deux ».', type: 'alerte', duree: 7000 });
 }
 // Messages reçus par les deux machines. true = traité.
 function recuCommun(m) {
@@ -703,7 +703,7 @@ function aTerre(p, cause) {
   p.pv = 1;
   const V = vueExplore.etatDebug();
   if (V && V.canal) V.canal.majJoueur({ agonie: true });
-  emit('toast', { texte: `Tu es à terre. ${nomPair || 'Ton coéquipier'} peut te relever — tiens bon.`, duree: 5000 });
+  emit('toast', { texte: `Tu es à terre. ${nomPair || 'Ton coéquipier'} peut te relever. Tiens bon.`, duree: 5000 });
   emit('agonie', { on: true });
   envoyerPos();
   clearInterval(agonieTimer);
@@ -754,9 +754,9 @@ function proposerCine(id) {
   let h = null;
   const fin = () => { if (h) h.retirer(); if (bandeauCine === h) bandeauCine = null; };
   const b = el('div', { class: 'som-invite coop-cine' },
-    el('span', {}, `${nomPair || 'Ton coéquipier'} vit un moment de l'histoire.`),
+    el('span', {}, `${nomPair || 'Ton coéquipier'} vit un moment de l’histoire.`),
     el('button', { class: 'btn', type: 'button', onclick: () => {
-      if (!libre()) { emit('toast', { texte: 'Pas maintenant : termine d\'abord ce que tu fais.' }); return; }
+      if (!libre()) { emit('toast', { texte: 'Pas maintenant. Termine d’abord ce que tu fais.' }); return; }
       if (vueExplore.menaceProche(9)) { emit('toast', { texte: 'Un mort est trop près.', type: 'alerte' }); return; }
       fin(); flow.cinematique(id, { distant: true });
     } }, 'Regarder'),
@@ -855,7 +855,7 @@ function spectateur(m) {
     return;
   }
   if (!spect) {
-    spect = el('aside', { class: 'coop-spect', 'aria-label': 'Récit du partenaire' }, el('header'), el('div', { class: 'coop-spect-t', id: 'coop-spect-texte', tabindex: '0', 'aria-label': 'Texte du récit' }), el('footer'));
+    spect = el('aside', { class: 'coop-spect', 'aria-label': 'Récit du coéquipier' }, el('header'), el('div', { class: 'coop-spect-t', id: 'coop-spect-texte', tabindex: '0', 'aria-label': 'Texte du récit' }), el('footer'));
     spect.querySelector('header').append(el('b', {}, `${nomPair || 'Ton coéquipier'} vit une scène`),
       el('button', { class: 'coop-spect-taille', type: 'button', 'aria-controls': 'coop-spect-texte', onclick: () => {
         if (spect.classList.contains('replie')) { spect.classList.remove('replie'); spect.classList.add('grand'); }

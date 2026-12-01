@@ -1,14 +1,15 @@
 # One More Day — Le nouveau début (proposition, 26 octobre 2026)
 
-> **Statut : validée par le propriétaire le 26 oct. 2026, et construite dans le jeu** (étapes 1 à 7). Une nouvelle partie
+> **Statut : validée par le propriétaire le 26 oct. 2026, et construite dans le jeu** (étapes 1 à 7), puis
+> **raccourcie le 1er déc. 2026** : le début tient en deux jours (§3, « Le jour 2 — Mathis a disparu »). Une nouvelle partie
 > commence dans le bois de la Barben et s’arrête, pour l’instant, à la porte du Refuge du Vieux-Vernègues, sur un écran
 > « À suivre » (fin provisoire `debut`) : le Refuge à Vernègues et la suite de l’histoire restent à reprendre (§5).
 > `docs/HISTOIRE.md` reste la bible pour tout ce qui vient après la porte.
 > Origine : retours du propriétaire du 26 oct. 2026 (`docs/RETOURS_JOUEUR.md` #55 à #62).
 >
 > **Où c’est dans le jeu** : niveaux `js/data/niveaux/bois_barben.js` et `vigie_barben.js` ; scènes
-> `js/data/histoire/scenes_debut.js` (préfixes `bb_`, `vig_`, `rv_`) ; quête `q_debut` ; missions `m_vivres` (étape
-> `deposer`) et `m_camp` (étape `construire`) ; déclencheurs en tête de `declencheurs.js` ; cinématique `ouverture`
+> `js/data/histoire/scenes_debut.js` (préfixes `bb_`, `vig_`, `rv_`) ; quête `q_debut` ; missions `m_fourgon`, `m_bois`,
+> `m_coin` (le premier soir) et `m_vigie` (le premier combat) ; déclencheurs en tête de `declencheurs.js` ; cinématique `ouverture`
 > (trois plans sur fond noir, sans vidéo) ; sentiers du pare-feu et des vignes dans `js/data/sentiers.js`.
 > **Les noms** : Thierry (le conducteur, plombier à Pélissanne), Martine (sa femme), Sandrine et son fils Mathis,
 > René (ancien guetteur de la vigie), Laura (étudiante à Aix, blessée à la jambe) ; Lucien Moutte, le dernier guetteur,
@@ -93,55 +94,58 @@ riens tirés au sort ; mission `m_fourgon`), **le bois mort** sur le tas (`m_boi
 bâche et un lit de feuilles (`m_coin`), puis **dormir**. L'horloge s'arrête à 19 h 45 (`temps.TENUE_DEBUT`) et l'on ne peut
 pas dormir avant la fin des objectifs. La première nuit dure jusqu'à 7 h, René veille, puis le temps redevient normal.
 
-### Étape 2 — Manger (jour 2)
+### Le jour 2 — Mathis a disparu (refonte du 1er déc. 2026, RETOURS_JOUEUR #76)
 
-Le vieux parle d’un mas en bas du vallon, avec des vignes que personne n’a vendangées et un potager. On y descend : c’est
-la première vraie exploration et le premier mort. On rapporte ce qu’on trouve dans **la caisse du camp**. L’étape se
-termine quand la caisse contient assez de nourriture, sans aucun bouton. Pensée : *« Ça ne tiendra pas plus de deux
-jours. »*
+Le propriétaire trouvait le début trop long : quatre jours avant la porte du Refuge, dont deux à remplir une caisse et à
+bâtir un camp. On garde le premier soir (l’abri de bâche et le lit de feuilles), et tout le reste tient dans la journée
+du lendemain. Les étapes « Manger » et « Construire le camp » (missions `m_vivres` et `m_camp`) n’existent plus. Le mas
+des Arnaud reste sur la carte, au bout du sentier, mais rien n’oblige plus à y descendre.
 
-### Étape 3 — Construire le camp (jour 2)
+**Le réveil (7 h, `bb_reveil`).** Sandrine appelle son fils à voix basse : la couverture de Mathis est vide et froide.
+René a trouvé ses traces de baskets dans le pare-feu ; la veille, le gamin lui a demandé trois fois si la radio de la
+vigie marchait encore, parce qu’il veut appeler son père. René a un mauvais genou, Thierry ne lâche pas son moteur, et
+Sandrine doit rester au cas où l’enfant redescendrait par le vallon : c’est toi qui montes. Elle te donne une bouteille
+d’eau et le pull de son fils (« Il est parti en tee-shirt »).
 
-Le conducteur ne trouve pas la panne ; on va rester. Avec le menu Construire et de vrais matériaux (des branches, la
-vieille bâche de la remise du mas, le fil de fer d’une clôture), tu creuses un **feu caché** dans un creux (la lumière attire les morts),
-tu tends **une ligne de boîtes de conserve** autour du camp et tu montes **un abri**. La nuit suivante, les boîtes
-sonnent pour la première fois.
+**Le pare-feu (`bb_pare_feu`).** Les traces quittent la piste au nord, un peu à l’est du fourgon ; Sandrine attend au
+pied du pare-feu. Y entrer propose de monter à la vigie (un court voyage).
 
-### Étape 4 — La hauteur (jour 3)
+**La vigie (`vig_arrivee`, mission `m_vigie`).** Un randonneur mort frappe du plat de la main à la porte de la tour, le
+dos tourné ; derrière la vitre de la cabine, le tee-shirt orange de Mathis. Une pelle est posée contre la citerne des
+pompiers. C’est le premier combat du jeu : un seul mort (aucun autre n’apparaît au hasard ici), qu’on peut prendre à
+revers. Sa mort déverrouille la porte (`vigie_libre`). Dans la cabine (`vig_mathis`), Mathis est assis sous la table du
+poste radio, le combiné dans les mains ; le poste ne capte rien, parce que le câble de l’antenne a été coupé net à
+hauteur d’homme. Par les vitres, on voit Salon qui fume et, au nord, un filet de fumée au-dessus des ruines du
+Vieux-Vernègues. On lui rend son pull, et il te suit jusqu’au camp : il change d’étage avec toi et te rejoint si tu le
+sèmes. Le poste peut s’essayer (`vig_radio`), le cahier du guetteur se lit.
 
-Le téléphone ne capte plus. Le vieux parle de la vigie des pompiers sur la crête, où il y a une radio. Tu y montes
-seul (ou à deux, en co-op) par le pare-feu, une longue marche. De là-haut, tu vois Salon qui fume au loin, la
-Touloubre, le château de la Barben, et vers le nord, sur sa colline, les ruines du Vieux-Vernègues, d’où monte un mince
-filet de fumée. La vigie est vide et la radio est morte. Il reste le cahier du guetteur, et rien d’autre.
+**Le retour (`bb_retour`, en fin de matinée).** Au bas du pare-feu, le fourgon a disparu, avec Thierry, Martine et
+Sandrine. René est assis sous son pin, du sang séché sur la joue : un mort l’a fait tomber, croit-il. Laura, fiévreuse,
+répète que « ce n’étaient pas des morts, ils parlaient ». Mathis s’assoit sur la couverture de sa mère. La caisse du
+groupe est restée, avec des biscuits et du thon, comme si on vous l’avait laissée. Le joueur attentif trouve ce qui
+cloche : le fil de René coupé net, les traces d’un deuxième véhicule sur la piste, deux sillons à côté de la couverture
+de Sandrine.
 
-### Étape 5 — Le retour (le soir du jour 3)
+**La radio (`bb_rene_apres`, puis `bb_radio`).** Quand on lui demande ce qu’on fait maintenant, René allume son
+transistor : « Ici le Refuge du Vieux-Vernègues… ». Le filet de fumée prend son sens. On part tout de suite, ou l’on
+prend d’abord quelques affaires ; René attend (`bb_rene_depart`), mais il veut arriver avant la nuit.
 
-Le fourgon a disparu, et la moitié du groupe avec lui : le conducteur, sa femme et la mère. Ceux qui restent :
-- **le fils**, caché dans un roncier parce que sa mère le lui a dit, et qui ne veut parler qu’à toi ;
-- **le vieux**, une plaie au front, qui croit qu’un mort l’a fait tomber ;
-- **la blessée**, fiévreuse, qui répète que « ce n’étaient pas des morts, ils parlaient ». Mais elle a de la fièvre :
-  est-ce qu’on peut la croire ? Et si c’était une morsure ?
+**La route de Vernègues (l’après-midi du jour 2).** Dix kilomètres à pied avec René, Laura et Mathis, sans carte. Trois
+rencontres fixes : le temple romain de Château-Bas (`rv_chateau_bas` : laisser Laura se reposer une heure, ou
+repartir), le village neuf plein de morts (`rv_village_neuf` : la grand-rue en silence, avec un combat, ou les vergers,
+une heure de plus), puis la porte.
 
-Le joueur doit hésiter entre une attaque des morts et un abandon. La caisse de nourriture est restée, comme si on vous
-l’avait laissée. Le joueur attentif trouve pourtant ce qui cloche : le fil des boîtes est **coupé net**, à la pince ;
-un mort, au bord du camp, a le crâne enfoncé, donc quelqu’un l’a tué ; et dans la terre, il y a les traces de pneus d’un
-**deuxième véhicule**. Il n’apprendra que plus tard qu’une secte dépouille les gens.
+**La porte du Refuge (19 h, `rv_porte_vernegues`).** On arrive au coucher du soleil : si l’on est en avance, l’effet
+`jusqua` avance l’horloge à 19 h. La lampe, « Montrez vos mains », Lucien qui reconnaît René, puis la jambe de Laura :
+jurer que c’est du barbelé, entrer sans elle, ou rester dehors avec elle. C’est le premier choix qui fait mal. Les trois
+mènent à l’écran « À suivre » (`fin_debut`).
 
-La nuit, le transistor du vieux capte une voix de jeune fille : *« Ici le Refuge du Vieux-Vernègues… »*. Le filet de
-fumée vu de la vigie prend son sens. On ne reverra jamais le conducteur.
+Une partie arrêtée au milieu de l’ancien début est ramenée au point équivalent du nouveau au chargement (`migrerDebut`,
+`js/core/state.js`). Encore au camp, le groupe au complet : on se recouche, et l’on se réveille à 7 h le matin où Mathis
+a disparu. Après l’attaque : on reprend au retour, au départ ou sur la route, sans rien perdre de ce qu’on porte.
 
-### Étape 6 — La route de Vernègues (jour 4)
-
-Une dizaine de kilomètres à pied, avec un enfant, un vieux qui boite et une blessée : la campagne, les vignes, le temple
-romain de Château-Bas au milieu d’un domaine, puis le village neuf de Vernègues, abandonné et plein de morts, qu’il
-faut traverser ou contourner avant de monter vers les ruines. Le trajet est guidé par ce qu’on a vu de la vigie et par
-le vieux, sans carte.
-
-### Étape 7 — La porte du Refuge
-
-Une scène courte : la lampe, « Montre tes mains », les bras qu’on retourne sous le faisceau. Personne ne demande d’où
-l’on vient. La vraie question est ailleurs : **la blessée**. Ils voient sa jambe. La faire entrer, la laisser dehors,
-rester dehors avec elle : c’est ici que se joue le premier choix qui fait mal.
+**L’aide « ? »** (RETOURS_JOUEUR #77) : à côté du petit panneau d’objectif, un « ? » explique en trois à cinq phrases
+comment s’y prendre pour l’étape en cours (`js/data/histoire/aides.js`), et, repliées, les bases du jeu.
 
 ## 4. Ce que le moteur et les lieux devront faire
 

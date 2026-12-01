@@ -39,6 +39,7 @@ import { rueeSim, etatRuee, lieuDansZone, typeActif } from '../game/ruees.js';
 import { lierPlan, chargerMemoire, sauverMemoire, basculerPlan, planOuvert, fermerPlan } from './plan_lieu.js';
 import { lierMissions, majMissions, guideMission, objetsVoulus, reperesMissions } from './missions_vue.js';
 import { animerPnj } from './pnj_vie.js';
+import { lierAide } from './aide_carte.js';
 import { lancerAction } from './interactions.js';
 import { fabriquer, dureeBarreMs } from '../game/crafting.js';
 import { lieuCalme } from '../game/missions.js';
@@ -252,6 +253,8 @@ export async function entrer({ lieuId, entree, arene = null, venantDe = null, po
   hud.guide.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); });
   hud.guide.addEventListener('click', () => { if (mod.panneaux) mod.panneaux.ouvrirPanneau('journal', { onglet: 'objectifs' }); });
   hud.plan.addEventListener('click', () => basculerPlanLieu());
+  // le « ? » à côté de l'objectif : comment s'y prendre, et les bases du jeu (js/explore/aide_carte.js)
+  lierAide(V, { pause, reprise, enPause: () => !!(V && V.enPause), overlay: () => flow.overlayOuvert() });
   V.cbt = creerCombatVue({
     canal: V.canal, j: () => V.j, zombies: () => V.zListe, message, sfx, sfxA, vib, inv: mod.inv, player: mod.player, survie: mod.survie, entrees: V.entrees,
     tactile: () => !!(V.entrees.etat.tactile || matchMedia('(pointer: coarse)').matches), pause: () => !V || V.enPause || V.occupe || !!G.player.agonie,

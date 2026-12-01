@@ -40,17 +40,18 @@ export function grilleToits(E) {
   toitsCache = { sig, g };
   return g;
 }
-const nomC = (c) => (defDe(c) || {}).nom || 'la construction';
-const le = (c) => { const n = nomC(c); return /^[AEIOUYÉÈ]/i.test(n) ? `l'${n.toLowerCase()}` : `${/^(Caisse|Palissade|Porte|Barricade|Clôture|Fosse|Table|Chaise|Torche|Alarme)/.test(n) ? 'la' : /^(Barbelés)/.test(n) ? 'les' : 'le'} ${n.toLowerCase()}`; };
+const nomC = (c) => { const n = (defDe(c) || {}).nom || 'Construction'; return /^Barricader /.test(n) ? 'Barricade de fenêtre' : n; };   // un nom, pas un verbe
+const le = (c) => { const n = nomC(c); return /^[AEIOUYÉÈ]/i.test(n) ? `l’${n.toLowerCase()}` : `${/^(Caisse|Palissade|Porte|Barricade|Clôture|Construction|Fosse|Table|Chaise|Torche|Alarme)/.test(n) ? 'la' : /^(Barbelés|Pieux)/.test(n) ? 'les' : 'le'} ${n.toLowerCase()}`; };
 const feuAllume = (c) => (defDe(c) || {}).feu && (c.feuJusqua || 0) > minutes();
 
 // ---------- Placement ----------
 export function demarrerPlacement(type) {
   if (!V || !CONSTRUCTIONS[type]) return;
-  if (V.arene) { message('Pas ici : tu es en pleine route.'); return; }
+  if (V.arene) { message('Tu es en pleine route : on ne construit pas ici.'); return; }
   V.placement = { type, rot: 0, x: 0, y: 0, ok: false, raison: '', cible: null };
   const tactile = V.entrees.etat.tactile || matchMedia('(pointer: coarse)').matches;
-  message(tactile ? `${CONSTRUCTIONS[type].nom} : touche l'endroit voulu, puis « Poser ».` : `${CONSTRUCTIONS[type].nom} : choisis l'endroit, clic pour bâtir (T tourne, Échap arrête).`, 4200);
+  const quoi = le({ type });
+  message(tactile ? `Touche l’endroit où tu veux ${quoi}, puis le bouton Poser.` : `Choisis où placer ${quoi}, puis clique pour bâtir. T fait tourner, Échap arrête.`, 5200);
 }
 // Tactile : un toucher sur la carte place le fantôme à cet endroit (il y reste même si tu bouges).
 export function viserPlacement(sx, sy) {
@@ -73,30 +74,46 @@ function verifier(P) {
   if (d.toit) {
     let dehors = 0;
     for (const [x, y] of casesConstruction(P.type, P.x, P.y, P.rot)) {
-      if (x < 0 || y < 0 || x * FIN >= E.w || y * FIN >= E.h) return 'hors de la carte';
+      if (x < 0 || y < 0 || x * FIN >= E.w || y * FIN >= E.h) return RAISON.hors;
       const sous = sousCases(E, x, y);
-      if (sous.some(i => occ.has(i))) return 'il y a déjà un toit';
+      if (sous.some(i => occ.has(i))) return 'Il y a déjà un toit ici.';
       if (sous.some(i => { const pi = E.piece[i], Pc = pi >= 0 ? V.niveau.pieces[pi] : null; return Pc ? Pc.exterieur : V.niveau.exterieur; })) dehors++;
     }
-    if (!dehors) return 'déjà à l\'abri ici';
+    if (!dehors) return 'Cet endroit est déjà à l’abri.';
     const [w, h] = tailleConstruction(P.type, P.rot);
-    if (Math.hypot(P.x + w / 2 - V.j.x, P.y + h / 2 - V.j.y) > 3.2) return 'trop loin : approche-toi';
+    if (Math.hypot(P.x + w / 2 - V.j.x, P.y + h / 2 - V.j.y) > 3.2) return RAISON.loin;
     return '';
   }
   for (const [x, y] of casesConstruction(P.type, P.x, P.y, P.rot)) {
-    if (x < 0 || y < 0 || x * FIN >= E.w || y * FIN >= E.h) return 'hors de la carte';
+    if (x < 0 || y < 0 || x * FIN >= E.w || y * FIN >= E.h) return RAISON.hors;
     const sous = sousCases(E, x, y);       // les petites cases de l'unité (grille fine)
-    if (sous.some(i => occ.has(i))) return 'déjà construit';
-    if (d.pose === 'fenetre') { if (!sous.some(i => E.code[i] === K.FENETRE)) return 'il faut une fenêtre'; continue; }
-    if (sous.some(i => E.code[i] !== K.SOL || bl[i])) return 'pas la place';
+    if (sous.some(i => occ.has(i))) return RAISON.occupe;
+    if (d.pose === 'fenetre') { if (!sous.some(i => E.code[i] === K.FENETRE)) return RAISON.fenetre; continue; }
+    if (sous.some(i => E.code[i] !== K.SOL || bl[i])) return 'Il n’y a pas la place ici.';
     if (d.bloque) {
-      if (Math.hypot(V.j.x - x - 0.5, V.j.y - y - 0.5) < 0.8) return 'tu es dessus';
-      for (const z of V.zListe) if (z.etage === E.id && Math.hypot(z.x - x - 0.5, z.y - y - 0.5) < 0.8) return 'quelqu\'un est là';
+      if (Math.hypot(V.j.x - x - 0.5, V.j.y - y - 0.5) < 0.8) return 'Tu es dessus. Recule d’un pas.';
+      for (const z of V.zListe) if (z.etage === E.id && Math.hypot(z.x - x - 0.5, z.y - y - 0.5) < 0.8) return RAISON.quelqu_un;
     }
   }
   const [w, h] = tailleConstruction(P.type, P.rot);
-  if (Math.hypot(P.x + w / 2 - V.j.x, P.y + h / 2 - V.j.y) > 3.2) return 'trop loin : approche-toi';
+  if (Math.hypot(P.x + w / 2 - V.j.x, P.y + h / 2 - V.j.y) > 3.2) return RAISON.loin;
   return '';
+}
+// Pourquoi on ne peut pas poser là : une phrase entière, avec ce qu'il faut faire quand on peut le dire (RETOURS_JOUEUR P9).
+const PORTEE_POSE = 2.4;   // à quelle distance de soi on vise au plus (la pose est acceptée jusqu'à 3,2 : la grille arrondit)
+const RAISON = {
+  hors: 'C’est hors de la carte.', loin: 'C’est trop loin. Approche-toi.', occupe: 'Il y a déjà quelque chose de construit ici.',
+  fenetre: 'Il faut viser une fenêtre.', quelqu_un: 'Quelqu’un est là.',
+};
+// Ce qui manque encore pour bâtir, dit en une phrase (le panneau, lui, garde sa forme courte « Branche : 1/4 »).
+function phraseManque(e) {
+  const x = e.ingredients.find(i => !i.ok);
+  if (x) return `Il te manque : ${x.nom.toLowerCase()}, ${x.a} sur ${x.faut}.`;
+  const o = e.outils.find(i => !i.ok);
+  if (o) return `Il te faut ${o.nom.charAt(0).toLowerCase() + o.nom.slice(1)}.`;
+  const c = e.competences.find(i => !i.ok);
+  if (c) return `Il te faut ${c.nom} au niveau ${c.faut}.`;
+  return 'Il te manque quelque chose.';
 }
 function majPlacement() {
   const P = V.placement, I = V.entrees.etat, j = V.j;
@@ -105,10 +122,13 @@ function majPlacement() {
   if (P.cible) { cx = P.cible.x; cy = P.cible.y; }
   else if (I.viseeSouris && !I.tactile) { const m = V.rendu.ecranVersMonde(I.sx, I.sy); cx = m.x; cy = m.y; }
   else { cx = j.x + Math.cos(j.dir) * 1.6; cy = j.y + Math.sin(j.dir) * 1.6; }
+  // on vise trop loin : le chantier reste à bout de bras, dans la direction visée (plutôt qu'un refus « trop loin »)
+  const dv = Math.hypot(cx - j.x, cy - j.y);
+  if (dv > PORTEE_POSE) { cx = j.x + (cx - j.x) / dv * PORTEE_POSE; cy = j.y + (cy - j.y) / dv * PORTEE_POSE; }
   P.x = Math.floor(cx - w / 2 + 0.5); P.y = Math.floor(cy - h / 2 + 0.5);
   P.raison = verifier(P);
   const e = cons.etatConstruction(P.type);
-  if (!P.raison && !e.faisable) P.raison = e.manques[0] || 'il manque quelque chose';
+  if (!P.raison && !e.faisable) P.raison = phraseManque(e);
   P.ok = !P.raison;
   P.w = w; P.h = h;
 }
@@ -117,7 +137,7 @@ export function poserPlacement() {
   const P = V && V.placement; if (!P || V.action) return false;
   if (transfertEnCours()) return true; // le chantier attend encore la confirmation de ses matériaux ou de sa pose
   majPlacement();
-  if (!P.ok) { message(`Impossible : ${P.raison}.`, 1800); sfx('clic'); return true; }
+  if (!P.ok) { message(P.raison, 2400); sfx('clic'); return true; }
   const d = CONSTRUCTIONS[P.type], o = { type: P.type, etage: V.E.id, x: P.x, y: P.y, rot: P.rot };
   const chantier = { type: P.type, dessin: d.dessin, x: P.x, y: P.y, w: P.w, h: P.h, etage: V.E.id };
   P.cible = null;
@@ -128,12 +148,13 @@ export function poserPlacement() {
     const r = V === v && await v.canal.construire({ ...o, minutes: minutes() }, paiement.pris);
     if (!r || !r.ok) {
       if (r && r.attente) return; // le reçu de l'hôte décidera au retour : rembourser maintenant pourrait dupliquer les matériaux
-      cons.rendreMateriaux(paiement.pris); message(`Impossible : ${{ occupe: 'la place est prise', quelqu_un: 'quelqu\'un est dessus', fenetre: 'il faut une fenêtre', hors: 'hors de la carte' }[r && r.raison] || 'ça ne tient pas là'}.`); return;
+      cons.rendreMateriaux(paiement.pris); message(RAISON[r && r.raison] || 'Ça ne tient pas à cet endroit.'); return;
     }
     cons.confirmerConstruction(o.type);
     sfx('porte_coup', { volume: 0.5 });
-    message(`${d.nom} : fait.`, 1600);
-    if (V && V.placement && !cons.etatConstruction(o.type).faisable) { V.placement = null; message(`${d.nom} : fait. Plus assez de matériaux pour un autre.`, 2600); }
+    const fini = `Tu as fini ${le({ type: o.type })}.`;
+    message(fini, 1800);
+    if (V && V.placement && !cons.etatConstruction(o.type).faisable) { V.placement = null; message(`${fini} Tu n’as plus de quoi recommencer.`, 2800); }
   }, d.outils && d.outils.includes('marteler') ? 7 : 3, d.outils && d.outils.includes('marteler') ? 'clouer' : null);
   // le chantier se remplit ; au-dessus de la tête, l'anneau qui tourne ; les mains au travail (le marteau, s'il en faut un)
   if (V.action) Object.assign(V.action, { chantier, anneau: true, geste: d.outils && d.outils.includes('marteler') ? 'marteler' : 'fabriquer', outil: d.outils && d.outils.includes('marteler') ? 'marteau' : null });
@@ -262,7 +283,9 @@ export function ciblesConstruction(proposer) {
     const cx = Math.max(c.x, Math.min(c.x + w, j.x)), cy = Math.max(c.y, Math.min(c.y + h, j.y));
     const d = Math.hypot(cx - j.x, cy - j.y);
     if (d > R) continue;
-    proposer({ type: 'construction', c, etage: c.etage, x0: c.x, y0: c.y, x1: c.x + w, y1: c.y + h, cx: c.x + w / 2, cy: c.y + h / 2 }, d, 0.05);
+    // un toit, un mur : rien à faire dessus (E ne ferait que dire son nom). Sous le toit, c'est le lit qui doit passer
+    // sur E, pas le toit qui le couvre : ces constructions-là ne passent qu'en dernier (le menu des actions les garde).
+    proposer({ type: 'construction', c, etage: c.etage, x0: c.x, y0: c.y, x1: c.x + w, y1: c.y + h, cx: c.x + w / 2, cy: c.y + h / 2 }, d, constructionActive(c) ? 0.05 : -3);
   }
 }
 // Eau de pluie tombée depuis le dernier passage (météo déterministe : on rejoue les demi-heures).
@@ -323,7 +346,7 @@ export async function agirConstruction(c) {
       const gain = Math.round(bois[1] * (d.feu.bois / 60));
       const fin = Math.max(minutes(), c.feuJusqua || 0) + gain;
       const r = await C.agirConstruction(c.uid, 'maj', { feuJusqua: Math.min(fin, minutes() + 8 * 60) });
-      if (r && r.ok) { mod.inv.removeItem(bois[0], 1); sfx(sonFeu); message(`Le feu reprend (${mod.inv.nomObjet(bois[0]).toLowerCase()}).`); }
+      if (r && r.ok) { const nomBois = mod.inv.nomObjet(bois[0]).toLowerCase(); mod.inv.removeItem(bois[0], 1); sfx(sonFeu); message(`Tu ajoutes du bois : ${nomBois}. Le feu reprend.`); }
     });
   }
   if (d.eau) {
@@ -350,7 +373,7 @@ export async function agirConstruction(c) {
   if (d.potager) {
     if (c.plante == null) {
       if (compter('graines') < 1) { message('Il faut un sachet de graines.'); return; }
-      return lancerAction('Planter…', 2500, c.x + 1, c.y + 1, async () => { const r = await C.agirConstruction(c.uid, 'maj', { plante: minutes() }); if (r && r.ok) { mod.inv.removeItem('graines', 1); message('Semé. Dans trois jours, de quoi manger.'); } });
+      return lancerAction('Planter…', 2500, c.x + 1, c.y + 1, async () => { const r = await C.agirConstruction(c.uid, 'maj', { plante: minutes() }); if (r && r.ok) { mod.inv.removeItem('graines', 1); message('C’est semé. Dans trois jours, tu pourras récolter.'); } });
     }
     if (pousse(c) < 1) { message(`Pas encore. Encore ${Math.ceil((d.potager.jours * 1440 - (minutes() - c.plante)) / 60)} h.`); return; }
     return lancerAction('Récolter…', 2500, c.x + 1, c.y + 1, async () => {

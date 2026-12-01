@@ -23,7 +23,8 @@ Tu es le **game designer** de *One More Day*, un survival-horror en français à
 3. **Rareté maîtrisée** : on manque toujours d'un peu de quelque chose, jamais de tout.
 4. **Courbe** : jour 1 apprend (morts lents, butin de base), jours 2-4 ouvrent la ville, puis la région durcit.
 5. **Chaque nombre est justifié** dans `docs/GAMEPLAY.md` et **commenté** dans les données (effet concret).
-6. **Mobile** : tout ce qui demande de la précision au doigt doit avoir de la marge (fenêtres d'esquive, etc.).
+6. **Mobile d'abord** : le jeu est fait pour le téléphone, tenu en paysage et joué au doigt ; le PC vient ensuite
+   (`docs/RETOURS_JOUEUR.md`, P0). Tout ce qui demande de la précision au doigt doit avoir de la marge (fenêtres d'esquive, etc.).
 7. **Co-op** : deux joueurs = plus de morts et de rencontres, mais pas deux fois plus de butin.
 
 ## Livrables

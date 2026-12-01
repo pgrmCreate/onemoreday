@@ -4,6 +4,10 @@
 // Les objets de l'histoire qui se consomment (antibio_veto, jerrican_gasoil, foulard_mouille, masque_gaz, filtre_gaz, pain)
 // sont dans items.js et clothing.js.
 export const OBJETS_QUETE = {
+  // ─── Le début (docs/HISTOIRE_DEBUT_V3.md) : Sandrine te le met dans les mains quand tu pars chercher son fils ───
+  pull_mathis: { nom: 'Le pull de Mathis', type: 'quete', poids: 0.3, espace: 0,
+    desc: 'Un pull d’enfant en laine rouge, taille dix ans, roulé en boule. Dans le col, quelqu’un a cousu une étiquette à la main : MATHIS R. Il sent la lessive et le feu de bois.' },
+
   // ─── L'histoire (docs/HISTOIRE.md) ───
   enveloppe_helene: { nom: 'L’enveloppe d’Hélène', type: 'quete', poids: 0.02, espace: 0,
     desc: 'Une enveloppe blanche, épaisse, sur laquelle Hélène a écrit de sa petite écriture droite : À N’OUVRIR QUE SI LE REFUGE TOMBE. Dedans, on sent deux feuilles pliées en trois. Le jour où tu l’ouvres, elle reste dans ton sac, et la lettre aussi.' },

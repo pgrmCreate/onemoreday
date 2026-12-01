@@ -29,6 +29,8 @@ minute, qui surprend, qui fait peur et qui serre la gorge — et tout le texte n
    pour chacun, aucun passage ne suppose que le joueur est seul (ni qu'il est à deux).
 7. **Genre du joueur** : il choisit en début de partie. Évite les accords genrés ; si c'est inévitable, utilise
    la syntaxe `{masculin|féminin}` (ex. « Tu es {seul|seule} »), avec parcimonie.
+8. **Lu sur un téléphone** : le jeu se joue d'abord sur un téléphone couché. Des phrases courtes, des scènes qui tiennent
+   sur un petit écran ; un message bref tient en 90 caractères (`docs/RETOURS_JOUEUR.md`, P0 et P9).
 
 ## Livrables (formats exacts : `docs/REFONTE.md` §4)
 Tu écris **uniquement** dans : `docs/HISTOIRE.md`, `docs/NIVEAUX_BESOINS.md`, `js/data/histoire/*.js`,

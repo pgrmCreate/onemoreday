@@ -31,5 +31,5 @@ export function principale() {
 export function objectifCourant() {
   const id = principale(); if (!id) return null;
   const q = G.world.quetes[id]; const e = QUETES[id].etapes[q.etape];
-  return e ? { quete: id, titre: QUETES[id].titre, etape: q.etape, objectif: e.objectif, lieu: e.lieu || null } : null;
+  return e ? { quete: id, titre: QUETES[id].titre, etape: q.etape, objectif: e.objectif, court: e.court || null, lieu: e.lieu || null } : null;
 }

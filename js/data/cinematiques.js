@@ -48,7 +48,7 @@ export const CINEMATIQUES = {
       texte: 'Tu arrives au pied des remparts quand le soleil se couche. En haut, une lampe s’allume et son faisceau se braque sur toi.' },
     { clip: 'intro_5', decor: 'mains_levees', camera: { de: { x: 0.5, zoom: 1.05 }, vers: { x: 0.5, zoom: 1.15 } }, duree: 8000,
       effets: ['grain', 'lueur_lampe'], anim: [],
-      texte: '« Stop ! Montre tes mains ! » Tu lèves les mains dans le faisceau, puis tu tournes lentement tes avant-bras pour qu’il voie bien qu’il n’y a pas de morsure.', attendre: true },
+      texte: '« Stop ! Montre tes mains ! » Tu lèves les mains dans le faisceau et tu tournes les avant-bras, pour qu’il voie bien qu’il n’y a pas de morsure.', attendre: true },
     { clip: 'intro_6', decor: 'noir', camera: { de: { x: 0.5, zoom: 1.0 }, vers: { x: 0.5, zoom: 1.0 } }, duree: 4000,
       effets: ['fondu_noir'], anim: [], titre: 'One More Day', texte: '', attendre: true },
   ] },
@@ -60,7 +60,7 @@ export const CINEMATIQUES = {
       texte: 'Le grondement arrive avant les avions. Deux ombres passent si bas au-dessus de la Crau que les herbes se couchent.' },
     { clip: 'frappe_2', decor: 'triage_feu', camera: { de: { x: 0.45, zoom: 1.05 }, vers: { x: 0.55, zoom: 1.25 } }, duree: 9000,
       effets: ['grain', 'secousse', 'fumee'], anim: [],
-      texte: 'Sur la gare de triage, les explosions s’enchaînent, puis une boule de feu monte au-dessus des trains. Et sous la fumée noire, quelque chose de jaune se met à rouler au ras du sol, sans monter.' },
+      texte: 'Sur la gare de triage, les explosions s’enchaînent, et une boule de feu monte au-dessus des trains. Sous la fumée noire, quelque chose de jaune se met à rouler au ras du sol, sans monter.' },
     { clip: 'frappe_3', decor: 'mains_enveloppe', camera: { de: { x: 0.5, zoom: 1.0 }, vers: { x: 0.5, zoom: 1.1 } }, duree: 7000,
       effets: ['grain'], anim: [],
       texte: 'Dans ta poche, l’enveloppe d’Hélène pèse soudain très lourd : « À n’ouvrir que si le Refuge tombe. »', attendre: true },
@@ -76,7 +76,7 @@ export const CINEMATIQUES = {
       texte: 'Dans le clocher de Notre-Dame, Fernand pend de tout son poids à la corde, et la cloche se met à sonner.' },
     { clip: 'chute_3', decor: 'refuge_nuit', camera: { de: { x: 0.6, zoom: 1.15 }, vers: { x: 0.4, zoom: 1.05 } }, duree: 7500,
       effets: ['grain', 'braises'], anim: [],
-      texte: 'Dans la rue, toutes les têtes se tournent vers l’église, et les morts s’y dirigent, tous ensemble, vers le bruit.', attendre: true },
+      texte: 'Dans la rue, toutes les têtes se tournent vers l’église, et les morts se mettent en marche, tous ensemble, vers le bruit.', attendre: true },
   ] },
 
   // ─────────── Acte IV : la brume ───────────
@@ -89,7 +89,7 @@ export const CINEMATIQUES = {
       texte: 'Elle coule entre les platanes du parc. Et dedans, sans un bruit, quelqu’un marche.' },
     { clip: 'brume_3', decor: 'mains_foulard', camera: { de: { x: 0.5, zoom: 1.0 }, vers: { x: 0.5, zoom: 1.08 } }, duree: 6500,
       effets: ['grain', 'vignette_pulse'], anim: [],
-      texte: 'Tu plaques le foulard mouillé sur ta bouche. Tes yeux te brûlent et se mettent à pleurer. Il faut gagner les hauteurs.', attendre: true },
+      texte: 'Tu plaques le foulard mouillé sur ta bouche, mais tes yeux te brûlent et se mettent à pleurer. Il faut gagner les hauteurs.', attendre: true },
   ] },
 
   // ─────────── Acte IV → V : la mer jaune ───────────
@@ -122,7 +122,7 @@ export const CINEMATIQUES = {
       texte: 'Les planches du pont résonnent sous tes pas. Derrière toi, le pays salonais reste de l’autre côté de l’eau.' },
     { clip: 'fin_pont_2', decor: 'camp_refugies', camera: { de: { x: 0.2, zoom: 1.15 }, vers: { x: 0.6, zoom: 1.1 } }, duree: 9000,
       effets: ['grain'], anim: [],
-      texte: 'Il y a des tentes, de la soupe chaude et des listes de noms qu’on lit à voix haute. Il y a un lendemain, et puis un autre.', attendre: true },
+      texte: 'Sous les tentes, on sert de la soupe chaude et on lit des listes de noms à voix haute. Il y a un lendemain, et puis un autre.', attendre: true },
   ] },
   fin_place: { musique: 'sombre', plans: [
     { clip: 'fin_place_1', decor: 'durance_pont', camera: { de: { x: 0.6, zoom: 1.2 }, vers: { x: 0.4, zoom: 1.05 } }, duree: 8500,
@@ -138,6 +138,6 @@ export const CINEMATIQUES = {
       texte: 'La radio ne dit plus rien. Sous les collines, la brume est de plus en plus pâle, et le pays reste à ceux qui y vivent encore.' },
     { clip: 'fin_place_2', decor: 'mains_feu', camera: { de: { x: 0.5, zoom: 1.0 }, vers: { x: 0.5, zoom: 1.1 } }, duree: 8000,
       effets: ['grain'], anim: [],
-      texte: 'Tu rallumes le feu. Demain, il faudra de l’eau, du bois, et un endroit où dormir. Encore un jour.', attendre: true },
+      texte: 'Tu rallumes le feu. Demain, il faudra de l’eau, du bois et un endroit où dormir. Encore un jour.', attendre: true },
   ] },
 };

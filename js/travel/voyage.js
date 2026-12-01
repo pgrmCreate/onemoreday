@@ -130,7 +130,7 @@ function majBandeau(force) {
   // sans carte, on ne mesure rien : on sent seulement qu'on avance
   const f = V.iti.metres ? V.d / V.iti.metres : 1;
   const txt = V.aveugle ? (f < 0.25 ? 'tu viens de partir' : f < 0.75 ? 'tu es en chemin' : 'tu dois approcher')
-    : `il te reste ${fmtDistance(reste)} — ~${fmtDuree(Math.max(1, reste / V.v))}`;
+    : `il te reste ${fmtDistance(reste)}, environ ${fmtDuree(Math.max(1, reste / V.v))}`;
   if (force || txt !== V.dernierTexte) { V.reste.textContent = txt; V.dernierTexte = txt; }
   V.barre.style.width = (100 * V.d / Math.max(1, V.iti.metres)).toFixed(1) + '%';
 }
@@ -227,7 +227,7 @@ export function detour(m) {
   V.iti = allonger(V.iti, m, V.d);
   decalerApres(V.rencontres, V.d, m, avant);
   majBandeau(true);
-  flow.toast(`Détour : +${fmtDistance(m)}`);
+  flow.toast(`Tu fais un détour de ${fmtDistance(m)}.`);
 }
 
 // ---------------------------------------------------------------- rencontres
@@ -310,7 +310,7 @@ async function fenetreButin(def, r) {
     items = m.tirerButinTable(b.table, b.n || 1, rng, { jour: V.ctx.jour, coop: V.ctx.coop });
   } catch (e) { console.warn('[voyage] butin', e); }
   if (!V) return;
-  const liste = el('ul', { class: 'v-butin' }, ...(items.length ? items.map(it => el('li', {}, `${(objet(it.id) || {}).nom || it.id}${it.qty > 1 ? ' ×' + it.qty : ''}`)) : [el('li', { class: 'vide' }, 'Rien qui vaille la peine.')]));
+  const liste = el('ul', { class: 'v-butin' }, ...(items.length ? items.map(it => el('li', {}, `${(objet(it.id) || {}).nom || it.id}${it.qty > 1 ? ' ×' + it.qty : ''}`)) : [el('li', { class: 'vide' }, 'Tu ne trouves rien qui vaille la peine.')]));
   const choix = await carteEvenement({ ...def, type: 'butin' }, items.length ? [{ label: 'Tout prendre', principal: true, valeur: 'prendre' }, { label: 'Laisser', valeur: 'laisser' }] : [{ label: 'Continuer' }], { contenu: liste });
   if (choix === 'prendre') await prendre(items);
   if (def.effets) await effets(def.effets);

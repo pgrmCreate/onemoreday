@@ -40,16 +40,16 @@
 
 export const MISSIONS = {
 
-  // ═══════════════ LE DÉBUT : le bois de la Barben (docs/HISTOIRE_DEBUT_V3.md, scènes bb_matin et bb_camp) ═══════════════
+  // ═══════════════ LE DÉBUT : le bois de la Barben (docs/HISTOIRE_DEBUT_V3.md) ═══════════════
   // le premier soir, c'est un didacticiel : le fourgon, le tas de bois, un coin pour la nuit, dormir (quête q_debut). L'horloge
   // reste arrêtée à la tombée du jour et l'on ne peut pas dormir avant la fin (js/core/clock.js, js/game/sommeil.js).
-  // Acceptée au début de la partie (js/main.js).
+  // Acceptée au début de la partie (js/main.js). L'aide « ? » de chaque étape : js/data/histoire/aides.js.
   m_fourgon: {
     titre: 'L’arrière du fourgon',
-    resume: 'Le fourgon ne repart pas ce soir. À l’arrière, il reste un sac et une bâche : il faut que je les prenne avant de faire quoi que ce soit d’autre.',
+    resume: 'Le fourgon ne repartira pas ce soir. À l’arrière, il reste un sac et une bâche : je les prends avant de faire quoi que ce soit d’autre.',
     etapes: [
       { type: 'prendre', lieu: 'bois_barben', marqueur: 'fourgon', ids: ['sac_a_dos', 'bache_plastique'], texte: 'Fouiller l’arrière du fourgon et prendre le sac et la bâche',
-        penseeFaite: 'Un sac et une bâche. C’est mieux que rien. Je vais pouvoir aider.' },
+        penseeFaite: 'Un sac et une bâche. C’est mieux que rien.' },
     ],
     fin: {
       effets: { quete: ['q_debut', 'bois'], mission: ['accepter', 'm_bois'], journal: 'À l’arrière du fourgon, j’ai trouvé un sac d’écolier et une bâche.' },
@@ -58,7 +58,7 @@ export const MISSIONS = {
   // René veut du bois mort sur le tas, près du creux (pas de feu ce soir, mais demain on en aura besoin).
   m_bois: {
     titre: 'Le tas de bois',
-    resume: 'René m’a demandé de ramasser du bois mort et de le poser sur le tas, près du creux, avant qu’il fasse nuit. Pas de feu ce soir, la lumière se voit de loin, mais demain on en aura besoin.',
+    resume: 'René m’a demandé de ramasser du bois mort et de le poser sur le tas, près du creux, avant qu’il fasse nuit. On n’allumera rien ce soir, la lumière se voit de loin, mais demain on en aura besoin.',
     etapes: [
       { type: 'deposer', lieu: 'bois_barben', marqueur: 'tas_bois', objets: { ids: ['branche', 'brindilles', 'buche'], n: 5 }, texte: 'Poser du bois mort sur le tas, près du creux',
         libelle: 'Poser du bois sur le tas',
@@ -71,7 +71,7 @@ export const MISSIONS = {
   // un petit campement : la bâche tendue sur quatre branches, et de quoi ne pas dormir par terre
   m_coin: {
     titre: 'Un coin pour la nuit',
-    resume: 'Il va faire nuit, et nous dormirons ici. Il me faut un toit, même une simple bâche tendue sur des branches, et un lit de feuilles dessous, pour ne pas coucher sur la terre.',
+    resume: 'Il va faire nuit, et nous dormirons ici. Il me faut un toit, même une bâche tendue sur des branches, et un lit de feuilles dessous pour ne pas coucher sur la terre.',
     etapes: [
       { type: 'construire', lieu: 'bois_barben', texte: 'Monter ton coin pour la nuit',
         besoins: [
@@ -84,34 +84,17 @@ export const MISSIONS = {
       effets: { flag: 'coin_fait', quete: ['q_debut', 'dormir'], journal: 'Je me suis monté un coin pour la nuit : une bâche tendue sur des branches, et des feuilles par terre.' },
     },
   },
-  m_vivres: {
-    titre: 'La caisse du camp',
-    resume: 'Il ne reste presque rien à manger pour nous sept. Je dois rapporter du mas du vallon de quoi tenir quelques jours, et le ranger dans la caisse du camp, près du fourgon.',
+  // Le jour 2, à la vigie : Mathis s'est enfermé dans la tour, un mort frappe à la porte. C'est le premier combat du jeu
+  // (scène vig_arrivee). La porte ne s'ouvre qu'une fois le mort tombé (drapeau vigie_libre, posé par sa mort : plan de la
+  // vigie) ; entrer dans la cabine joue la scène des retrouvailles (vig_mathis).
+  m_vigie: {
+    titre: 'La vigie',
+    resume: 'Mathis s’est enfermé dans la vigie, et un mort frappe à la porte. Il faut que je m’en débarrasse avant de pouvoir monter le chercher.',
     etapes: [
-      { type: 'deposer', lieu: 'bois_barben', marqueur: 'caisse_camp', points: 90, texte: 'Ranger de quoi manger dans la caisse du camp',
-        libelle: 'Ranger à manger dans la caisse du camp',
-        penseeFaite: 'Ça ne tiendra pas plus de deux jours.' },
+      { type: 'eliminer', lieu: 'vigie_barben', texte: 'Tuer le mort qui frappe à la porte de la vigie',
+        penseeFaite: 'Il ne bouge plus. Mathis est là-haut.' },
+      { type: 'atteindre', lieu: 'vigie_barben', piece: 'La cabine du guetteur', texte: 'Entrer dans la tour et monter dans la cabine' },
     ],
-    fin: {   // le récit de la fin (Martine qui compte) ouvre la scène suivante, bb_camp : l'ordre reste juste
-      effets: { flag: 'vivres_faits', journal: 'J’ai rapporté du mas de quoi tenir deux ou trois jours, et je l’ai rangé dans la caisse du camp. Aujourd’hui, tout le monde a mangé.' },
-    },
-  },
-  m_camp: {
-    titre: 'Le camp',
-    resume: 'Le fourgon ne repartira pas. René veut un vrai camp : un feu dans le creux, sous les pins, qu’on ne voie pas de la piste, une ligne de boîtes de conserve sur un fil tout autour, et un abri de branches et de bâche pour Laura.',
-    etapes: [
-      { type: 'construire', lieu: 'bois_barben', texte: 'Monter le camp',
-        besoins: [
-          { types: ['feu_branches', 'feu_camp', 'four_pierre'], nom: 'un feu' },
-          { types: ['alarme_conserves'], n: 2, nom: 'la ligne de boîtes' },
-          { types: ['abri_branches'], nom: 'l’abri' },
-        ],
-        penseeFaite: 'Ça ne tiendrait pas contre grand-chose. Mais on les entendra venir.' },
-    ],
-    fin: {
-      texte: 'Ça ne ressemble pas à grand-chose, mais c’est un camp. Laura s’est glissée sous l’abri, et Mathis s’est assis contre sa mère, à côté du feu qui ne fait presque pas de lumière. Sandrine lui caresse les cheveux sans y penser.\n\nThierry, lui, reste assis à l’écart sur le marchepied du fourgon, les yeux sur la piste. Il ne mange pas, et il ne parle à personne.',
-      effets: { flag: 'camp_monte', quete: ['q_debut', 'nuit'], journal: 'Le camp est monté : un feu dans le creux, une ligne de boîtes autour, et l’abri pour Laura. Thierry ne parle plus à personne.' },
-    },
   },
 
   // ═══════════════ LES MISSIONS DE L'HISTOIRE (sans offre : acceptées par une scène, docs/HISTOIRE.md §6) ═══════════════

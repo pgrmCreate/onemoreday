@@ -108,7 +108,7 @@ function construireBarre() {
     el('div', { class: 'carte-infos' }, E.horloge, E.ici),
     el('button', { class: 'carte-btn carte-rester', onclick: () => flow.explorer(E.depuis) }, 'Rester ici'),
   );
-  E.ici.textContent = l ? 'Tu es à : ' + (l.court || l.nom) : '';
+  E.ici.textContent = l ? 'Tu es ici : ' + (l.court || l.nom) : '';
   const zoom = el('div', { class: 'carte-zoom' },
     el('button', { class: 'carte-btn rond', 'aria-label': 'Zoomer', onclick: () => E.F && E.F.vue.zoomer(0.6) }, '+'),
     el('button', { class: 'carte-btn rond', 'aria-label': 'Dézoomer', onclick: () => E.F && E.F.vue.zoomer(1.6) }, '−'),
@@ -259,7 +259,7 @@ function ouvrirFiche(id) {
   E.fInfos = E.fChemins = E.fJumelles = E.fPartir = E.fAttendre = null;
   if (!planifiable) {
     // sans la carte qui couvre ce trajet, la feuille n'est qu'un souvenir : on ne choisit pas sa route dessus
-    fiche.append(el('p', { class: 'f-ici' }, 'Tu n’as pas sur toi de carte qui couvre ce trajet : tu ne sais pas comment y aller d’ici. Sans carte, on part à pied depuis la sortie d’un lieu.'));
+    fiche.append(el('p', { class: 'f-ici' }, 'Tu n’as sur toi aucune carte qui couvre ce trajet : tu ne sais pas comment y aller d’ici. Sans carte, tu peux partir à pied depuis la sortie d’un lieu.'));
   } else if (ici) {
     fiche.append(el('p', { class: 'f-ici' }, 'Tu es ici.'),
       el('div', { class: 'f-actions' }, el('button', { class: 'carte-btn principal', onclick: () => flow.explorer(id) }, 'Rester ici')));
@@ -320,7 +320,7 @@ function majFiche(cadrer = false) {
     } });
     cb.checked = plan.guetteur;
     E.fChemins.append(el('label', { for: 'chemins-guetteur' }, cb, 'Suivre les chemins du guetteur'),
-      el('p', {}, `Les passages notés dans son cahier : +${fmtDistance(plan.supplementGuetteur)}, ≈ +${fmtDuree(plan.supplementGuetteur / v.mParMin)}. Moins de rencontres imprévues, sans garantie de sécurité.`));
+      el('p', {}, `Les passages notés dans son cahier rallongent de ${fmtDistance(plan.supplementGuetteur)}, environ ${fmtDuree(plan.supplementGuetteur / v.mParMin)}. Moins de rencontres imprévues, sans garantie de sécurité.`));
   }
   // Jumelles : le repère vient du même tirage que le départ, après les détours du cahier.
   E.fJumelles.innerHTML = '';
@@ -332,8 +332,8 @@ function majFiche(cadrer = false) {
       const m = REGLAGES.voyage.DETOUR_REPERE_M[iti.echelle] || 250;
       const cb = el('input', { type: 'checkbox', onchange: (e) => { E.contourner = e.target.checked; majFiche(); E.fJumelles.querySelector('input')?.focus(); } });
       if (E.contourner) cb.checked = true;
-      E.fJumelles.append(el('p', {}, `Aux jumelles : ça bouge à ${fmtDistance(h.d)} d’ici.`), el('label', {}, cb, ` Contourner (+${fmtDistance(m)})`));
-    } else E.fJumelles.append(el('p', {}, 'Aux jumelles : rien de visible sur le trajet.'));
+      E.fJumelles.append(el('p', {}, `Aux jumelles, ça bouge à ${fmtDistance(h.d)} d’ici.`), el('label', {}, cb, ` Contourner (+${fmtDistance(m)})`));
+    } else E.fJumelles.append(el('p', {}, 'Aux jumelles, tu ne vois rien bouger sur le trajet.'));
   }
   dessinerTrajet(cadrer);
 }

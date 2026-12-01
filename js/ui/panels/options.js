@@ -42,12 +42,12 @@ function aujourdhui(racine) {
   const p = G.player, m = montrePortee(p), src = sourceDate(p), iSac = montreDansSac(p);
   const res = (r) => { if (r && r.ok === false && r.raison) toast(r.raison, 'alerte'); dessiner(racine); };
   const date = src
-    ? ligne('calendrier', `Jour ${clock.jour()} · ${clock.dateTexte(clock.jour(), 'long')}`, `D'après ${src.slot ? 'ta montre digitale' : src.id === 'agenda' ? 'ton agenda' : 'ton calendrier'}.`, null)
-    : ligne('calendrier', `Jour ${clock.jour()}`, g('Tu comptes les jours depuis ton réveil, mais tu ne sais pas quelle date on est : une montre digitale, un calendrier ou un agenda te la donnerait.'), null);
+    ? ligne('calendrier', `Jour ${clock.jour()} · ${clock.dateTexte(clock.jour(), 'long')}`, `D’après ${src.slot ? 'ta montre digitale' : src.id === 'agenda' ? 'ton agenda' : 'ton calendrier'}.`, null)
+    : ligne('calendrier', `Jour ${clock.jour()}`, g('Tu comptes les jours depuis ton réveil, mais tu ne sais pas quelle date on est. Une montre digitale, un calendrier ou un agenda te la donnerait.'), null);
   const ctrl = m ? bouton({ label: 'Enlever', icone: 'retirer', cls: 'second', onclick: () => { inv.desequiper('poignet'); dessiner(racine); } })
     : iSac >= 0 ? bouton({ label: 'Enfiler la montre', icone: 'montre', cls: 'principal', onclick: () => res(inv.equiper(iSac)) }) : null;
-  const sous = m ? `${m.nom} au poignet.` : iSac >= 0 ? `Tu as une montre dans ton sac (${inv.nomObjet(p.inventaire[iSac].id).toLowerCase()}), mais pas au poignet.` : 'Pas de montre : tu devines l\'heure au ciel.';
-  return [el('h3', { class: 'pn-section' }, 'Aujourd\'hui'), date, ligne('montre', texteHeure(p), sous, ctrl)];
+  const sous = m ? `${m.nom} au poignet.` : iSac >= 0 ? `Tu as une montre dans ton sac (${inv.nomObjet(p.inventaire[iSac].id).toLowerCase()}), mais pas au poignet.` : 'Tu n’as pas de montre. Tu devines l’heure au ciel.';
+  return [el('h3', { class: 'pn-section' }, 'Aujourd’hui'), date, ligne('montre', texteHeure(p), sous, ctrl)];
 }
 function dessiner(racine) {
   racine.textContent = '';
@@ -71,8 +71,8 @@ function dessiner(racine) {
       // mémorisé dans les préférences : il reste actif aux parties suivantes (core/cadence.js)
       ligne('pile', 'Mode économie', '30 images par seconde au lieu de 60 : le téléphone chauffe moins et la batterie tient plus longtemps.', interrupteur(!!pref('economie'), (v) => { setPref('economie', v); dessiner(racine); }, 'Mode économie')));
     z.append(el('h3', { class: 'pn-section' }, 'Partie'));
-    if (G && G.mode !== 'invite') z.append(ligne('coche', 'Sauvegarder', 'La partie se sauvegarde aussi seule, à chaque lieu.', bouton({ label: 'Sauvegarder', icone: 'coche', cls: 'second', onclick: () => { clicFort(); toast(sauver() ? 'Partie sauvegardée.' : 'Sauvegarde impossible.', 'info'); } })));
-    z.append(ligne('quitter', 'Quitter vers le titre', etat.confirmer ? 'Sûr ? Ce qui n\'est pas sauvegardé sera perdu.' : null,
+    if (G && G.mode !== 'invite') z.append(ligne('coche', 'Sauvegarder', 'La partie se sauvegarde aussi toute seule, à chaque lieu.', bouton({ label: 'Sauvegarder', icone: 'coche', cls: 'second', onclick: () => { clicFort(); toast(sauver() ? 'Partie sauvegardée.' : 'La sauvegarde a échoué.', 'info'); } })));
+    z.append(ligne('quitter', 'Quitter vers le titre', etat.confirmer ? 'Tu veux vraiment quitter ? Ce qui n’est pas sauvegardé sera perdu.' : null,
       etat.confirmer
         ? el('div', { class: 'op-confirme' }, bouton({ label: 'Annuler', cls: 'second', onclick: () => { etat.confirmer = false; dessiner(racine); } }),
             bouton({ label: 'Quitter', icone: 'quitter', cls: 'danger', onclick: () => { clicFort(); if (G && G.mode !== 'invite') sauver(); import('./index.js').then(m => m.fermerPanneau()); emit('menu:titre', {}); } }))

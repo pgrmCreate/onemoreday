@@ -58,7 +58,7 @@ export function texteJour(p, forme = 'court') { return dateConnue(p) ? `Jour ${c
 export function texteHorloge(p) { return `${texteJour(p)} — ${texteHeure(p)}`; }
 // Ce qu'on lit en regardant sa montre / son calendrier (toasts du sac et du Menu).
 export function lireMontre(p) {
-  const m = montrePortee(p); if (!m) return 'Tu n\'as pas de montre au poignet.';
+  const m = montrePortee(p); if (!m) return 'Tu n’as pas de montre au poignet.';
   return m.date ? `Il est ${heureExacte()}. Nous sommes le ${clock.dateTexte(clock.jour(), 'long')}.` : `Il est ${heureExacte()}.`;
 }
 export function lireCalendrier() { return `Nous sommes le ${clock.dateTexte(clock.jour(), 'long')}, ton jour ${clock.jour()} depuis le réveil.`; }

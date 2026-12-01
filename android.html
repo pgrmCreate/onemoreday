@@ -32,28 +32,28 @@
     Une fois installé, il fonctionne <b>hors-ligne</b>, comme une vraie application, avec son icône.</p>
 
     <div class="adresse">
-      <div class="url" id="url">recherche de l'adresse…</div>
+      <div class="url" id="url">recherche de l’adresse…</div>
       <small>à taper dans Chrome, sur le téléphone</small>
     </div>
 
     <ol>
       <li>Connecte le téléphone au <b>même réseau Wi-Fi</b> que ce PC.</li>
-      <li>Ouvre <b>Chrome</b> sur le téléphone et tape l'adresse ci-dessus.</li>
+      <li>Ouvre <b>Chrome</b> sur le téléphone et tape l’adresse ci-dessus.</li>
       <li>Le jeu se charge. Ouvre le menu <b>⋮</b> (en haut à droite de Chrome).</li>
-      <li>Touche <b>« Ajouter à l'écran d'accueil »</b> (ou « Installer l'application »).</li>
-      <li>Valide : l'icône <b>One More Day</b> (l'horloge arrêtée) apparaît sur ton écran d'accueil.</li>
-      <li>Lance le jeu depuis l'icône — plein écran, hors-ligne, sauvegarde sur le téléphone.</li>
+      <li>Touche <b>« Ajouter à l’écran d’accueil »</b> (ou « Installer l’application »).</li>
+      <li>Valide. L’icône <b>One More Day</b> (l’horloge arrêtée) apparaît sur ton écran d’accueil.</li>
+      <li>Lance le jeu depuis l’icône. Il s’ouvre en plein écran, marche hors-ligne et sauvegarde sur le téléphone.</li>
     </ol>
 
-    <p class="note">Si la page ne charge pas sur le téléphone : c'est presque toujours le <b>pare-feu Windows</b>.
+    <p class="note">Si la page ne charge pas sur le téléphone, c’est presque toujours le <b>pare-feu Windows</b>.
     Dans le dossier du jeu, double-clique une fois sur <b>« Autoriser le telephone.bat »</b> (accepte la demande
-    administrateur), puis relance le jeu. Utilise l'adresse en <b>192.168.…</b> en <b>http://</b>, et vérifie que
+    administrateur), puis relance le jeu. Utilise l’adresse en <b>192.168.…</b> en <b>http://</b>, et vérifie que
     les deux appareils sont sur le même Wi-Fi (pas le réseau « invité », pas la 4G).</p>
   </div>
   <script>
     fetch('/api/lan').then(r => r.json()).then(({ ips, port }) => {
       const el = document.getElementById('url');
-      if (!ips.length) { el.innerHTML = '<span class="ko">Aucune adresse réseau trouvée — ce PC est-il connecté au Wi-Fi ?</span>'; return; }
+      if (!ips.length) { el.innerHTML = '<span class="ko">Aucune adresse réseau trouvée. Ce PC est-il connecté au Wi-Fi ?</span>'; return; }
       el.innerHTML = ips.map(ip => `http://${ip}:${port}`).join('<br>');
     }).catch(() => {
       document.getElementById('url').innerHTML = '<span class="ko">Lance le jeu via « Jouer sur Android.bat » (serveur Node requis).</span>';

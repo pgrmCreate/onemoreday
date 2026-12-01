@@ -1,6 +1,6 @@
 // Le bois de la Barben (LE DÉBUT, docs/HISTOIRE_DEBUT_V3.md §3) — format à couches (js/carte/plan.js).
-// En une phrase : la piste de pompiers où le fourgon du groupe est tombé en panne, le camp qu'on monte à côté, et en bas du
-// vallon le mas abandonné où l'on va chercher à manger.
+// En une phrase : la piste de pompiers où le fourgon du groupe est tombé en panne, le camp d'une nuit à côté, le pare-feu
+// par où l'on monte chercher Mathis à la vigie, et en bas du vallon un mas abandonné (facultatif : à manger, de l'eau).
 // Réel : la pinède et la garrigue entre La Barben, Pélissanne et Vernègues — pins d'Alep, chênes verts, romarin, ronciers ;
 // des pistes DFCI en terre stabilisée, des pare-feu qui montent droit vers les crêtes, et dans les creux, de vieux mas
 // entourés de vignes et d'un puits.
@@ -10,16 +10,18 @@
 //     (le conducteur attend que le fourgon reparte ; personne ne veut marcher de nuit sur la piste) ;
 //   - LE FOURGON (x 38..41, y 15..16), arrêté au milieu de la piste : à l'arrière (marqueur `fourgon`), toujours un sac
 //     d'écolier et une bâche, et un peu de bric-à-brac tiré au sort ; le fil que René a tendu en travers de la piste ;
-//   - LE CAMP, au sud de la piste (autour de x 43, y 24) : la caisse du camp (marqueur `caisse_camp`, vide au départ),
-//     la poubelle du groupe (les boîtes vides), le creux où faire un feu, du bois mort au pied des pins, des buissons à
-//     couper ; René veille : on y dort en sûreté (meta veille) ;
-//   - LE PARE-FEU (x 58..64) monte vers la crête et la vigie (au nord) : on y part par une scène (marqueur `pare_feu`) ;
+//   - LE CAMP, au sud de la piste (autour de x 43, y 24) : la caisse du groupe (Martine la compte ; on ne s'y sert pas
+//     avant que le camp soit vide), le sac des boîtes vides, le creux où faire un feu, du bois mort au pied des pins, des
+//     buissons à couper ; René veille : on y dort en sûreté (meta veille) ;
+//   - LE PARE-FEU (x 58..64) monte vers la crête et la vigie (au nord) : le matin du jour 2, les traces de Mathis y
+//     montent ; une zone en travers du pare-feu joue la scène du départ (marqueur `pare_feu`) ; Sandrine attend au pied ;
 //   - LE SENTIER descend du camp vers le sud, dans le vallon, jusqu'au MAS (x 40..59, y 52..63) : la salle, le cellier,
 //     la chambre, la salle d'eau ; la remise ; la cour, son puits et son figuier ; le potager ; LES VIGNES (x 68..91) que
 //     personne n'a vendangées. Deux morts : le vigneron dans ses rangs, sa femme dans la chambre.
-// Après l'attaque (camp_attaque) : le fourgon, le conducteur, sa femme et la mère ne sont plus là ; les indices
-// apparaissent (le fil coupé net, un mort au crâne enfoncé, les traces d'un deuxième véhicule) ; René, Laura et Mathis
-// restent, chacun à une autre place.
+// Après l'attaque (camp_attaque, posé pendant qu'on est à la vigie) : le fourgon, le conducteur, sa femme et la mère ne
+// sont plus là ; les indices apparaissent (le fil coupé net, un mort au crâne enfoncé, les traces d'un deuxième véhicule,
+// la couverture de Sandrine) ; René et Laura restent. Mathis redescend avec toi (il te suit jusqu'à la scène du retour,
+// zone du camp), puis il s'assoit là où dormait sa mère.
 //
 // Check-list (docs/RETOURS_JOUEUR.md §3) :
 //   [x] sens et taille : lieu clé du début, rien n'est à plus de ~25 unités d'un repère (la piste, le fourgon, le mas) ;
@@ -33,6 +35,8 @@ import { plan } from '../../carte/plan.js';
 
 const W = 96, H = 84;
 const AVANT = { pasFlag: 'camp_attaque' }, APRES = { flag: 'camp_attaque' };
+// le soir de la panne et la première nuit ; puis le matin où Mathis a disparu (jusqu'à l'attaque)
+const SOIR = { pasFlag: ['camp_attaque', 'mathis_parti'] }, MATIN = { flag: 'mathis_parti', pasFlag: 'camp_attaque' };
 // les gens du groupe (docs/HISTOIRE_DEBUT_V3.md §3)
 const S = {
   thierry: { manteau: '#2c3a5a', pantalon: '#2a2c30', cheveux: '#3a3430', coiffure: 'court' },     // bleu de travail du plombier
@@ -62,14 +66,6 @@ const VIE = {
     ],
     nuit: { a: [40.6, 17.5], dir: PI / 2 + 0.5, pose: 'assis', ms: [30000, 60000] },
   },
-  thierry_assis: {    // la pompe est morte : il ne parle plus à personne, assis sur le marchepied, les yeux sur la piste
-    vitesse: 2,
-    moments: [
-      { a: [40.6, 17.5], dir: PI / 2 + 0.5, pose: 'assis', ms: [15000, 30000], poids: 4 },
-      { a: [46.5, 19.2], regard: [57, 20], geste: 'bras', ms: [4000, 7000], poids: 1 },
-    ],
-    nuit: { a: [40.6, 17.5], dir: PI / 2 + 0.5, pose: 'assis', ms: [30000, 60000] },
-  },
   martine: {
     vitesse: 1.9,
     moments: [
@@ -77,7 +73,7 @@ const VIE = {
         bulle: ['Un demi-paquet de biscuits. Une boîte de thon.', 'Pour sept…'] },
       { a: [37.45, 19.6], dir: PI, pose: 'accroupi', geste: 'fouille', ms: [4000, 7000], poids: 1, sons: { n: ['canettes'], chaque: [1500, 3500], vol: 0.55, portee: 11 } },
       { a: [37.25, 16.0], dir: 0, geste: 'fouille', ms: [3500, 6000], poids: 1.5, sons: { n: ['fouille'], chaque: [2000, 3500], vol: 0.4 } },
-      { a: 'bb_thierry', regard: 'bb_thierry', ms: [3000, 5000], poids: 0.7, si: { pasFlag: 'vivres_faits' }, bulle: ['Thierry, mange quelque chose.', 'Laisse ce moteur. Viens t’asseoir.'] },
+      { a: 'bb_thierry', regard: 'bb_thierry', ms: [3000, 5000], poids: 0.7, bulle: ['Thierry, mange quelque chose.', 'Laisse ce moteur. Viens t’asseoir.'] },
     ],
     nuit: { a: [39.6, 18.4], dir: 0, pose: 'dort', couverture: COUV.martine, ms: [60000, 90000] },
   },
@@ -89,6 +85,15 @@ const VIE = {
       { a: 'bb_mathis', regard: 'bb_mathis', ms: [2500, 4000], poids: 1, bulle: ['Mathis, reste près du fourgon.', 'Pas plus loin que les pins, tu m’entends ?', 'Viens là, mon grand.'] },
     ],
     nuit: { a: [41.9, 18.5], dir: 0, pose: 'dort', couverture: COUV.sandrine, ms: [60000, 90000] },
+  },
+  // le matin où Mathis a disparu : elle ne quitte pas le pied du pare-feu des yeux (c'est aussi ce qui montre où il est)
+  sandrine_attend: {
+    vitesse: 2.4,
+    moments: [
+      { a: [58.6, 15.4], regard: [61, 3], geste: 'bras', ms: [9000, 15000], poids: 3 },
+      { a: [60.4, 13.6], regard: [61, 2], ms: [5000, 9000], poids: 1.5, bulle: ['Mathis…'] },
+      { a: [56.6, 17.2], regard: [61, 3], ms: [3000, 5000], poids: 1 },
+    ],
   },
   mathis: {
     vitesse: 2.6,
@@ -130,14 +135,17 @@ const VIE = {
   },
   laura_apres: { vitesse: 0.5, moments: [{ a: [39.5, 25.5], dir: PI / 2, pose: 'allonge', couverture: COUV.laura, tremble: true, ms: [20000, 40000], sons: { n: ['gemit_f'], chaque: [8000, 14000], vol: 0.45, portee: 9 } }],
     nuit: { a: [39.5, 25.5], dir: PI / 2, pose: 'dort', couverture: COUV.laura, tremble: true, ms: [60000, 90000] } },
-  mathis_cache: { vitesse: 0.5, moments: [{ a: [28.5, 29.5], dir: 0, pose: 'accroupi', tremble: true, ms: [30000, 60000] }] },
+  // il redescend de la vigie avec toi : il te suit (js/explore/pnj_vie.js, vie.suit)
+  mathis_suit: { suit: 'joueur', vitesse: 3.5, distance: 1.5 },
+  // le camp vide : il s'assoit là où dormait sa mère, sur la couverture qu'elle a laissée, et il va voir la piste
   mathis_apres: {
     vitesse: 2,
     moments: [
-      { a: [43.3, 27.4], regard: 'rene_apres', pose: 'assis', ms: [12000, 22000], poids: 3 },
-      { a: 'rene_apres', regard: 'rene_apres', ms: [2500, 4000], poids: 1 },
+      { a: [42.4, 19.3], dir: PI / 2, pose: 'assis', ms: [14000, 24000], poids: 3 },
+      { a: [42.4, 19.3], dir: PI / 2, pose: 'accroupi', geste: 'gratter', ms: [5000, 9000], poids: 1 },
+      { a: [47.5, 18.6], regard: [70, 20], ms: [4000, 7000], poids: 1, bulle: ['Maman ?'] },
     ],
-    nuit: { a: [43.3, 27.4], dir: -PI / 2, pose: 'dort', couverture: COUV.mathis, ms: [60000, 90000] },
+    nuit: { a: [42.4, 19.3], dir: 0, pose: 'dort', couverture: COUV.sandrine, ms: [60000, 90000] },
   },
 };
 const toitSur = (e, x, y, w, h, refs, type = 'tuiles') => { for (const ref of refs) e.toits.push({ x, y, w, h, type, ref }); };
@@ -166,27 +174,31 @@ export default plan({
   e.semer('gravillons', 2, 15, 92, 7, 40);
   // les bouts de la piste : fermés tant que dure le début, et le jeu dit pourquoi (P4, P16)
   e.sortie(0, 14, 1, 5, { si: { flag: 'debut_fini' }, message: 'La piste redescend vers Pélissanne et la nationale, là où il y avait trop de morts. Personne ne repartira à pied par là.' });
-  e.sortie(W - 1, 19, 1, 5, { si: { flag: 'debut_fini' }, message: 'La piste s’enfonce vers l’est à travers les pins, sans un panneau. Le vieux René dit qu’elle ne mène nulle part avant des kilomètres.' });
+  e.sortie(W - 1, 19, 1, 5, { si: { flag: 'debut_fini' }, message: 'La piste s’enfonce vers l’est à travers les pins, sans un panneau. René dit qu’elle ne mène nulle part avant des kilomètres.' });
   // le panneau DFCI (repère)
   e.objet('poteau', 30, 14, { nom: 'le panneau de la piste', message: 'Une plaque verte vissée sur un poteau : « PISTE DFCI BA 112 — BOIS DE LA BARBEN — INTERDITE À LA CIRCULATION ». Dessous, quelqu’un a gratté au couteau : « NE PAS ALLER À PÉLISSANNE ».' });
 
   // ======================= Le fourgon, et le fil de René =======================
   e.objet('camionnette', 38, 15, { nom: 'le fourgon de Thierry', couleur: '#e8e6e0', marqueur: 'fourgon', si: AVANT,
     conteneur: { nom: 'l’arrière du fourgon', items: [{ id: 'sac_a_dos', qty: 1 }, { id: 'bache_plastique', qty: 1 }], table: 'fourgon.voiture' } });
-  // le capot levé, tant que Thierry cherche la panne (il le referme quand il comprend que la pompe est morte : bb_camp)
-  e.objet('capot_ouvert', 41, 15, { nom: 'le capot du fourgon', couleur: '#e8e6e0', si: { pasFlag: ['vivres_faits', 'camp_attaque'] },
+  // le capot levé, tant que Thierry cherche la panne
+  e.objet('capot_ouvert', 41, 15, { nom: 'le capot du fourgon', couleur: '#e8e6e0', si: AVANT,
     message: 'Le capot est levé sur un moteur noir de cambouis. Thierry a démonté la moitié de ce qu’il pouvait démonter avec trois clés et un tournevis, et il a les mains noires jusqu’aux coudes.' });
   e.decal('huile', 42.6, 16.6, { r: 0.6 });
   // en travers de la piste, à l'est : un fil de fer entre deux pins, deux boîtes de conserve (l'alarme de René)
   e.objet('pin', 50, 16); e.objet('pin', 50, 21);
   e.objet('debris', 50, 18, { nom: 'le fil de René', si: AVANT, message: 'Un fil de fer tendu en travers de la piste, à hauteur de cheville, entre deux pins. Deux boîtes de conserve y pendent. René l’a posé dès que le moteur s’est tu.' });
-  e.objet('debris', 50, 18, { nom: 'le fil coupé', si: APRES, message: 'Le fil de René pend en deux bouts de chaque côté de la piste, avec ses boîtes dans la poussière. Il n’a pas cassé : il a été coupé net, d’un seul coup de pince. Un mort ne fait pas ça.' });
+  e.objet('debris', 50, 18, { nom: 'le fil coupé', si: APRES, message: 'Le fil de René pend en deux bouts de chaque côté de la piste, ses boîtes dans la poussière. Il n’a pas cassé : on l’a coupé net, d’un coup de pince. Un mort ne fait pas ça.' });
 
   // ======================= Le camp =======================
   e.disque('terre', 43, 24, 5.5);
   e.semer('aiguilles', 36, 19, 14, 12, 40);
-  // la caisse du camp : on y range ce qu'on rapporte à manger (vide au départ)
-  e.objet('caisson', 37, 21, { nom: 'la caisse du camp', marqueur: 'caisse_camp', conteneur: { nom: 'la caisse du camp', items: [], table: null } });
+  // la caisse du groupe : tant qu'ils sont là, c'est Martine qui la tient (on ne s'y sert pas) ; quand on revient de la
+  // vigie, elle est restée, avec ce qu'elle contenait — « comme on laisse une gamelle au chien qu'on abandonne »
+  e.objet('caisson', 37, 21, { nom: 'la caisse du groupe', si: AVANT, conteneur: false,
+    message: 'La caisse du groupe. Il reste un demi-paquet de biscuits et une boîte de thon, que Martine recompte matin et soir. Ce n’est pas à toi de te servir.' });
+  e.objet('caisson', 37, 21, { nom: 'la caisse du groupe', si: APRES, marqueur: 'caisse_camp',
+    conteneur: { nom: 'la caisse du groupe', items: [{ id: 'biscuits', qty: 1 }, { id: 'conserve_thon', qty: 1 }], table: null } });
   // le tas de bois, près du creux : René veut du bois mort dessus avant la nuit (mission m_bois) ; on y reprend le bois
   // pour le feu et l'abri, le lendemain
   e.objet('tas_bois', 49, 29, { nom: 'le tas de bois', marqueur: 'tas_bois', conteneur: { nom: 'le tas de bois', items: [], table: null } });
@@ -211,37 +223,45 @@ export default plan({
     [31, 27, 'roncier'], [30, 30, 'roncier'], [29, 31, 'roncier'], [55, 29, 'romarin'], [36, 33, 'romarin'], [42, 34, 'buisson']]) e.objet(t, x, y);
   for (const [x, y] of [[36, 23], [45, 21], [49, 25], [40, 27], [44, 31], [37, 30], [51, 28]]) e.objet('pin', x, y);
 
-  // ─── le groupe, avant l'attaque ───
-  e.pnj('bb_thierry', 43, 15, { nom: 'Thierry', style: S.thierry, dir: Math.PI,
-    vie: VIE.thierry, si: { pasFlag: ['camp_attaque', 'vivres_faits'] },
-    repliques: ['La pompe à gasoil, je te dis. Ou le filtre. Sans outils, va savoir.', 'Démarre, saloperie. Démarre…', 'On repart dès que j’ai trouvé la panne. On ne va pas camper ici une semaine.'] });
-  e.pnj('bb_thierry', 40, 17, { nom: 'Thierry', style: S.thierry, dir: Math.PI / 2, vie: VIE.thierry_assis, si: { flag: 'vivres_faits', pasFlag: 'camp_attaque' },
-    repliques: ['…', 'La pompe est morte. Laisse-moi.', 'On aurait dû rester sur la nationale.'] });
+  // ─── le groupe, avant l'attaque ─── (le soir de la panne, puis le matin où Mathis a disparu : d'autres répliques)
+  e.pnj('bb_thierry', 43, 15, { nom: 'Thierry', style: S.thierry, dir: Math.PI, vie: VIE.thierry, si: SOIR,
+    repliques: ['La pompe à gasoil, je te dis. Ou le filtre. Sans outils, va savoir.', 'Démarre, saloperie. Démarre…', 'Dès que ça démarre, on s’en va. On va pas camper ici une semaine.'] });
+  e.pnj('bb_thierry', 43, 15, { nom: 'Thierry', style: S.thierry, dir: Math.PI, vie: VIE.thierry, si: MATIN,
+    repliques: ['Il reviendra tout seul, ce gosse. Ils reviennent toujours.', 'Moi, je répare. C’est tout ce que je sais faire.', 'Dès que ça démarre, on s’en va. J’attendrai pas la nuit.'] });
   e.pnj('bb_martine', 38, 22, { nom: 'Martine', style: S.martine, dir: 0, si: AVANT,
     vie: VIE.martine, repliques: ['Il reste un demi-paquet de biscuits et une boîte de thon. Pour sept.', 'Je garde les boîtes vides. On ne sait jamais à quoi ça peut servir.', 'Thierry ne dort plus depuis Salon.'] });
-  e.pnj('bb_sandrine', 46, 25, { nom: 'Sandrine', style: S.sandrine, dir: Math.PI, si: AVANT,
+  e.pnj('bb_sandrine', 46, 25, { nom: 'Sandrine', style: S.sandrine, dir: Math.PI, si: SOIR,
     vie: VIE.sandrine, repliques: ['Mathis, reste près du fourgon. Je ne le répéterai pas.', 'Son père est resté à Salon. Il ne sait pas encore ce que ça veut dire.', 'Merci de nous avoir aidés à pousser, tout à l’heure.'] });
-  e.pnj('bb_mathis', 47, 24, { nom: 'Mathis', style: S.mathis, dir: Math.PI, si: AVANT,
-    vie: VIE.mathis, repliques: ['T’en as déjà tué, toi, des morts ?', 'Maman dit qu’on va dans un endroit avec des murs.', 'J’ai faim.'] });
+  e.pnj('bb_sandrine', 58, 15, { nom: 'Sandrine', style: S.sandrine, dir: -Math.PI / 2, si: MATIN,
+    vie: VIE.sandrine_attend, repliques: ['Ramène-le. S’il te plaît.', 'Il a dix ans. Il croit que son père va décrocher.', 'Mets-lui son pull tout de suite. Il a toujours froid, le matin.'] });
+  e.pnj('bb_mathis', 47, 24, { nom: 'Mathis', style: S.mathis, dir: Math.PI, si: SOIR,
+    vie: VIE.mathis, repliques: ['T’en as déjà tué, toi, des morts ?', 'Maman dit qu’on va dans un endroit avec des murs.', 'René, il dit qu’il y a une radio de pompiers, en haut. On peut appeler à Salon, avec ?'] });
   e.pnj('rene', 43, 22, { marqueur: 'rene', style: S.rene, dir: Math.PI / 2, si: AVANT, vie: VIE.rene });
   e.pnj('laura', 40, 26, { marqueur: 'laura', style: S.laura, dir: 0, si: AVANT, vie: VIE.laura });
   // ─── après l'attaque ───
   e.pnj('rene_apres', 44, 26, { marqueur: 'rene_apres', style: S.rene, dir: -Math.PI / 2, si: APRES, vie: VIE.rene_apres });
   e.pnj('laura_apres', 39, 25, { marqueur: 'laura_apres', style: S.laura, dir: 0, si: APRES, vie: VIE.laura_apres });
-  e.pnj('mathis_cache', 28, 29, { marqueur: 'mathis_cache', style: S.mathis, dir: 0, si: { flag: 'camp_attaque', pasFlag: 'mathis_trouve' }, vie: VIE.mathis_cache });
-  e.pnj('mathis_apres', 42, 27, { marqueur: 'mathis_apres', style: S.mathis, dir: -Math.PI / 2, si: { flag: 'mathis_trouve' }, vie: VIE.mathis_apres });
+  // Mathis redescend de la vigie avec toi : il te suit depuis le haut du pare-feu jusqu'à la scène du retour
+  e.pnj('bb_mathis_suit', 61, 2, { nom: 'Mathis', style: S.mathis, dir: Math.PI / 2, si: { flag: 'mathis_trouve', pasFlag: 'retour_vu' },
+    vie: VIE.mathis_suit, repliques: ['On y est presque.', 'Tu crois qu’elle va crier ?', 'J’ai pas eu peur. Enfin si. Un peu.'] });
+  e.pnj('mathis_apres', 42, 19, { marqueur: 'mathis_apres', style: S.mathis, dir: Math.PI / 2, si: { flag: 'retour_vu' }, vie: VIE.mathis_apres });
   // ─── les indices de l'attaque ───
-  e.objet('cadavre', 55, 19, { nom: 'un mort', si: APRES, message: 'Un mort couché en travers de la piste, les bras en croix. Son crâne a été enfoncé d’un seul coup, par quelque chose de lourd et de plat, une pelle ou une crosse. Les morts ne se tuent pas entre eux.' });
-  e.objet('traces_pneus', 52, 18, { nom: 'les traces de pneus', si: APRES, message: 'Dans la terre de la piste, il y a les traces du fourgon, que tu connais, et à côté, d’autres traces, plus larges, aux crampons profonds : un 4 × 4, ou un camion. Elles arrivent de l’est, tournent sur place autour de l’endroit où était le fourgon, et repartent vers l’est.' });
-  e.objet('debris', 40, 17, { nom: 'la place du fourgon', si: APRES, message: 'À la place du fourgon, il ne reste qu’une tache d’huile et un gobelet écrasé. Pas un éclat de verre, pas une goutte de sang.' });
+  e.objet('cadavre', 55, 19, { nom: 'un mort', si: APRES, message: 'Un mort couché en travers de la piste, les bras en croix. On lui a enfoncé le crâne d’un seul coup, avec quelque chose de lourd et de plat : une pelle, ou une crosse. Les morts ne se tuent pas entre eux.' });
+  e.objet('traces_pneus', 52, 18, { nom: 'les traces de pneus', si: APRES, message: 'Dans la terre de la piste, il y a les traces du fourgon, que tu connais. À côté, d’autres traces, plus larges, aux crampons profonds : un 4 × 4, ou un camion. Elles arrivent de l’est, tournent autour de l’endroit où était le fourgon, et repartent vers l’est.' });
+  e.objet('debris', 40, 17, { nom: 'la place du fourgon', si: APRES, message: 'À la place du fourgon, il ne reste qu’une tache d’huile et un gobelet écrasé. Tu ne vois ni verre cassé ni sang.' });
+  e.objet('debris', 42, 18, { nom: 'la couverture de Sandrine', si: APRES, message: 'La couverture de Sandrine est restée en tas, là où elle dormait. À côté, il y a deux sillons parallèles dans la terre, sur un bon mètre, en direction de la piste.' });
 
   // ======================= Le pare-feu (vers la crête et la vigie) =======================
   e.solRect('herbe_seche', 58, 0, 7, 15);
   e.taches('cailloux', 58, 0, 7, 15, 0.25, 1.2);
   e.chemin('terre', [[61, 15], [61, 0]], 2);
   e.marqueur('pare_feu', 61, 9);
-  e.sortie(58, 0, 7, 1, { si: { flag: 'debut_fini' }, message: 'Le pare-feu monte tout droit vers la crête, entre deux murs de pins. René a dit qu’il fallait partir le matin, avec de l’eau.' });
+  // le matin où Mathis a disparu : entrer dans le pare-feu, n'importe où sur sa largeur, joue la scène du départ (bb_pare_feu)
+  e.declencheur(58, 5, 7, 5, { marqueur: 'pare_feu', unique: false });
+  e.sortie(58, 0, 7, 1, { si: { flag: 'debut_fini' }, message: 'Le pare-feu monte tout droit vers la crête, entre deux murs de pins. Là-haut, il n’y a que la vigie.' });
   e.entree('pare_feu', 61, 12);
+  // le retour de la vigie : dès qu'on approche du camp (par le pare-feu, ou par où que ce soit), la scène du camp vide
+  e.declencheur(30, 12, 36, 24, { scene: 'bb_retour', unique: true, si: { flag: 'camp_attaque', pasFlag: 'retour_vu' } });
 
   // ======================= Le sentier du vallon =======================
   e.chemin('terre', [[44, 30], [45, 36], [42, 41], [46, 46], [49, 51]], 1.5);

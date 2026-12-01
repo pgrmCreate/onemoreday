@@ -10,30 +10,26 @@ export const QUETES = {
   q_debut: {
     titre: 'Le bois', chapitre: 0, principale: true,
     etapes: {
-      // le premier soir, un didacticiel : le fourgon, du bois mort pour le tas (René le demande), un coin pour la nuit, dormir
-      fourgon:    { objectif: 'Fouiller l’arrière du fourgon et prendre le sac et la bâche', lieu: 'bois_barben',
+      // le premier soir, un didacticiel : le fourgon, du bois mort pour le tas (René le demande), un coin pour la nuit, dormir.
+      // court : les deux ou trois mots du petit panneau de l'écran quand aucune mission ne les donne (js/game/missions.js).
+      fourgon:    { objectif: 'Fouiller l’arrière du fourgon et prendre le sac et la bâche', lieu: 'bois_barben', court: 'L’arrière du fourgon',
                     pensee: 'Le moteur ne repartira pas ce soir. L’arrière du fourgon d’abord : il doit rester un sac et une bâche.' },
-      bois:       { objectif: 'Ramasser du bois mort au pied des pins et le poser sur le tas, près du creux, avant la nuit', lieu: 'bois_barben',
+      bois:       { objectif: 'Ramasser du bois mort au pied des pins et le poser sur le tas, près du creux, avant la nuit', lieu: 'bois_barben', court: 'Le tas de bois',
                     pensee: 'René m’a demandé de ramasser du bois mort et de le poser sur le tas, près du creux, avant qu’il fasse nuit. Il y a des branches au pied des pins.' },
-      coin:       { objectif: 'Monter ton coin pour la nuit près du camp : un toit de bâche et un lit de feuilles (le marteau ouvre le menu Construire)', lieu: 'bois_barben',
+      coin:       { objectif: 'Monter ton coin pour la nuit près du camp : un toit de bâche et un lit de feuilles', lieu: 'bois_barben', court: 'Un coin pour la nuit',
                     pensee: 'Le jour baisse. Il me faut un toit pour la nuit, et autre chose que la terre pour m’allonger : des branches, des fibres, des feuilles.' },
-      dormir:     { objectif: 'Dormir sur ton lit de feuilles', lieu: 'bois_barben',
+      dormir:     { objectif: 'Dormir sur ton lit de feuilles', lieu: 'bois_barben', court: 'Dormir',
                     pensee: 'Je ne tiens plus debout. Tout le monde s’installe : il faut que je dorme, moi aussi.' },
-      panne:      { objectif: 'Te trouver un coin pour dormir près du camp, là où René veille', lieu: 'bois_barben',    // (anciennes parties)
-                    pensee: 'Le moteur ne repartira pas ce soir. Il faut que je me trouve un coin pour dormir, pas loin de René.' },
-      vivres:     { objectif: 'Rapporter des vivres du mas, en bas du sentier du vallon, et les ranger dans la caisse du camp', lieu: 'bois_barben',
-                    pensee: 'Il faut trouver à manger pour tout le monde. René parle d’un mas, en bas du vallon.' },
-      camp:       { objectif: 'Monter le camp : un feu dans le creux sous les pins, des boîtes de conserve accrochées à un fil, un abri', lieu: 'bois_barben',
-                    pensee: 'Si on reste, il faut un vrai camp. Un feu à l’abri des regards, des boîtes sur un fil, un abri pour Laura.' },
-      nuit:       { objectif: 'Passer la nuit au camp', lieu: 'bois_barben' },
-      vigie:      { objectif: 'Monter à la vigie par le pare-feu, au nord de la piste, et appeler à l’aide avec la radio', lieu: 'vigie_barben',
-                    pensee: 'La vigie, en haut du pare-feu. Si la radio marche, quelqu’un viendra peut-être nous chercher.' },
-      vigie_haut: { objectif: 'Monter dans la cabine de la vigie et appeler à l’aide avec la radio', lieu: 'vigie_barben' },
-      retour:     { objectif: 'Redescendre au camp par le pare-feu', lieu: 'bois_barben' },
-      chercher:   { objectif: 'Chercher Mathis autour du camp', lieu: 'bois_barben', pensee: 'Mathis. Où est Mathis ?' },
-      nuit3:      { objectif: 'Passer la nuit au camp avec ceux qui restent', lieu: 'bois_barben' },
-      route:      { objectif: 'Aller au Vieux-Vernègues avec René, Laura et Mathis', lieu: 'vernegues',
-                    pensee: 'Vernègues. On partira à l’aube, avec ce qui reste.' },
+      // le jour 2 (refonte du 1er déc. 2026) : au réveil, Mathis a disparu ; on le retrouve à la vigie ; au retour, le camp
+      // est vide ; on part le jour même pour Vernègues. Les étapes de l'ancien début (vivres, camp, nuit, vigie_haut,
+      // chercher, nuit3…) n'existent plus : une partie qui s'y trouvait est ramenée ici au chargement (js/core/state.js).
+      traces:     { objectif: 'Suivre les traces de Mathis jusqu’au pare-feu, au nord de la piste, à l’est du fourgon', lieu: 'bois_barben', court: 'Les traces de Mathis',
+                    pensee: 'Des traces de petites baskets, vers le pare-feu. Il est monté seul.' },
+      vigie:      { objectif: 'Retrouver Mathis à la vigie, en haut du pare-feu', lieu: 'vigie_barben', court: 'Retrouver Mathis' },
+      retour:     { objectif: 'Redescendre au camp avec Mathis, par le chemin qui part au sud de la tour', lieu: 'bois_barben', court: 'Redescendre au camp' },
+      depart:     { objectif: 'Parler à René : le fourgon et la moitié du groupe ont disparu', lieu: 'bois_barben', court: 'Le camp vide' },
+      route:      { objectif: 'Partir pour le Vieux-Vernègues avec René, Laura et Mathis', lieu: 'vernegues', court: 'Partir pour Vernègues',
+                    pensee: 'Vernègues. Dix kilomètres, avec un vieux, une blessée et un enfant.' },
       fin:        { objectif: 'Le Refuge du Vieux-Vernègues' },
     },
   },

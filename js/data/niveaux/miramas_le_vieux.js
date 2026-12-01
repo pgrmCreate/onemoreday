@@ -175,7 +175,7 @@ export default plan({
   e.lumiere('lanterne', inf.x0 + 4, inf.y0 + 1, { r: 4, i: 0.55 });
   e.pnj('bastien', inf.x0 + 2, inf.y0 + 4, { marqueur: 'bastien' });
   e.pnj('ref_noa', inf.x0 + 1, inf.y0 + 3, { nom: 'Noa', style: S.enfant, dir: Math.PI, si: { pasFlag: ['siege_commence', 'familles_parties'] },
-    repliques: ['(Assise au bord de son lit, elle tousse longtemps, puis elle te regarde.) C’est toi qui viens d’arriver ?', '(Elle a les joues rouges et le souffle qui siffle.) Maman dit que ça va passer.'] });
+    repliques: ['(Assise au bord de son lit, elle tousse longtemps avant de lever la tête.) C’est toi qui viens d’arriver ?', '(Elle a les joues rouges et le souffle qui siffle.) Maman dit que ça va passer.'] });
 
   // ═══════════ La maison de la radio (Inès) ═══════════
   const rad = e.piece(33, 40, 10, 8, { nom: 'La maison de la radio', sol: 'tomettes', mur: 'pierre', sombre: 1, sansMorts: true, toit: 'tuiles',
@@ -234,7 +234,7 @@ export default plan({
   e.pnj('fernand', 42, 24, { marqueur: 'fernand' });
   e.pnj('karine', sc.x0 + 3, sc.y0 + 2, { marqueur: 'karine' });
   e.pnj('ref_yohan', pass.x0 + 3, pass.y0 + 1, { nom: 'Yohan', style: S.jeune, dir: Math.PI, si: VIVANT,
-    repliques: ['L’autre soir, j’ai gardé ma lampe braquée sur toi pendant cinq minutes. Ne le prends pas mal.', 'La nuit, on tourne sur le rempart : deux heures chacun.'] });
+    repliques: ['L’autre soir, j’ai gardé ma lampe braquée sur toi pendant cinq minutes. Le prends pas mal.', 'La nuit, on tourne sur le rempart : deux heures chacun.'] });
   e.pnj('ref_malik', sc.x0 + 7, sc.y0 + 3, { nom: 'Malik', style: S.vieux, dir: Math.PI / 2, si: VIVANT,
     repliques: ['Pois chiches, riz, et ce que Fernand ramène des collines. Ne te plains pas du menu.', 'Avant, j’avais un restaurant à Istres. Trente couverts le midi.'] });
   e.pnj('ref_celine', 31, 28, { nom: 'Céline', style: S.karine, dir: -Math.PI / 2, si: VIVANT,
@@ -248,7 +248,7 @@ export default plan({
   // ═══════════ Le siège ═══════════
   e.pnj('ref_helene_siege', 14, 33, { nom: 'Hélène', style: S.helene, dir: -Math.PI / 2, si: SIEGE, repliques: ['Tiens ton poste. Je compte sur toi.', 'S’ils passent la porte, c’est fini. Alors ils ne la passent pas.'] });
   e.pnj('ref_yohan_siege', 15, 29, { nom: 'Yohan', style: S.jeune, dir: Math.PI, si: SIEGE, repliques: ['Ça cogne. Ça cogne depuis une heure.'] });
-  e.pnj('ref_malik_siege', 58, 9, { nom: 'Malik', style: S.vieux, dir: -Math.PI / 2, si: SIEGE, repliques: ['J’ai une fourche. Je n’ai jamais tué personne avec une fourche.'] });
+  e.pnj('ref_malik_siege', 58, 9, { nom: 'Malik', style: S.vieux, dir: -Math.PI / 2, si: SIEGE, repliques: ['J’ai une fourche. J’ai jamais tué personne avec une fourche.'] });
   e.pnj('ref_fernand_siege', 30, 18, { nom: 'Fernand', style: S.fernand, dir: -Math.PI / 2, si: SIEGE, repliques: ['Fais ce qu’elle dit, petit. Ce soir, elle a raison.'] });
   for (let k = 0; k < 14; k++) e.zombie(k % 5 === 0 ? 'coureur' : 'errant', 1 + (k * 3) % 8, 22 + (k * 5) % 14, { etat: k < 6 ? 'cogne' : 'erre', si: SIEGE, dir: 0 });
   for (let k = 0; k < 8; k++) e.zombie('errant', 55 + (k * 3) % 12, 1 + (k % 3), { etat: 'erre', si: SIEGE, dir: Math.PI / 2 });

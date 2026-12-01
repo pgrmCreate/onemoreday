@@ -120,7 +120,7 @@ export default {
   ],
   legende: {
     'K': { porte: true, verrou: { forcer: 'pied_de_biche' }, nom: 'la porte de la chambre froide',
-      message: 'La porte de la chambre froide est bloquée de l’intérieur, et quelque chose cogne derrière, sans un mot. Un pied-de-biche ferait levier.' },
+      message: 'La porte de la chambre froide est bloquée de l’intérieur. Derrière, on cogne sans un mot. Un pied-de-biche ferait levier.' },
     'F': { zombie: 'errant', etat: 'cogne' },
     'P': { prop: 'palette', nom: 'les palox de pommes' },
     'Q': { prop: 'palette', nom: 'les palox de poires' },

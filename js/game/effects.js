@@ -47,6 +47,9 @@ export function appliquerEffets(effets, ctx = {}) {
         case 'mal': survival.ajouterMal(p, v); break;
         case 'infection': if (v) survival.ajouterMal(p, 15); break;
         case 'tempsMin': clock.sauter(v); break;   // co-op : l'invité demande le saut à l'hôte
+        // une ellipse : l'horloge passe à cette heure du jour (0-23) si elle ne l'a pas encore atteinte (on a marché toute
+        // la journée au pas des blessés, on arrive au coucher du soleil) ; plus tard dans la journée, rien ne change
+        case 'jusqua': { const m = G.world.minutes % 1440, cible = v * 60; if (m < cible) clock.sauter(cible - m); break; }
         case 'xp': player.gagnerXps(v); break;
         case 'decouvrir': for (const id of (Array.isArray(v) ? v : [v])) { const L = G.world.lieux[id] || (G.world.lieux[id] = {}); if (!L.decouvert) { L.decouvert = true; emit('lieu:decouvert', { id }); } } break;
         case 'quete': for (const q of (Array.isArray(v[0]) ? v : [v])) quetes.avancer(q[0], q[1]); break;

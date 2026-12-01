@@ -28,7 +28,13 @@ let uidBlessure = 1;
 // exterieur : dehors ? ; feuProche : à ≤ 3 cases d'un feu ; meteo : 'clair'|'mistral'|'pluie'|… ; lieuSur : barricadé/refuge.
 // abrite : sous un toit (bâtiment, ou toit construit) — la pluie ne mouille pas ; pluie : intensité 0 / 0,55 / 1.
 const contexte = { exterieur: null, abrite: null, pluie: 0, feuProche: false, meteo: 'clair', lieuSur: false, sourceEau: null, lumiere: true };
-export function setContexteSurvie(patch) { Object.assign(contexte, patch || {}); emit('survie', { contexte: true }); }
+// L'exploration redonne le contexte deux fois par seconde : on ne prévient que s'il a changé (sinon les panneaux ouverts se
+// redessinaient en boucle, et un clic sur deux tombait dans le vide).
+export function setContexteSurvie(patch) {
+  let change = false;
+  for (const [k, v] of Object.entries(patch || {})) if (contexte[k] !== v) { contexte[k] = v; change = true; }
+  if (change) emit('survie', { contexte: true });
+}
 export function contexteSurvie() { return { ...contexte }; }
 function estDehors(p) { if (contexte.exterieur != null) return contexte.exterieur; return !!(p.position && p.position.mode === 'voyage'); }
 
@@ -233,7 +239,7 @@ function uneMinute(p, act) {
       if (b.bandee) m *= b.bandage === 'miel' ? INF.PANSEMENT_MIEL : (b.bandage === 'sale' ? INF.BANDAGE_SALE : INF.BANDAGE_PROPRE);
       if (b.souillee) m *= INF.SOUILLEE;
       if (b.animale) m *= INF.ANIMALE;
-      if (Math.random() < parMin(T.infH * m)) { b.infecte = true; emit('toast', { texte: `Ta plaie ${b.zone} s'est infectée.`, type: 'mauvais' }); emit('blessure', { infection: b.uid }); }
+      if (Math.random() < parMin(T.infH * m)) { b.infecte = true; emit('toast', { texte: `Ta plaie ${b.zone} s’est infectée.`, type: 'mauvais' }); emit('blessure', { infection: b.uid }); }
     }
     // Guérison
     if (!b.saigne && !b.infecte) {
@@ -249,7 +255,7 @@ function uneMinute(p, act) {
   const gueries = p.blessures.filter(b => b.guerison >= 1);
   if (gueries.length) {
     p.blessures = p.blessures.filter(b => b.guerison < 1);
-    for (const b of gueries) emit('toast', { texte: `${SV.BLESSURES[b.type].nom} ${b.zone} : guérie.`, type: 'bon' });
+    for (const b of gueries) emit('toast', { texte: `${SV.BLESSURES[b.type].nom} ${b.zone} : elle est guérie.`, type: 'bon' });
     emit('blessure', { gueries: gueries.length });
   }
   // Maladies
@@ -264,7 +270,7 @@ function uneMinute(p, act) {
   for (const k of ['antidouleur', 'alcool', 'tisane', 'vitamines', 'douleurAigue', 'nausee', 'courbatures']) if (Ef[k] > 0) Ef[k]--;
   if (Ef.antibioDans > 0 && --Ef.antibioDans <= 0) {
     let n = 0; for (const b of p.blessures) if (b.infecte) { b.infecte = false; n++; }
-    delete Mx.fievre; if (n) emit('toast', { texte: 'Les antibiotiques ont fait leur œuvre.', type: 'bon' });
+    delete Mx.fievre; if (n) emit('toast', { texte: 'Les antibiotiques ont fait effet.', type: 'bon' });
   }
   if (Ef.charbonDans > 0 && --Ef.charbonDans <= 0) delete Mx.intoxication;
   // Le mal décline
@@ -278,7 +284,7 @@ function uneMinute(p, act) {
   if (act !== 'combat') p.sta = Math.min(p.staMax, p.sta + (dort ? 100 : SV.STA_HORS_COMBAT.repos * ((Ef.courbatures || 0) > 0 ? (Ef.courbaturesSta || 1) : 1)));
   if (perte > 0) retirerPv(p, perte, cause);
   // Évanouissement
-  if (p.fatigue <= 0 && !dort && !p._evanoui) { p._evanoui = true; emit('survie:evanoui', {}); emit('toast', { texte: 'Tes jambes lâchent. Tu t\'effondres.', type: 'mauvais' }); }
+  if (p.fatigue <= 0 && !dort && !p._evanoui) { p._evanoui = true; emit('survie:evanoui', {}); emit('toast', { texte: 'Tes jambes lâchent. Tu t’effondres.', type: 'mauvais' }); }
   if (p.fatigue > 10) p._evanoui = false;
 }
 const clamp = (v) => Math.max(0, Math.min(100, v));
@@ -306,34 +312,34 @@ export function etatsCorps(p) {
     if (n) r.push({ id, niveau: n, label: labels[n - 1], detail, mauvais: true });
   };
   jauge('faim', p.faim, [55, SE.faim.gene, SE.faim.grave, 1], ['Un petit creux', 'Faim', 'Affamé{|e}', 'Affamé{|e}, faible'], 'Mange quelque chose.');
-  jauge('soif', p.soif, [SE.soif.gene + 15, SE.soif.gene, SE.soif.grave, 1], ['La bouche sèche', 'Assoiffé{|e}', 'Déshydraté{|e}', 'Tu meurs de soif'], 'Bois. De l\'eau propre si possible.');
+  jauge('soif', p.soif, [SE.soif.gene + 15, SE.soif.gene, SE.soif.grave, 1], ['La bouche sèche', 'Assoiffé{|e}', 'Déshydraté{|e}', 'Tu meurs de soif'], 'Bois, de l’eau propre si possible.');
   jauge('fatigue', p.fatigue, [SE.fatigue.gene + 20, SE.fatigue.gene, SE.fatigue.grave, 5], ['Las{|se}', 'Fatigué{|e}', 'Épuisé{|e}', 'Tu tombes de sommeil'], 'Dors dans un lieu sûr.');
   const dl = douleur(p), D = S().DOULEUR.SEUILS;
-  if (dl > 10) r.push({ id: 'douleur', niveau: dl > D[2] ? 4 : dl > D[1] ? 3 : dl > D[0] ? 2 : 1, label: dl > D[2] ? 'Douleur atroce' : dl > D[1] ? 'Forte douleur' : dl > D[0] ? 'Douleur' : 'Douleur légère', detail: `Douleur ${dl}/100. Antidouleurs : −40 pendant 4 h.`, mauvais: true });
+  if (dl > 10) r.push({ id: 'douleur', niveau: dl > D[2] ? 4 : dl > D[1] ? 3 : dl > D[0] ? 2 : 1, label: dl > D[2] ? 'Douleur atroce' : dl > D[1] ? 'Forte douleur' : dl > D[0] ? 'Douleur' : 'Douleur légère', detail: `Ta douleur est à ${dl}/100. Un antidouleur la réduit de 40 pendant 4 h.`, mauvais: true });
   const saign = p.blessures.filter(b => b.saigne);
   if (saign.length) {
     const debit = saign.reduce((s, b) => s + S().BLESSURES[b.type].saigne, 0);
-    r.push({ id: 'saignement', niveau: debit >= 0.15 ? 4 : debit >= 0.08 ? 3 : debit >= 0.04 ? 2 : 1, label: debit >= 0.08 ? 'Hémorragie' : 'Saignement', detail: `${saign.length} plaie${saign.length > 1 ? 's' : ''} saigne${saign.length > 1 ? 'nt' : ''} (−${Math.round(debit * 60)} PV/h). Bande-la.`, mauvais: true });
+    r.push({ id: 'saignement', niveau: debit >= 0.15 ? 4 : debit >= 0.08 ? 3 : debit >= 0.04 ? 2 : 1, label: debit >= 0.08 ? 'Hémorragie' : 'Saignement', detail: `${saign.length} plaie${saign.length > 1 ? 's' : ''} saigne${saign.length > 1 ? 'nt' : ''} : tu perds ${Math.round(debit * 60)} PV par heure. Pose un bandage.`, mauvais: true });
   }
   const inf = p.blessures.filter(b => b.infecte).length;
   if (inf) r.push({ id: 'infection', niveau: Math.min(4, inf + 1), label: 'Plaie infectée', detail: 'Désinfecte, ou prends des antibiotiques.', mauvais: true });
-  if (p.maladies.fievre) r.push({ id: 'fievre', niveau: 2, label: 'Fièvre', detail: 'Soif et fatigue accrues. Tisane ou antibiotiques.', mauvais: true });
-  if (p.maladies.intoxication) r.push({ id: 'malade', niveau: 3, label: 'Intoxication', detail: 'Tu vomis. Charbon actif : fin en 30 min.', mauvais: true });
-  if (p.maladies.rhume) r.push({ id: 'rhume', niveau: 1, label: 'Enrhumé{|e}', detail: 'Tu tousses : ça s\'entend.', mauvais: true });
+  if (p.maladies.fievre) r.push({ id: 'fievre', niveau: 2, label: 'Fièvre', detail: 'Tu as plus soif et tu te fatigues plus vite. Prends une tisane ou des antibiotiques.', mauvais: true });
+  if (p.maladies.intoxication) r.push({ id: 'malade', niveau: 3, label: 'Intoxication', detail: 'Tu vomis. Avec du charbon actif, ça s’arrête en 30 minutes.', mauvais: true });
+  if (p.maladies.rhume) r.push({ id: 'rhume', niveau: 1, label: 'Enrhumé{|e}', detail: 'Tu tousses : ça s’entend.', mauvais: true });
   const sm = stadeMouille(p);
-  if (sm) r.push({ id: 'mouille', niveau: sm, label: ['Humide', 'Mouillé{|e}', 'Trempé{|e}', 'Trempé{|e} jusqu\'aux os'][sm - 1], detail: sm >= 3 ? 'Tes vêtements te glacent et te ralentissent. Mets-toi à l\'abri, près d\'un feu.' : 'Mets-toi à l\'abri pour sécher (plus vite près d\'un feu).', mauvais: sm >= 2 });
+  if (sm) r.push({ id: 'mouille', niveau: sm, label: ['Humide', 'Mouillé{|e}', 'Trempé{|e}', 'Trempé{|e} jusqu’aux os'][sm - 1], detail: sm >= 3 ? 'Tes vêtements te glacent et te ralentissent. Mets-toi à l’abri, près d’un feu.' : 'Mets-toi à l’abri pour sécher. Près d’un feu, tu sèches plus vite.', mauvais: sm >= 2 });
   const d = deficitFroid(p);
-  if (d > 0) r.push({ id: 'froid', niveau: Math.min(4, d), label: d >= 3 ? 'Transi{|e}' : d >= 2 ? 'Tu grelottes' : 'Frais', detail: `Il te manque ${d} de chaleur. Couvre-toi, ou approche un feu.`, mauvais: true });
+  if (d > 0) r.push({ id: 'froid', niveau: Math.min(4, d), label: d >= 3 ? 'Transi{|e}' : d >= 2 ? 'Tu grelottes' : 'Frais', detail: `Il te manque ${d} de chaleur. Couvre-toi, ou approche-toi d’un feu.`, mauvais: true });
   const sp = inv.surpoids(p);
-  if (sp.f > 0 || sp.bloque) r.push({ id: 'surcharge', niveau: sp.bloque ? 4 : sp.f > 0.66 ? 3 : sp.f > 0.33 ? 2 : 1, label: sp.bloque ? 'Trop lourd : immobile' : 'Surchargé{|e}', detail: `${fmtKg(sp.kg)} / ${fmtKg(sp.max)}.`, mauvais: true });
+  if (sp.f > 0 || sp.bloque) r.push({ id: 'surcharge', niveau: sp.bloque ? 4 : sp.f > 0.66 ? 3 : sp.f > 0.33 ? 2 : 1, label: sp.bloque ? 'Trop lourd pour bouger' : 'Surchargé{|e}', detail: `${fmtKg(sp.kg)} / ${fmtKg(sp.max)}.`, mauvais: true });
   const M = S().CONTAMINATION.SEUILS, mal = p.mal || 0;
-  if (mal > 0) r.push({ id: 'mal', niveau: mal >= M.delire ? 4 : mal >= M.fievre_noire ? 3 : mal >= M.noirceur ? 2 : 1, label: mal >= M.delire ? 'Délire' : mal >= M.fievre_noire ? 'Fièvre noire' : mal >= M.noirceur ? 'Veines noires' : 'Le mal', detail: `Le mal : ${Math.round(mal)}/100. À 100, tu redeviens l'un d'eux.`, mauvais: true });
-  if ((p.effets.nausee || 0) > 0) r.push({ id: 'nausee', niveau: 1, label: 'Nauséeux{|se}', detail: 'Trop mangé. Ton souffle revient moins vite.', mauvais: true });
+  if (mal > 0) r.push({ id: 'mal', niveau: mal >= M.delire ? 4 : mal >= M.fievre_noire ? 3 : mal >= M.noirceur ? 2 : 1, label: mal >= M.delire ? 'Délire' : mal >= M.fievre_noire ? 'Fièvre noire' : mal >= M.noirceur ? 'Veines noires' : 'Le mal', detail: `Le mal est à ${Math.round(mal)}/100. À 100, tu redeviens l’un d’eux.`, mauvais: true });
+  if ((p.effets.nausee || 0) > 0) r.push({ id: 'nausee', niveau: 1, label: 'Nauséeux{|se}', detail: 'Tu as trop mangé. Ton souffle revient moins vite.', mauvais: true });
   else if ((p.estomac || 0) >= RP().ESTOMAC_MAX * RP().REPU) r.push({ id: 'repu', niveau: 1, label: 'Repu{|e}', detail: 'Ton estomac est plein : attends un peu avant de remanger.', mauvais: false });
   const co = corpulence(p);
   if (co.id !== 'normal') r.push({ id: 'corpulence', niveau: co.niveau, label: co.label, detail: `${fmtKg(co.kg)}. ${co.detail}`, mauvais: true });
-  if ((p.effets.courbatures || 0) > 0) r.push({ id: 'courbatures', niveau: 1, label: 'Courbatures', detail: 'Une nuit à même le sol. Ça passera dans quelques heures.', mauvais: true });
-  if ((p.effets.antidouleur || 0) > 0) r.push({ id: 'calme', niveau: 1, label: 'Sous calmants', detail: 'La douleur est tenue à distance.', mauvais: false });
+  if ((p.effets.courbatures || 0) > 0) r.push({ id: 'courbatures', niveau: 1, label: 'Courbatures', detail: 'Tu as mal dormi. Ça passera dans quelques heures.', mauvais: true });
+  if ((p.effets.antidouleur || 0) > 0) r.push({ id: 'calme', niveau: 1, label: 'Sous calmants', detail: 'Les calmants atténuent ta douleur.', mauvais: false });
   return r;
 }
 const fmtKg = (k) => `${(Math.round(k * 10) / 10).toString().replace('.', ',')} kg`;
@@ -352,7 +358,7 @@ const ACTIONS_SOIN = {
 export const LIBELLES_SOIN = {
   bander: 'Bander', desinfecter: 'Désinfecter', nettoyer: 'Laver au savon', suturer: 'Suturer', attelle: 'Poser une attelle',
   cauteriser: 'Cautériser', antibio: 'Prendre des antibiotiques', antidouleur: 'Prendre un antidouleur', vitamines: 'Prendre des vitamines',
-  tisane: 'Boire la tisane', onguent: 'Appliquer l\'onguent', charbon: 'Avaler le charbon actif',
+  tisane: 'Boire la tisane', onguent: 'Appliquer l’onguent', charbon: 'Avaler le charbon actif',
 };
 // Action de soin portée par un objet (ou 'cauteriser').
 export function actionSoin(objetId) {
@@ -373,16 +379,16 @@ export function minuteurReflexe(b) {
 export function peutSoigner(p, b, action) {
   p = joueur(p);
   switch (action) {
-    case 'bander': return b.bandee ? { ok: false, raison: 'Déjà bandée.' } : ['contusion', 'fracture'].includes(b.type) ? { ok: false, raison: 'Un bandage n\'y fera rien.' } : { ok: true };
+    case 'bander': return b.bandee ? { ok: false, raison: 'Cette plaie est déjà bandée.' } : ['contusion', 'fracture'].includes(b.type) ? { ok: false, raison: 'Un bandage n’y fera rien.' } : { ok: true };
     case 'desinfecter': return ['contusion', 'fracture'].includes(b.type) ? { ok: false, raison: 'Rien à désinfecter.' } : { ok: true };
-    case 'nettoyer': return b.nettoyee ? { ok: false, raison: 'Déjà lavée.' } : ['contusion', 'fracture'].includes(b.type) ? { ok: false, raison: 'Rien à laver.' } : { ok: true };
-    case 'suturer': return b.type === 'morsure' ? { ok: false, raison: 'On ne recoud pas une morsure : elle doit s\'écouler.' } : b.suturee ? { ok: false, raison: 'Déjà recousue.' } : ['entaille', 'profonde'].includes(b.type) ? { ok: true } : { ok: false, raison: 'Pas besoin de points.' };
-    case 'attelle': return b.type !== 'fracture' ? { ok: false, raison: 'Seulement pour une fracture.' } : b.attelle ? { ok: false, raison: 'Déjà immobilisée.' } : { ok: true };
+    case 'nettoyer': return b.nettoyee ? { ok: false, raison: 'Cette plaie est déjà lavée.' } : ['contusion', 'fracture'].includes(b.type) ? { ok: false, raison: 'Rien à laver.' } : { ok: true };
+    case 'suturer': return b.type === 'morsure' ? { ok: false, raison: 'On ne recoud pas une morsure : elle doit s’écouler.' } : b.suturee ? { ok: false, raison: 'Cette plaie est déjà recousue.' } : ['entaille', 'profonde'].includes(b.type) ? { ok: true } : { ok: false, raison: 'Pas besoin de points.' };
+    case 'attelle': return b.type !== 'fracture' ? { ok: false, raison: 'Seulement pour une fracture.' } : b.attelle ? { ok: false, raison: 'Cette fracture est déjà immobilisée.' } : { ok: true };
     case 'onguent': return ['brulure', 'contusion'].includes(b.type) && !b.onguent ? { ok: true } : { ok: false, raison: 'Pour une brûlure ou une contusion.' };
     case 'cauteriser': {
       if (!['morsure', 'profonde', 'entaille'].includes(b.type)) return { ok: false, raison: 'Rien à cautériser.' };
       if (!inv.hasTag('couper', p)) return { ok: false, raison: 'Il faut une lame.' };
-      if (!inv.hasTag('allumer', p)) return { ok: false, raison: 'Il faut une flamme (briquet, allumettes).' };
+      if (!inv.hasTag('allumer', p)) return { ok: false, raison: 'Il faut une flamme : un briquet ou des allumettes.' };
       return { ok: true };
     }
     default: return { ok: true };
@@ -402,7 +408,7 @@ export function soinsPossibles(p, i) {
       const ordre = ['pansement_miel', 'bandage', 'bandage_fortune', 'desinfectant', 'lingette', 'alcool_fort'];
       cands.sort((x, y) => ((ordre.indexOf(x) + 99) % 99) - ((ordre.indexOf(y) + 99) % 99));
       objet = cands[0] || null;
-      if (!objet && v.ok) { r.push({ action: a, label: LIBELLES_SOIN[a], objet: null, ok: false, raison: 'Rien pour ça dans ton sac.', urgent: false }); continue; }
+      if (!objet && v.ok) { r.push({ action: a, label: LIBELLES_SOIN[a], objet: null, ok: false, raison: 'Tu n’as rien pour ça dans ton sac.', urgent: false }); continue; }
     }
     r.push({ action: a, label: LIBELLES_SOIN[a], objet, ok: v.ok, raison: v.raison, urgent: !!(ref && ref.action === a) || (a === 'bander' && b.saigne) });
   }
@@ -418,7 +424,7 @@ export function soigner(p, blessureIndex, objetId, opts = {}) {
   const b = global ? null : p.blessures[blessureIndex];
   if (!global && !b) return { ok: false, raison: 'Quelle plaie ?' };
   if (b) { const v = peutSoigner(p, b, action); if (!v.ok) return v; }
-  if (objetId !== 'cauteriser' && !opts.horsSac && !inv.hasItem(objetId, 1, p)) return { ok: false, raison: 'Tu n\'en as plus.' };
+  if (objetId !== 'cauteriser' && !opts.horsSac && !inv.hasItem(objetId, 1, p)) return { ok: false, raison: 'Tu n’en as plus.' };
   const SV = S(), CT = SV.CONTAMINATION, INF = SV.INFECTION, med = niveau('medecine', p);
   const eff = 1 + REGLAGES.competences.EFFETS.medecine.efficacite * med;
   let texte = '', xp = REGLAGES.competences.XP_ACTIONS.soin; // { medecine: 4 }
@@ -426,19 +432,19 @@ export function soigner(p, blessureIndex, objetId, opts = {}) {
   switch (action) {
     case 'bander':
       b.bandee = true; b.saigne = false; b.bandage = d.antiseptique ? 'miel' : (d.qualite || 1) < 1 ? 'sale' : 'propre';
-      texte = `Plaie ${b.zone} bandée.`; break;
+      texte = `Tu bandes ta plaie ${b.zone}.`; break;
     case 'desinfecter': {
       const cle = objetId === 'lingette' ? 'lingette' : objetId === 'alcool_fort' ? 'alcool_fort' : 'desinfectant';
       const prend = cle !== 'alcool_fort' || Math.random() < INF.ALCOOL_REUSSITE;
       const ref = minuteurReflexe(b);
       if (prend) {
         b.desinfJusqua = maintenant() + Math.round(INF.DESINFECTION_MIN[cle] * eff); b.desinfectee = true;
-        if (ref && ref.action === 'desinfecter' && b.mal > 0) { ajouterMal(p, -b.mal); texte = 'Désinfectée à temps : le mal ne passera pas par là.'; b.mal = 0; }
-        else texte = `Plaie ${b.zone} désinfectée.`;
-      } else texte = 'L\'alcool brûle, mais tu as mal visé. À refaire.';
+        if (ref && ref.action === 'desinfecter' && b.mal > 0) { ajouterMal(p, -b.mal); texte = 'Tu as désinfecté à temps. Le mal ne passera pas par là.'; b.mal = 0; }
+        else texte = `Tu désinfectes ta plaie ${b.zone}.`;
+      } else texte = 'L’alcool brûle, mais tu as mal visé. Il faut recommencer.';
       break;
     }
-    case 'nettoyer': b.nettoyee = true; texte = `Plaie ${b.zone} lavée au savon.`; break;
+    case 'nettoyer': b.nettoyee = true; texte = `Tu laves ta plaie ${b.zone} au savon.`; break;
     case 'suturer': {
       const C = SV.SOINS.suturer;
       b.suturee = true; b.saigne = false; retirerPv(p, -C.pv > 0 ? -C.pv : 0, 'hemorragie');
@@ -446,19 +452,19 @@ export function soigner(p, blessureIndex, objetId, opts = {}) {
       xp = REGLAGES.competences.XP_ACTIONS.suture; texte = 'Tu serres les dents. Les points tiennent.'; break;
     }
     case 'attelle': b.attelle = true; texte = 'Le membre est immobilisé.'; break;
-    case 'onguent': b.onguent = true; if (b.infecte == null) b.infecte = false; texte = 'La brûlure se calme sous l\'onguent.'; break;
+    case 'onguent': b.onguent = true; if (b.infecte == null) b.infecte = false; texte = 'La douleur se calme sous l’onguent.'; break;
     case 'cauteriser': {
       const C = CT.CAUTERISER_COUT, ref = minuteurReflexe(b);
       b.saigne = false; b.suturee = b.type !== 'morsure' ? true : b.suturee;
-      if (ref && b.type === 'morsure' && b.mal > 0) { const retire = b.mal * (1 - CT.CAUTERISER_MULT); ajouterMal(p, -retire); b.mal -= retire; texte = 'La lame rougie. L\'odeur. Le mal recule — un peu.'; }
+      if (ref && b.type === 'morsure' && b.mal > 0) { const retire = b.mal * (1 - CT.CAUTERISER_MULT); ajouterMal(p, -retire); b.mal -= retire; texte = 'Tu appliques la lame rougie sur la morsure. Le mal recule un peu.'; }
       else texte = 'Tu cautérises. La plaie ne saigne plus.';
       retirerPv(p, C.pv, 'hemorragie'); douleurAigue(p, C.douleur, 90);
       p.blessures.push({ ...infligerBrulure(b.zone) });
       xp = REGLAGES.competences.XP_ACTIONS.cauteriser; break;
     }
-    case 'antibio': p.effets.antibioDans = SV.INFECTION.ANTIBIO_DELAI_MIN; for (const w of p.blessures) { w.desinfJusqua = Math.max(w.desinfJusqua || 0, maintenant() + INF.DESINFECTION_MIN.antibiotiques); } texte = 'Antibiotiques pris. Effet dans 3 h. Contre le mal, ils ne peuvent rien.'; break;
-    case 'antidouleur': p.effets.antidouleur = Math.round(SV.DOULEUR.ANTIDOULEUR.min * eff); p.effets.medecineNiv = med; texte = 'La douleur s\'éloigne.'; break;
-    case 'vitamines': p.effets.vitamines = 720; p.sta = Math.min(p.staMax, p.sta + (SV.SOINS.vitamines.sta || 0)); texte = 'Vitamines avalées.'; break;
+    case 'antibio': p.effets.antibioDans = SV.INFECTION.ANTIBIO_DELAI_MIN; for (const w of p.blessures) { w.desinfJusqua = Math.max(w.desinfJusqua || 0, maintenant() + INF.DESINFECTION_MIN.antibiotiques); } texte = 'Tu prends les antibiotiques. Ils agiront dans 3 h. Contre le mal, ils ne peuvent rien.'; break;
+    case 'antidouleur': p.effets.antidouleur = Math.round(SV.DOULEUR.ANTIDOULEUR.min * eff); p.effets.medecineNiv = med; texte = 'La douleur s’éloigne.'; break;
+    case 'vitamines': p.effets.vitamines = 720; p.sta = Math.min(p.staMax, p.sta + (SV.SOINS.vitamines.sta || 0)); texte = 'Tu avales les vitamines.'; break;
     case 'tisane': p.effets.tisane = SV.DOULEUR.TISANE.min; p.soif = clamp(p.soif + (SV.SOINS.tisane.soif || 0)); if (p.maladies.fievre && !p.blessures.some(w => w.infecte)) p.maladies.fievre.reste = Math.min(p.maladies.fievre.reste, 60); p.effets.vitamines = Math.max(p.effets.vitamines || 0, 720); texte = 'La tisane est amère et chaude.'; break;
     case 'charbon': p.effets.charbonDans = 30; texte = 'Le charbon fera effet dans une demi-heure.'; break;
   }
@@ -522,7 +528,7 @@ export function mangerObjet(entree, p, opts = {}) {
   const R = RP(), reste0 = entree.reste ?? 1, dejaOuvert = entree.reste != null || entree.ouvert != null;
   if (d.besoinOuvre && !dejaOuvert && !inv.hasTag('ouvrir', p) && !inv.hasTag('couper', p)) return { ok: false, raison: 'Il faut un ouvre-boîte ou une lame.' };
   const dispo = pointsAliment(entree.id, reste0);
-  if (dispo > 0 && p.faim >= R.RASSASIE && !opts.forcer) return { ok: false, peutForcer: true, raison: genrer('Tu n\'as plus faim : tu es calé{|e}.') };
+  if (dispo > 0 && p.faim >= R.RASSASIE && !opts.forcer) return { ok: false, peutForcer: true, raison: genrer('Tu n’as plus faim : tu es calé{|e}.') };
   if (dispo > 0 && placeEstomac(p) < R.BOUCHEE && !opts.forcer) return { ok: false, peutForcer: true, raison: genrer('Tu es repu{|e} : ton estomac est plein. Attends un peu avant de remanger.') };
   let pris = pointsPrevus(entree, p, opts);
   if (opts.maxPoints != null) pris = Math.min(pris, Math.max(0, opts.maxPoints));
@@ -544,8 +550,8 @@ export function mangerObjet(entree, p, opts = {}) {
   const quoi = `${d.nom} : ` + (fini ? (reste0 < 1 ? 'tu finis ce qui restait' : 'tu manges tout')
     : part < 0.3 ? 'tu en manges quelques bouchées' : part < 0.6 ? 'tu en manges la moitié' : 'tu en manges presque tout');
   const repu = placeEstomac(p) < R.BOUCHEE;
-  const etat = opts.forcer ? 'Tu t\'es forcé{|e}. L\'estomac proteste.' : p.faim >= R.RASSASIE ? 'Tu es calé{|e}.'
-    : repu ? `Tu es repu{|e} pour l'instant (${motFaim(p).toLowerCase()}).` : `${motFaim(p)}.`;
+  const etat = opts.forcer ? 'Tu t’es forcé{|e}. Ton estomac proteste.' : p.faim >= R.RASSASIE ? 'Tu es calé{|e}.'
+    : repu ? `Tu es repu{|e} pour l’instant (${motFaim(p).toLowerCase()}).` : `${motFaim(p)}.`;
   const texte = genrer(`${quoi}${tourne ? ' (ça avait tourné)' : ''}. ${fini ? '' : 'Tu gardes le reste. '}${etat}`);
   emit('survie', { mange: entree.id }); son('manger');
   return { ok: true, fini, reste, ouvert: fini ? null : (entree.ouvert ?? maintenant()), texte, rend: fini ? d.rend || null : null };
@@ -558,7 +564,7 @@ export function manger(ref, p, opts = {}) {
     return k >= 0 ? k : p.inventaire.findIndex(it => it.id === ref);
   })();
   const it = p.inventaire[idx];
-  if (!it) return { ok: false, raison: 'Tu n\'en as pas.' };
+  if (!it) return { ok: false, raison: 'Tu n’en as pas.' };
   const r = mangerObjet(it, p, opts);
   if (!r.ok) return r;
   const id = it.id;
@@ -576,12 +582,12 @@ export function boire(ref, p) {
     const E = S().EAU; const pris = inv.preleverEau(ref, E.DOSE_L, p); if (!pris) return { ok: false, raison: 'Il est vide.' };
     p.soif = clamp(p.soif + E.SOIF_PAR_L[pris.q] * pris.L);
     if (pris.q === 'croupie') risqueMaladie(p, { type: 'intoxication', p: S().RISQUES_ALIMENTS.eau_croupie });
-    emit('toast', { texte: pris.q === 'propre' ? 'Tu bois une gorgée d\'eau.' : 'L\'eau a un goût de vase.', type: 'info' });
+    emit('toast', { texte: pris.q === 'propre' ? 'Tu bois une gorgée d’eau.' : 'L’eau a un goût de vase.', type: 'info' });
     emit('survie', { boit: true }); son('boire');
     return { ok: true };
   }
   const d = ITEMS[ref]; if (!d || d.type !== 'boisson') return { ok: false, raison: 'Ça ne se boit pas.' };
-  if (!inv.hasItem(ref, 1, p)) return { ok: false, raison: 'Tu n\'en as pas.' };
+  if (!inv.hasItem(ref, 1, p)) return { ok: false, raison: 'Tu n’en as pas.' };
   inv.removeItem(ref, 1, p);
   appliquerConso(p, d);
   if (d.special === 'alcool') { p.effets.alcool = S().DOULEUR.ALCOOL.min; }
@@ -612,7 +618,7 @@ export function peutConsommer(entree, p) {
   if (!d) return { ok: false, raison: 'Ça ne se consomme pas.' };
   if (d.type === 'nourriture') {
     if (d.besoinOuvre && entree.reste == null && entree.ouvert == null && !inv.hasTag('ouvrir', p) && !inv.hasTag('couper', p)) return { ok: false, raison: 'Il faut un ouvre-boîte ou une lame.' };
-    if (pointsAliment(entree.id, entree.reste ?? 1) > 0 && p.faim >= RP().RASSASIE) return { ok: false, peutForcer: true, raison: genrer('Tu n\'as plus faim : tu es calé{|e}.') };
+    if (pointsAliment(entree.id, entree.reste ?? 1) > 0 && p.faim >= RP().RASSASIE) return { ok: false, peutForcer: true, raison: genrer('Tu n’as plus faim : tu es calé{|e}.') };
     if (pointsAliment(entree.id, entree.reste ?? 1) > 0 && placeEstomac(p) < RP().BOUCHEE) return { ok: false, peutForcer: true, raison: genrer('Tu es repu{|e} : ton estomac est plein. Attends un peu avant de remanger.') };
     return { ok: true };
   }
@@ -620,7 +626,7 @@ export function peutConsommer(entree, p) {
   if (d.type === 'soin') {
     const a = actionSoin(entree.id); if (!a) return { ok: false, raison: 'Ça ne soigne pas.' };
     if (SOINS_GLOBAUX.includes(a)) return { ok: true };
-    return plaiePour(p, entree.id) >= 0 ? { ok: true } : { ok: false, raison: p.blessures.length ? 'Aucune plaie qui en a besoin.' : 'Tu n\'as pas de plaie à soigner.' };
+    return plaiePour(p, entree.id) >= 0 ? { ok: true } : { ok: false, raison: p.blessures.length ? 'Aucune de tes plaies n’en a besoin.' : 'Tu n’as pas de plaie à soigner.' };
   }
   return { ok: false, raison: 'Ça ne se consomme pas.' };
 }
@@ -637,7 +643,7 @@ export function consommer(entree, p, opts = {}) {
       p.soif = clamp(p.soif + E.SOIF_PAR_L[entree.eau.q] * L);
       if (entree.eau.q === 'croupie') risqueMaladie(p, { type: 'intoxication', p: S().RISQUES_ALIMENTS.eau_croupie });
       const resteL = Math.round((entree.eau.L - L) * 100) / 100;
-      emit('toast', { texte: entree.eau.q === 'propre' ? 'Tu bois.' : 'L\'eau a un goût de vase.', type: 'info' }); son('boire');
+      emit('toast', { texte: entree.eau.q === 'propre' ? 'Tu bois.' : 'L’eau a un goût de vase.', type: 'info' }); son('boire');
       return { ok: true, fini: false, eau: { ...entree.eau, L: resteL }, texte: '' };
     }
     appliquerConso(p, d);
@@ -653,10 +659,10 @@ export function consommer(entree, p, opts = {}) {
 // ---------- Poids du corps (REGLAGES.survie.CORPS) ----------
 // Rapport au poids de forme → 'emacie' | 'maigre' | 'normal' | 'enrobe' | 'obese', avec ses effets (vitesse, souffle, coups, froid).
 const MOTS_CORPS = {
-  emacie: { niveau: 3, label: 'Émacié{|e}', detail: 'La peau sur les os : tu frappes mal, ton souffle s\'épuise et le froid te transperce. Mange à ta faim, plusieurs jours de suite.' },
-  maigre: { niveau: 1, label: 'Amaigri{|e}', detail: 'Tu as fondu : un peu moins de force et de souffle, plus frileux{|se}. Mange à ta faim.' },
+  emacie: { niveau: 3, label: 'Émacié{|e}', detail: 'Tu n’as plus que la peau sur les os. Tu frappes mal, ton souffle s’épuise et tu crains le froid. Mange à ta faim, plusieurs jours de suite.' },
+  maigre: { niveau: 1, label: 'Amaigri{|e}', detail: 'Tu as maigri : tu perds un peu de force et de souffle, et tu es plus frileux{|se}. Mange à ta faim.' },
   normal: { niveau: 0, label: 'En forme', detail: '' },
-  enrobe: { niveau: 1, label: 'Enrobé{|e}', detail: 'Tu t\'es trop rempli{|e} : tu t\'essouffles plus vite en courant. Mange moins, bouge plus.' },
+  enrobe: { niveau: 1, label: 'Enrobé{|e}', detail: 'Tu t’es trop rempli{|e} : tu t’essouffles plus vite en courant. Mange moins, bouge plus.' },
   obese: { niveau: 3, label: 'Alourdi{|e}', detail: 'Ton propre poids te ralentit et te coupe le souffle. Mange moins, bouge plus.' },
 };
 export function corpulence(p) {
@@ -685,7 +691,7 @@ function risqueMaladie(p, r) {
   if (r.type !== 'intoxication' || Math.random() >= r.p) return;
   if (p.maladies.intoxication) return;
   p.maladies.intoxication = { reste: rngInt(...S().MALADIES.intoxication.dureeMin) };
-  emit('toast', { texte: 'Ton ventre se tord. Ce n\'était pas propre.', type: 'mauvais' });
+  emit('toast', { texte: 'Ton ventre se tord. Ce n’était pas propre.', type: 'mauvais' });
 }
 
 // ---------- Sommeil ----------
@@ -696,7 +702,7 @@ function risqueMaladie(p, r) {
 export function dormir(heures, opts = {}) {
   const p = normaliserJoueur(joueur()); if (!p) return { ok: false };
   const SO = S().SOMMEIL;
-  if (p.fatigue >= SO.FATIGUE_MAX_POUR_DORMIR && !opts.force) return { ok: false, raison: 'Tu n\'as pas sommeil.' };
+  if (p.fatigue >= SO.FATIGUE_MAX_POUR_DORMIR && !opts.force) return { ok: false, raison: 'Tu n’as pas sommeil.' };
   if (G.mode !== 'solo' && !opts.force) return { ok: false, raison: 'À deux, vous devez décider ensemble de dormir.' };
   // le couchage : par terre si rien n'est dit (évanouissement…)
   const cat = opts.couchage || 'sol', CO = parametresCouchage(cat);
@@ -722,7 +728,7 @@ export function dormir(heures, opts = {}) {
   if (interrompu) {
     const piege = opts.piege ?? inv.hasItem(SO.PIEGE_SONORE === 'reveil' ? 'piege_sonore' : SO.PIEGE_SONORE, 1, p);
     emit('survie:intrusion', { surprise: piege ? 'normal' : 'surpris' });
-    emit('toast', { texte: piege ? 'Des bouteilles s\'entrechoquent : quelque chose est entré.' : 'Un râle, tout près. Tu te réveilles trop tard.', type: 'mauvais' });
+    emit('toast', { texte: piege ? 'Des bouteilles s’entrechoquent : quelque chose est entré.' : 'Tu entends un râle tout près. Tu te réveilles trop tard.', type: 'mauvais' });
   } else if (!opts.silencieux) emit('toast', { texte: `Tu as dormi ${Math.round(dormi / 60)} h.`, type: 'info' });
   emit('survie', { dormi });
   return { ok: true, dormi, interrompu, couchage: cat, plafond: !opts.ignorerPlafond && p.fatigue >= CO.plafond - 0.01, courbatures: !!(cb && dormi >= cb.apresH * 60) };

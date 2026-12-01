@@ -38,7 +38,7 @@ export function monter(racine, opts = {}, api) {
 // « Porter » un vêtement ; une montre, on l'enfile.
 const porterLabel = (id) => (CLOTHES[id] && CLOTHES[id].slot === 'poignet' ? 'Enfiler la montre' : 'Porter');
 function annoncerLaisses(laisses) {
-  if (laisses.length) emit('toast', { texte: `Laissé ici : ${laisses.map(x => inv.nomObjet(x.id) + (x.qty > 1 ? ' ×' + x.qty : '')).join(', ')}.`, type: 'info' });
+  if (laisses.length) emit('toast', { texte: `Tu laisses ici : ${laisses.map(x => inv.nomObjet(x.id) + (x.qty > 1 ? ' ×' + x.qty : '')).join(', ')}.`, type: 'info' });
 }
 
 function dessiner(racine, api) {
@@ -79,8 +79,8 @@ function jaugesCharge(p) {
   const vp = b.kg / b.plafond, repere = b.max / b.plafond;
   const cls = b.bloque ? 'rouge' : b.f > 0 ? 'ambre' : '';
   return el('div', { class: 'inv-charge' },
-    jauge({ label: 'Poids', icone: 'poids', v: vp, repere, texte: `${fmtKg(b.kg)} / ${fmtKg(b.max)}`, cls: `mini ${cls}`, titre: `Au-delà de ${fmtKg(b.max)} : surpoids. Au-delà de ${fmtKg(b.plafond)} : impossible de bouger.` }),
-    jauge({ label: 'Volume', icone: 'encombrement', v: b.volumeMax ? b.volume / b.volumeMax : 1, texte: `${fmtL(b.volume)} / ${fmtL(b.volumeMax)}`, cls: `mini ${b.volume >= b.volumeMax - 0.3 ? 'ambre' : ''}`, titre: 'Poches (petits objets ≤ 1 L) + sac. Une pile ou un briquet : quelques centilitres ; une conserve : 0,45 L ; une planche (6 L, longue) se porte en main ou dans le dos.' }));
+    jauge({ label: 'Poids', icone: 'poids', v: vp, repere, texte: `${fmtKg(b.kg)} / ${fmtKg(b.max)}`, cls: `mini ${cls}`, titre: `Au-delà de ${fmtKg(b.max)}, tu es en surpoids. Au-delà de ${fmtKg(b.plafond)}, tu ne peux plus bouger.` }),
+    jauge({ label: 'Volume', icone: 'encombrement', v: b.volumeMax ? b.volume / b.volumeMax : 1, texte: `${fmtL(b.volume)} / ${fmtL(b.volumeMax)}`, cls: `mini ${b.volume >= b.volumeMax - 0.3 ? 'ambre' : ''}`, titre: 'Tes poches (petits objets de 1 L au plus) et ton sac. Une pile ou un briquet prend quelques centilitres, une conserve 0,45 L. Une planche (6 L, longue) se porte en main ou dans le dos.' }));
 }
 
 // ---------- Onglet Sac ----------
@@ -104,7 +104,7 @@ function ligneObjet({ index, it, def: d }, p, actif, onclick) {
   b.append(ic, txt);
   const u = inv.etatUsure(it);
   if (u != null) b.append(el('span', { class: 'inv-usure' + (u < 0.2 ? ' bas' : ''), title: `État ${pct(u)}` }, el('i', { style: { width: pct(u) } })));
-  if (it.eau) b.append(el('span', { class: `inv-eau ${it.eau.q}`, title: `${fmtL(it.eau.L)} ${it.eau.q === 'propre' ? 'd\'eau propre' : 'd\'eau croupie'}` }, el('i', { style: { height: pct(it.eau.L / (inv.contenance(it.id) || 1)) } })));
+  if (it.eau) b.append(el('span', { class: `inv-eau ${it.eau.q}`, title: `${fmtL(it.eau.L)} ${it.eau.q === 'propre' ? 'd’eau propre' : 'd’eau croupie'}` }, el('i', { style: { height: pct(it.eau.L / (inv.contenance(it.id) || 1)) } })));
   if (p.accesRapide.includes(it.id)) b.append(el('span', { class: 'inv-tag', title: 'À la ceinture (accès rapide)' }, icoEl('ceinture')));
   return b;
 }
@@ -115,7 +115,7 @@ function enteteSac(p, racine, api) {
   const b = inv.bilan(p);
   const titre = sac
     ? `${sacoche && sacoche !== sac ? `${sac.nom} + ${sacoche.nom}` : sac.nom} — sac : ${fmtL(b.sac.utilise)} / ${fmtL(b.sac.max)} · poches : ${fmtL(b.poches.utilise)} / ${fmtL(b.poches.max)}`
-    : `Pas de sac : tes poches seulement (${fmtL(b.poches.utilise)} / ${fmtL(b.poches.max)}), et seulement les petits objets.`;
+    : `Tu n’as pas de sac. Tu n’as que tes poches (${fmtL(b.poches.utilise)} / ${fmtL(b.poches.max)}), pour les petits objets.`;
   return el('button', { type: 'button', class: 'inv-sac-mini' + (sac ? '' : ' sans'), title: titre, 'aria-label': titre,
     onclick: () => { etat.onglet = 'equip'; etat.sel = { zone: 'slot', ref: 'sac' }; dessiner(racine, api); } },
     icoEl('sac'),
@@ -192,7 +192,7 @@ function caseSlot(slot, p, racine, api) {
   const actif = etat.sel && etat.sel.zone === 'slot' && etat.sel.ref === slot;
   const b = el('button', { type: 'button', class: `eq-slot${id ? ' plein' : ''}${actif ? ' actif' : ''}`, onclick: () => { etat.sel = { zone: 'slot', ref: slot }; dessiner(racine, api); } });
   b.append(el('span', { class: 'eq-ic' }, icoEl(id ? iconeObjet(id) : ICONE_SLOT[slot])));
-  const vide = slot === 'arme' ? 'Main nue' : slot === 'mainG' && m.deux ? '(tient l\'arme à deux mains)' : '—';
+  const vide = slot === 'arme' ? 'Main nue' : slot === 'mainG' && m.deux ? '(tient l’arme à deux mains)' : '—';
   const titre = slot === 'arme' && m.deux ? 'Deux mains' : inv.NOMS_SLOTS[slot];
   const t = el('span', { class: 'eq-txt' }, el('small', {}, titre), el('span', {}, d ? d.nom + (slot === 'arme' && m.uneMainPenalite ? ' (une main)' : '') : vide));
   b.append(t);
@@ -241,7 +241,7 @@ function poupee(col, p, racine, api) {
   const rang = el('div', { class: 'eq-rapide-cases' });
   for (let i = 0; i < Math.max(max, 1); i++) {
     const id = p.accesRapide[i];
-    if (max === 0) { rang.append(el('div', { class: 'eq-rapide-case vide verrou' }, icoEl('verrou'), el('span', {}, 'Sans ceinture, rien en combat.'))); break; }
+    if (max === 0) { rang.append(el('div', { class: 'eq-rapide-case vide verrou' }, icoEl('verrou'), el('span', {}, 'Sans ceinture, tu n’as rien en combat.'))); break; }
     const c = el('button', { type: 'button', class: 'eq-rapide-case' + (id ? '' : ' vide'), onclick: id ? () => { etat.sel = { zone: 'sac', ref: p.inventaire.findIndex(x => x.id === id), id }; dessiner(racine, api); } : null });
     c.append(icoEl(id ? iconeObjet(id) : 'plus'), el('span', {}, id ? inv.nomObjet(id) : 'Libre'));
     rang.append(c);
@@ -259,7 +259,7 @@ function poupee(col, p, racine, api) {
 // ---------- Onglet Au sol ----------
 function listeSol(col, p, racine, api) {
   const s = inv.objetsAuSol();
-  if (!s.length) { col.append(vide('Rien au sol, ici.', 'poser')); return; }
+  if (!s.length) { col.append(vide('Il n’y a rien au sol ici.', 'poser')); return; }
   col.append(el('div', { class: 'pn-actions-liste' }, commandeTransfert(bouton({ label: 'Tout ramasser', icone: 'ramasser', cls: 'second', onclick: attendreAction(async () => {
     for (let i = inv.objetsAuSol().length - 1; i >= 0; i--) { const r = await inv.ramasser(i, p); if (r.auSol) break; }
     etat.sel = null; dessiner(racine, api);
@@ -298,7 +298,7 @@ function statsObjet(id, it, p) {
     if (d.soif > 0) rows.push(['Soif', d.soif >= 15 ? 'désaltère bien' : 'désaltère un peu']);
     else if (d.soif < 0) rows.push(['Soif', 'donne soif']);
     if (d.fatigue) rows.push(['Fatigue', 'te réveille un peu']);
-    if (d.risque) rows.push(['Risque', d.risque.p >= 0.5 ? 'gros risque d\'intoxication' : 'risque d\'intoxication']);
+    if (d.risque) rows.push(['Risque', d.risque.p >= 0.5 ? 'gros risque d’intoxication' : 'risque d’intoxication']);
   }
   if (d.contenance && !CLOTHES[id]) rows.push(['Contenance', fmtL(d.contenance)]);
   if (it && it.eau) rows.push(['Contenu', `${fmtL(it.eau.L)} ${it.eau.q === 'propre' ? 'propre' : 'croupie'}`]);
@@ -322,7 +322,7 @@ function actionsSac(index, it, p, racine, api) {
       () => res(surv.manger(index, p, { forcer })));
     const repu = surv.placeEstomac(p) < REGLAGES.survie.REPAS.BOUCHEE;
     if (v.ok) a.push({ label: 'Manger', icone: 'manger', principal: true, f: manger });
-    else if (forcer) a.push({ label: repu ? g('Manger quand même (tu es repu{|e})') : 'Manger quand même (tu n\'as plus faim)', icone: 'manger', f: manger });
+    else if (forcer) a.push({ label: repu ? g('Manger quand même (tu es repu{|e})') : 'Manger quand même (tu n’as plus faim)', icone: 'manger', f: manger });
     else a.push({ label: 'Manger', icone: 'manger', disabled: true, raison: v.raison, f: () => {} });
   }
   // boire prend quelques secondes : comme manger, le geste se joue dans le monde
@@ -356,7 +356,7 @@ function actionsSac(index, it, p, racine, api) {
   }
   if (['arme', 'soin', 'munition', 'jet'].includes(d.type) || d.jet) {
     if (p.accesRapide.includes(it.id)) a.push({ label: 'Retirer de la ceinture', icone: 'ceinture', f: () => { inv.retirerAccesRapide(it.id); apres(); } });
-    else { const max = inv.accesRapideMax(p); a.push({ label: 'Mettre à la ceinture', icone: 'ceinture', disabled: max === 0 || p.accesRapide.length >= max, raison: max === 0 ? 'Pas de ceinture' : 'Plein', f: () => res(inv.mettreAccesRapide(it.id)) }); }
+    else { const max = inv.accesRapideMax(p); a.push({ label: 'Mettre à la ceinture', icone: 'ceinture', disabled: max === 0 || p.accesRapide.length >= max, raison: max === 0 ? 'Tu n’as pas de ceinture.' : 'Ta ceinture est pleine.', f: () => res(inv.mettreAccesRapide(it.id)) }); }
   }
   if (d.reparation && it.dur != null && it.dur < it.durMax) a.push({ label: 'Réparer…', icone: 'reparer', f: () => api.ouvrir('fabrication', { cat: 'reparation' }) });
   if (CLOTHES[it.id] && CLOTHES[it.id].tissu) a.push({ label: `Déchirer (${CLOTHES[it.id].tissu} chiffon${CLOTHES[it.id].tissu > 1 ? 's' : ''})`, icone: 'dechirer', f: () => res(inv.dechirer(index)) });
@@ -375,11 +375,11 @@ function actionsSlot(slot, p, racine, api) {
   }
   if (slot === 'arme' || slot === 'mainG') {
     a.push({ label: 'Échanger les mains', icone: 'main_arme', f: () => res(inv.echangerMains()) });
-    if (slot === 'arme') a.push({ label: p.deuxMains ? 'Tenir d\'une main' : 'Tenir à deux mains', icone: 'main_arme', f: () => res(inv.basculerDeuxMains()) });
+    if (slot === 'arme') a.push({ label: p.deuxMains ? 'Tenir d’une main' : 'Tenir à deux mains', icone: 'main_arme', f: () => res(inv.basculerDeuxMains()) });
     if (inv.peutDos(id)) a.push({ label: 'Mettre dans le dos', icone: 'sac', f: () => res(inv.mainVersDos(slot)) });
   }
   if (slot === 'dos') a.push({ label: 'Prendre en main', icone: 'main_arme', principal: true, f: () => res(inv.dosVersMain()) });
-  if (slot === 'poignet') a.push({ label: CLOTHES[id] && CLOTHES[id].date ? 'Regarder l\'heure et la date' : 'Regarder l\'heure', icone: 'montre', principal: true, f: () => emit('toast', { texte: lireMontre(p), duree: 4200 }) });
+  if (slot === 'poignet') a.push({ label: CLOTHES[id] && CLOTHES[id].date ? 'Regarder l’heure et la date' : 'Regarder l’heure', icone: 'montre', principal: true, f: () => emit('toast', { texte: lireMontre(p), duree: 4200 }) });
   const tient = !inv.SLOTS_TENUS.includes(slot) || inv.combienTient(id, 1) >= 1;
   a.push({ label: inv.SLOTS_TENUS.includes(slot) ? (tient ? 'Ranger dans le sac' : 'Poser au sol (trop gros)') : slot === 'poignet' ? 'Enlever la montre' : 'Retirer', icone: 'retirer', principal: slot !== 'lampe' && slot !== 'dos' && slot !== 'poignet',
     f: () => { inv.desequiper(slot); apres(); } });
@@ -398,7 +398,7 @@ function remplirFiche(f, p, racine, api) {
       const filtre = s.ref === 'arme' || s.ref === 'mainG' ? (x) => !CLOTHES[x.id] && (inv.def(x.id) || {}).type !== 'munition' && ((inv.def(x.id) || {}).type === 'arme' || (inv.def(x.id) || {}).melee || !inv.estPetit(x.id))
         : s.ref === 'dos' ? (x) => inv.peutDos(x.id) : (x) => inv.slotDe(x.id) === s.ref;
       const cands = p.inventaire.map((x, i) => ({ x, i })).filter(({ x }) => filtre(x));
-      if (!cands.length) f.append(el('p', { class: 'fi-desc' }, s.ref === 'arme' ? 'Tu te bats à mains nues. Trouve de quoi frapper.' : s.ref === 'dos' ? 'Rien d\'assez long pour se sangler dans le dos (pelle, planche, fusil…).' : 'Rien dans ton sac pour cet emplacement.'));
+      if (!cands.length) f.append(el('p', { class: 'fi-desc' }, s.ref === 'arme' ? 'Tu te bats à mains nues. Trouve de quoi frapper.' : s.ref === 'dos' ? 'Tu n’as rien d’assez long à sangler dans le dos (pelle, planche, fusil…).' : 'Tu n’as rien dans ton sac pour cet emplacement.'));
       else {
         f.append(el('h3', { class: 'pn-section' }, 'Dans ton sac')); const l = el('div', { class: 'fi-actions' });
         const prendre = (i) => s.ref === 'dos' ? inv.mettreDos(i) : s.ref === 'mainG' ? inv.tenir(i, 'gauche') : s.ref === 'arme' ? inv.tenir(i, (inv.def(p.inventaire[i].id) || {}).deux_mains ? 'deux' : 'droite') : inv.equiper(i);

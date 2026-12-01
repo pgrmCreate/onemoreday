@@ -27,7 +27,12 @@ export const OUTILS = {
 // etabli : à ≤ 1,5 case d'une table / d'un bureau / d'une machine ; etabliVrai : marqueur 'etabli' (temps × 0,7) ;
 // feu : feu de camp allumé proche, cheminée. Le réchaud (+ gaz dans le sac) et un feu de camp posé ici comptent seuls.
 const contexte = { etabli: false, etabliVrai: false, feu: false, lieu: null };
-export function setContexteFabrication(patch) { Object.assign(contexte, patch || {}); emit('inventaire', { poste: true }); }
+// Même règle que pour la survie : rien n'est annoncé tant que le contexte n'a pas changé.
+export function setContexteFabrication(patch) {
+  let change = false;
+  for (const [k, v] of Object.entries(patch || {})) if (contexte[k] !== v) { contexte[k] = v; change = true; }
+  if (change) emit('inventaire', { poste: true });
+}
 export function postesDisponibles(p) {
   p = joueur(p);
   const lieu = contexte.lieu ?? (p.position && p.position.lieu) ?? null;

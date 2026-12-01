@@ -102,7 +102,7 @@ function minute() {
   const h = clock.heure(), nuit = Math.floor((G.world.minutes - 21 * 60) / 1440);
   if (lieu && h >= 20 && h < 21 && nuitAnnoncee !== nuit && forceLieu(lieu) > 0.05 && nuitCalme(G.world.minutes + 90) > 0) {
     nuitAnnoncee = nuit;
-    emit('toast', { texte: 'Le vent tombe, et une odeur d’eau de Javel monte avec le soir : la brume jaune va venir. Monte à l’étage, ou en hauteur.', type: 'alerte', duree: 7000 });
+    emit('toast', { texte: 'Le vent tombe et l’air sent l’eau de Javel : la brume jaune va venir. Monte à l’étage, ou en hauteur.', type: 'alerte', duree: 7000 });
   }
   const brut = intensiteIci();
   if (brut < 0.04) { if (exposeDepuis) { exposeDepuis = 0; emit('brume', { expose: false }); } return; }

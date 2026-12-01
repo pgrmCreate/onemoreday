@@ -57,10 +57,10 @@ const DIRE = [
   ['On vient de Pélissanne. On était quarante au départ.', 'On a marché quatre jours, en évitant les routes.'],
   ['Il paraît qu’ils te déshabillent sous une lampe. Une seule morsure, et c’est non.'],
   ['Mon frère est de l’autre côté, à Mérindol. Il m’attend, je le sais.'],
-  ['Ton nom est sur la liste ? Nous, on n’avait pas de refuge. On tente quand même.'],
+  ['Ton nom est sur la liste ? Nous, on avait pas de refuge. On tente quand même.'],
   ['Ne t’approche pas de la grille. Ils tirent à deux cents mètres, et ils ne préviennent qu’une fois.'],
   ['Les projecteurs restent allumés toute la nuit. On dort mal, mais on dort.'],
-  ['J’ai donné ma montre à un soldat pour qu’il note notre nom. Je ne sais pas s’il l’a fait.'],
+  ['J’ai donné ma montre à un soldat pour qu’il note notre nom. Je sais pas s’il l’a fait.'],
   ['Ça fait trois nuits qu’on attend ici. On mange ce qu’on a apporté, et on le partage de moins en moins.'],
   ['De l’eau, il y en a dans la Durance. Sans feu, on ne peut pas la faire bouillir, alors on garde les bouteilles.'],
   ['Chut. La petite dort enfin.'],
@@ -69,10 +69,10 @@ const DIRE = [
   ['On s’est cachés huit jours dans la réserve d’un supermarché, à Salon. Huit jours sans voir le ciel.'],
   ['Un soldat a crié dans un mégaphone : « Restez assis, gardez vos papiers, pas de lumière. » Depuis, on obéit.'],
   ['Regarde les sacs de sable. Ils ne veulent pas qu’on passe, ils veulent qu’on attende.'],
-  ['Mon fils tousse depuis la brume. Ils vont croire qu’il a été mordu, alors que c’est le gaz qui l’a fait tousser.'],
-  ['Je n’ai jamais aimé ce pont. Il bouge quand on marche dessus.'],
+  ['Mon fils tousse depuis la brume. Ils vont croire qu’il a été mordu, alors que c’est le gaz.'],
+  ['J’ai jamais aimé ce pont. Il bouge quand on marche dessus.'],
   ['On a tout laissé à Lambesc. Je n’ai gardé que les photos.'],
-  ['Quand ils ouvriront, il ne faudra pas courir. Ceux qui courent, ils les arrêtent.'],
+  ['Quand ils ouvriront, faudra pas courir. Ceux qui courent, ils les arrêtent.'],
   ['Tu as quelque chose à manger ? C’est pour le petit, pas pour moi.'],
   ['La Durance est haute, avec les pluies. N’essaie pas de traverser à la nage, d’autres ont essayé.'],
   ['Ici, tout le monde prie, même ceux qui ne priaient jamais.'],
@@ -147,7 +147,7 @@ export default plan({
   // --- l'entrée, côté sud : la grille de l'armée, les chevaux de frise, les sacs de sable ---
   e.murRect('grille', 45, 28, 1, 1); e.murRect('grille', 47, 28, 1, 1);
   e.porte(46, 28, { verrou: { flag: 'pont_fait' }, exterieure: true, style: 'grille', nom: 'la grille du pont',
-    message: 'L’armée n’ouvre le pont qu’à l’aube du mercredi, une heure. Personne ne passe avant.' });
+    message: 'L’armée n’ouvre le pont qu’à l’aube du mercredi, pendant une heure. Personne ne passe avant.' });
   e.objet('barriere', 42, 29, { w: 2, h: 1, nom: 'les chevaux de frise' });
   e.objet('barriere', 49, 29, { w: 2, h: 1, nom: 'les chevaux de frise' });
   e.objet('sacs_sable', 40, 30, { w: 2, h: 1, nom: 'les sacs de sable' });

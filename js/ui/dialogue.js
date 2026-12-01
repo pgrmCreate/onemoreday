@@ -131,7 +131,7 @@ export async function jouerScene(id) {
         const ok = jet(c.test);
         const br = ok ? c.reussite : c.echec;
         if (br) { suivant = br.suivant ?? suivant; effets = { ...(effets || {}), ...(br.effets || {}) }; texte = br.texte; }
-        emit('toast', { texte: ok ? 'Réussi.' : 'Raté.', type: ok ? 'ok' : 'rate' });
+        emit('toast', { texte: ok ? 'C’est réussi.' : 'C’est raté.', type: ok ? 'ok' : 'rate' });
       }
       const r = await appliquer(effets, sortie, suivant);
       if (r === 'mort') { sortie.fin = '#mort'; break; }

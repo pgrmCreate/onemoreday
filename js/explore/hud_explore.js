@@ -1,10 +1,9 @@
 // ============ Exploration — HUD de l'écran (DOM, mis à jour sans innerHTML à 60 Hz) ============
 // Nom du lieu, message court, invite d'interaction, VITAUX (vie + endurance, lisibles en un coup d'œil), lampe,
 // barre d'action, fenêtre de butin, mains (ce qu'on tient), « Dégage-toi ! », voile rouge, petit panneau d'objectif,
-// coéquipier (où il est, s'il est à terre), aide des commandes (premières minutes, rappel avec H).
+// le « ? » et sa carte d'aide (js/explore/aide_carte.js), coéquipier (où il est, s'il est à terre), feuille des commandes (H).
 import { G } from '../core/state.js';
 import { el } from '../core/util.js';
-import { pref, setPref } from '../core/prefs.js';
 import { objet } from '../game/donnees.js';
 import { REGLAGES } from '../data/reglages.js';
 
@@ -28,6 +27,10 @@ export function creerHud(racine, { arene = false } = {}) {
     sang: el('div', { class: 'ex-sang' }),
     route: el('button', { class: 'ex-route cache', type: 'button' }, 'Reprendre la route'),
     guide: el('button', { class: 'ex-guide cache', type: 'button', 'aria-label': 'Objectifs' }, el('i', { class: 'ex-guide-ico' }), el('span'), el('em')),
+    // le « ? » : comment s'y prendre pour l'objectif en cours, et les bases du jeu (docs/RETOURS_JOUEUR.md #77)
+    aideBtn: el('button', { class: 'ex-aide-btn' + (arene ? ' cache' : ''), type: 'button', 'aria-label': 'Aide : comment faire', title: 'Aide : comment faire', 'aria-expanded': 'false' }, '?'),
+    aideCarte: el('aside', { class: 'ex-aide-carte cache', role: 'dialog', 'aria-label': 'Aide' }),
+    aideVoile: el('div', { class: 'ex-aide-voile cache' }),
     coop: el('div', { class: 'ex-coop cache' }),
     aide: el('div', { class: 'ex-aide cache' }),
   };
@@ -46,8 +49,10 @@ export function creerHud(racine, { arene = false } = {}) {
       el('div', {}, el('h4', {}, 'Construire'), ligne('Bouton briques', 'menu Construire'), ligne('Clic', 'placer puis bâtir'), ligne('T', 'tourner'), ligne('Échap', 'arrêter')),
       el('div', {}, el('h4', {}, 'Faire'), ligne('E', 'interagir / fouiller'), ligne('O', 'chercher par terre'), ligne('P', 'objets au sol autour'), ligne('G', 'autres actions ici'), ligne('F', 'lampe'), ligne('I', 'sac'), ligne('Tab / M', 'plan du lieu'), ligne('X / B', 'mains / dos'), ligne('1-4', 'ceinture (réappuyer : ranger)'))),
   );
-  racine.append(h.sang, h.lieu, h.guide, h.coop, h.msg, h.invite, h.choix, h.etat, h.zoom, h.plan, h.barre, h.butin, h.mains, h.degage, h.route, h.aide);
-  if (!arene && !pref('aideExploreVue')) { h.aide.classList.remove('cache'); setTimeout(() => h.aide.classList.add('cache'), 16000); setPref('aideExploreVue', true); }
+  // l'objectif et son « ? » : une seule rangée, en haut à droite, sous les menus
+  h.objectif = el('div', { class: 'ex-objectif' }, h.aideBtn, h.guide);
+  racine.append(h.sang, h.lieu, h.objectif, h.coop, h.msg, h.invite, h.choix, h.etat, h.zoom, h.plan, h.barre, h.butin, h.mains, h.degage, h.route, h.aideVoile, h.aideCarte, h.aide);
+  // (la feuille des commandes ne s'affiche plus d'elle-même à la première partie : c'est la carte du « ? » qui accueille)
 
   const cache = {};
   const fixer = (cle, v, f) => { if (cache[cle] !== v) { cache[cle] = v; f(v); } };

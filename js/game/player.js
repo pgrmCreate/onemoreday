@@ -68,7 +68,7 @@ export function gagnerXp(skill, n, p) {
   emit('xp', { skill, n, niveau: apres });
   if (apres > avant) {
     emit('niveau', { skill, niveau: apres });
-    emit('toast', { texte: `${nomCompetence(skill)} : niveau ${apres}`, type: 'bon' });
+    emit('toast', { texte: `${nomCompetence(skill)} : tu passes au niveau ${apres}.`, type: 'bon' });
   }
   return apres;
 }

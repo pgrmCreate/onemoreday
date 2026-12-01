@@ -5,6 +5,7 @@
 // Seul un échec (repéré·e, un poste quitté) fait un bruit sourd.
 import { on } from '../core/bus.js';
 import { genrer } from '../core/state.js';
+import { insecables } from '../core/util.js';
 
 // le temps de lire : une base, plus le temps des mots
 const duree = (texte) => Math.min(9000, 2600 + 55 * texte.length);
@@ -33,7 +34,7 @@ function suivant() {
   if (!n) { enCours = false; return; }
   enCours = true;
   const type = n.type || 'info';
-  const texte = genrer(n.texte || '');
+  const texte = insecables(genrer(n.texte || ''));
   const b = document.createElement('div');
   b.className = `ui-pensee ui-pensee-${type}`;
   b.textContent = texte;

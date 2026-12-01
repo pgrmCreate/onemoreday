@@ -33,7 +33,7 @@ function colonne(cote, titre, lignes, place, tout, fleche, vide) {
   const vus = lignes.filter(l => filtre === 'tout' || categorie(l.id) === filtre);
   const liste = el('ul', { class: 'ra-liste', 'data-cote': cote });
   for (const l of vus) liste.append(ligne(l, fleche));
-  if (!vus.length) liste.append(el('li', { class: 'ra-vide' }, filtre === 'tout' ? vide : `Rien ici dans « ${NOMS[filtre]} ».`));
+  if (!vus.length) liste.append(el('li', { class: 'ra-vide' }, filtre === 'tout' ? vide : `Il n’y a rien ici dans « ${NOMS[filtre]} ».`));
   const tete = el('div', { class: 'ra-col-t' }, el('b', {}, titre), el('span', {}, place ? place.txt : ''));
   if (place && place.frac != null) tete.append(el('i', { class: 'ra-jauge' + (place.frac >= 1 ? ' plein' : '') }, el('b', { style: { width: Math.min(100, place.frac * 100).toFixed(0) + '%' } })));
   const possibles = vus.filter(l => l.n >= 1);
