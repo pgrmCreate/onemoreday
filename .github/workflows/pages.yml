@@ -30,6 +30,8 @@ jobs:
 
       # On assemble un dossier _site avec UNIQUEMENT le jeu (pas server.js, .git, etc.)
       # et on y grave la version dans version.json + js/version_build.js.
+      # img/ (sols, objets et plaques de cinématique photoréalistes) en fait partie : sans lui, les textures
+      # manquent et le service worker, qui en précharge une partie, ne s'installe pas.
       - name: Préparer le site + graver la version
         run: |
           SHA="$(git rev-parse --short HEAD)"
@@ -43,7 +45,7 @@ jobs:
           if [ "$MINOR" -lt 2 ]; then MINOR=2; fi
           VERSION="0.$MINOR"
           mkdir _site
-          cp -r index.html android.html manifest.webmanifest version.json sw.js css js icons audio fonts zombies _site/
+          cp -r index.html android.html manifest.webmanifest version.json sw.js css js icons img audio fonts zombies _site/
           touch _site/.nojekyll
           printf '{ "sha": "%s", "version": "%s", "builtAt": "%s" }\n' "$SHA" "$VERSION" "$STAMP" > _site/version.json
           printf "// Réécrit au déploiement — ne pas éditer à la main.\nexport const BUILD_SHA = '%s';\nexport const BUILD_VERSION = '%s';\n" "$SHA" "$VERSION" > _site/js/version_build.js
